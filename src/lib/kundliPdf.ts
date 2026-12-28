@@ -144,7 +144,7 @@ function pdfFooterHtml(lang: 'en' | 'hi', pageNum: number, totalPages: number): 
   return `
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid #C89535;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#6E6178;">
       <span>${lang === 'hi' ? 'एस्ट्रो आराध्या — गोपनीय वैदिक ज्योतिष एवं जन्म कुंडली रिपोर्ट' : 'ASTRO AARADHYA — Vedic Astrology & Janam Kundli Report'}</span>
-      <span>${lang === 'hi' ? `पृष्ठ ${pageNum} / ${totalPages}` : `Page ${pageNum} of ${totalPages}`} · astrobulbul.vercel.app</span>
+      <span>${lang === 'hi' ? `पृष्ठ ${pageNum} / ${totalPages}` : `Page ${pageNum} of ${totalPages}`} · bulbul01.vercel.app</span>
     </div>
   `;
 }
