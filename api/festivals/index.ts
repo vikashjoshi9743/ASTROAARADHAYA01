@@ -70,7 +70,7 @@ export default async function handler(
                 subtitle_en, subtitle_hi, image_url, start_date, end_date,
                 placements, priority, is_published, created_at, updated_at
          FROM festival_offers
-         WHERE is_published = 1
+         WHERE is_published = TRUE
            AND start_date <= ?
            AND end_date >= ?
          ORDER BY priority DESC, id DESC`,
@@ -103,7 +103,7 @@ export default async function handler(
         festival_name_en, festival_name_hi, title_en, title_hi,
         subtitle_en, subtitle_hi, image_url, start_date, end_date,
         placements, priority, is_published
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
       [
         input.festival_name_en,
         input.festival_name_hi,
