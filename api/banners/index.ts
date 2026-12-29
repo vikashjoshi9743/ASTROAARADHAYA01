@@ -214,7 +214,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         return;
       }
 
-      const newSlide = { ...body, id: slideId };
+      const newSlide: Record<string, unknown> = { ...body, id: slideId };
       const nextSlides = [...slides, newSlide].sort(
         (a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0)
       );
@@ -260,7 +260,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       }
 
       const body = parseJsonBody(req) as Record<string, unknown>;
-      const updated = { ...slides[idx], ...body, id };
+      const updated: Record<string, unknown> = { ...slides[idx], ...body, id };
       const nextSlides = [...slides];
       nextSlides[idx] = updated;
       nextSlides.sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0));
