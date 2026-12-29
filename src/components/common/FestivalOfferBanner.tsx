@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import { ArrowRight, Calendar, MessageCircle, Sparkles } from 'lucide-react';
 import { Container } from '@/src/components/common/Container';
+import { FestiveEffectsOverlay } from '@/src/components/common/FestiveEffectsOverlay';
 import { useFestivalOffer } from '@/src/contexts/FestivalOffersContext';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import type { FestivalPlacement } from '@/src/data/festivalOffersConfig';
@@ -65,6 +66,7 @@ export function FestivalOfferBanner({
         aria-label={t(offer.badge)}
         className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/55 bg-gradient-to-r from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] px-4 py-3.5 sm:px-5 sm:py-3.5 ${className}`}
       >
+        <FestiveEffectsOverlay />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3 min-w-0">
             {hasImage && (
