@@ -54,12 +54,11 @@ export function ServicesPage() {
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const requestedCat = searchParams.get('category');
-  const activeCategory: CategoryFilter | null =
-    requestedCat === 'all'
-      ? 'all'
-      : categories.some((c) => c.id === requestedCat)
-        ? (requestedCat as MainServiceCategoryId)
-        : null;
+  const activeCategory: CategoryFilter = categories.some(
+    (c) => c.id === requestedCat
+  )
+    ? (requestedCat as MainServiceCategoryId)
+    : 'all';
 
   const selectCategory = (catId: CategoryFilter) => {
     const next = new URLSearchParams(searchParams);
@@ -117,9 +116,8 @@ export function ServicesPage() {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredCategories = useMemo(() => {
-    if (!activeCategory && !normalizedQuery) return [];
     const base =
-      !activeCategory || activeCategory === 'all'
+      activeCategory === 'all'
         ? categories
         : categories.filter((c) => c.id === activeCategory);
 
@@ -345,7 +343,6 @@ export function ServicesPage() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => selectCategory(cat.id)}
-                    onMouseEnter={() => selectCategory(cat.id)}
                     className={`min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                       isActive
                         ? 'bg-[#241937] text-[#FCF7ED]'
