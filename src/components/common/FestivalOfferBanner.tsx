@@ -128,6 +128,7 @@ export function FestivalOfferBanner({
         aria-label={t(offer.badge)}
         className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/55 bg-gradient-to-br from-[#FFFDF9] via-[#FCF7ED] to-[#F4E7CF] flex flex-col justify-between h-full ${className}`}
       >
+        <FestiveEffectsOverlay />
         <div className="relative z-10 flex flex-col h-full">
           {hasImage ? (
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#241937]">
@@ -221,6 +222,7 @@ export function FestivalOfferBanner({
         aria-label={t(offer.badge)}
         className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/50 bg-gradient-to-br from-[#FFFDF9] via-[#FCF7ED] to-[#F6ECDA] ${className}`}
       >
+        <FestiveEffectsOverlay dense />
         <div className="relative z-10">
           {hasImage ? (
             <div
