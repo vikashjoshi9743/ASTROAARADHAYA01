@@ -13,12 +13,12 @@ const FLOWERS = [
 ];
 
 const FIREWORKS = [
-  { left: '14%', top: '28%', delay: '0s', duration: '2.8s', size: 120, color: '#FDE68A', accent: '#F59E0B' },
-  { left: '84%', top: '26%', delay: '0.7s', duration: '3.0s', size: 132, color: '#FDA4AF', accent: '#FB7185' },
-  { left: '50%', top: '24%', delay: '1.4s', duration: '2.9s', size: 112, color: '#FBBF24', accent: '#FDE68A' },
-  { left: '26%', top: '74%', delay: '1.0s', duration: '3.1s', size: 118, color: '#F9A8D4', accent: '#F472B6' },
-  { left: '72%', top: '72%', delay: '1.9s', duration: '2.9s', size: 128, color: '#FDE68A', accent: '#F59E0B' },
-  { left: '91%', top: '62%', delay: '0.4s', duration: '3.2s', size: 108, color: '#FBBF24', accent: '#FB7185' },
+  { left: '14%', top: '28%', delay: '0s', duration: '2.1s', size: 124, color: '#FDE68A', accent: '#F59E0B' },
+  { left: '84%', top: '26%', delay: '0.4s', duration: '2.3s', size: 136, color: '#FDA4AF', accent: '#FB7185' },
+  { left: '50%', top: '24%', delay: '0.8s', duration: '2.2s', size: 116, color: '#FBBF24', accent: '#FDE68A' },
+  { left: '26%', top: '74%', delay: '1.1s', duration: '2.4s', size: 122, color: '#F9A8D4', accent: '#F472B6' },
+  { left: '72%', top: '72%', delay: '1.5s', duration: '2.2s', size: 130, color: '#FDE68A', accent: '#F59E0B' },
+  { left: '91%', top: '62%', delay: '0.2s', duration: '2.5s', size: 112, color: '#FBBF24', accent: '#FB7185' },
 ];
 
 const RAY_ANGLES = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];

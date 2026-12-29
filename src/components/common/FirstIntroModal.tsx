@@ -181,7 +181,7 @@ export function FirstIntroModal({ initialOpen = false }: FirstIntroModalProps) {
             exit={prefersReduced ? undefined : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[740px] max-h-[88vh] overflow-y-auto rounded-2xl border border-[#C89535]/50 bg-[#FFFDF9] shadow-[0_28px_72px_-20px_rgba(35,25,54,0.52)]"
+            className={`relative w-full max-w-[740px] max-h-[88vh] overflow-y-auto rounded-2xl border border-[#C89535]/50 bg-[#FFFDF9] shadow-[0_28px_72px_-20px_rgba(35,25,54,0.52)] ${festivalOffer ? 'aa-festive-float' : ''}`}
           >
             <button
               type="button"
