@@ -5,6 +5,12 @@ import {
   type KundliResult,
   type PlanetKey,
 } from '@/src/lib/kundliEngine';
+import { SITE_URL } from '@/src/lib/siteConfig';
+import {
+  ASTROLOGER_NAME,
+  CONTACT_EMAIL,
+  WHATSAPP_DISPLAY_PHONE,
+} from '@/src/lib/whatsapp';
 
 const NORTH_COORDS: Record<number, { px: number; py: number; rx: number; ry: number }> = {
   1: { px: 200, py: 102, rx: 200, ry: 170 },
@@ -141,30 +147,40 @@ function buildSouthSvgString(result: KundliResult, lang: 'en' | 'hi', sizePx = 2
 }
 
 function pdfFooterHtml(lang: 'en' | 'hi', pageNum: number, totalPages: number): string {
+  const host = SITE_URL.replace(/^https?:\/\//i, '');
   return `
-    <div style="margin-top:auto;padding-top:12px;border-top:1px solid #C89535;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#6E6178;">
-      <span>${lang === 'hi' ? 'एस्ट्रो आराध्या — गोपनीय वैदिक ज्योतिष एवं जन्म कुंडली रिपोर्ट' : 'ASTRO AARADHYA — Vedic Astrology & Janam Kundli Report'}</span>
-      <span>${lang === 'hi' ? `पृष्ठ ${pageNum} / ${totalPages}` : `Page ${pageNum} of ${totalPages}`} · astroaaradhaya-01.vercel.app</span>
+    <div style="margin-top:auto;padding-top:10px;border-top:1px solid #C89535;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#6E6178;gap:8px;">
+      <span>${lang === 'hi' ? `${ASTROLOGER_NAME.hi} · WhatsApp: ${WHATSAPP_DISPLAY_PHONE} · ${CONTACT_EMAIL}` : `${ASTROLOGER_NAME.en} · WhatsApp: ${WHATSAPP_DISPLAY_PHONE} · ${CONTACT_EMAIL}`}</span>
+      <span style="white-space:nowrap;">${lang === 'hi' ? `पृष्ठ ${pageNum} / ${totalPages}` : `Page ${pageNum} of ${totalPages}`} · ${escapeHtml(host)}</span>
     </div>
   `;
 }
 
 function pdfHeaderHtml(lang: 'en' | 'hi', logoSrc: string, titleEn: string, titleHi: string): string {
+  const bannerSrc = `${window.location.origin}/images/hero-astro-aaradhya-desktop.webp`;
+  const host = SITE_URL.replace(/^https?:\/\//i, '');
   return `
-    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:2px solid #C89535;margin-bottom:16px;">
-      <div style="margin-bottom:10px;border-radius:10px;overflow:hidden;border:1px solid #C89535;">
-        <img src="${window.location.origin}/images/hero-astro-aaradhya-desktop.webp" alt="ASTRO AARADHYA" style="width:100%;height:78px;object-fit:cover;display:block;" />
+    <div style="padding-bottom:10px;border-bottom:2px solid #C89535;margin-bottom:14px;">
+      <div style="margin-bottom:10px;border-radius:10px;overflow:hidden;border:1.5px solid #C89535;background:#241937;">
+        <img src="${bannerSrc}" alt="ASTRO AARADHYA" style="width:100%;height:76px;object-fit:cover;object-position:center;display:block;" />
       </div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <img src="${logoSrc}" alt="ASTRO AARADHYA" width="52" height="52" style="width:52px;height:52px;border-radius:12px;object-fit:contain;border:1px solid #C89535;background:#FCF7ED;padding:3px;" />
-        <div>
-          <div style="font-size:19px;font-weight:700;color:#241937;letter-spacing:0.04em;">ASTRO AARADHYA</div>
-          <div style="font-size:11px;color:#7B5613;margin-top:2px;">${lang === 'hi' ? 'वैदिक ज्योतिष एवं संबंध मार्गदर्शन · हरिद्वार, भारत' : 'Vedic Astrology & Relationship Guidance · Haridwar, India'}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="${logoSrc}" alt="ASTRO AARADHYA" width="46" height="46" style="width:46px;height:46px;border-radius:10px;object-fit:contain;border:1px solid #C89535;background:#FCF7ED;padding:2px;" />
+          <div>
+            <div style="font-size:18px;font-weight:700;color:#241937;letter-spacing:0.04em;line-height:1.15;">ASTRO AARADHYA</div>
+            <div style="font-size:10.5px;color:#7B5613;margin-top:2px;">${lang === 'hi' ? 'वैदिक ज्योतिष एवं संबंध मार्गदर्शन · हरिद्वार, भारत' : 'Vedic Astrology & Relationship Guidance · Haridwar, India'}</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:13.5px;font-weight:700;color:#4B2E8A;">${lang === 'hi' ? titleHi : titleEn}</div>
+          <div style="font-size:10px;color:#6E6178;margin-top:2px;">${lang === 'hi' ? 'लाहिड़ी (चित्रापक्ष) अयनांश' : 'Lahiri (Chitrapaksha) Ayanamsa'}</div>
         </div>
       </div>
-      <div style="text-align:right;">
-        <div style="font-size:14px;font-weight:700;color:#4B2E8A;">${lang === 'hi' ? titleHi : titleEn}</div>
-        <div style="font-size:10px;color:#6E6178;margin-top:2px;">${lang === 'hi' ? 'लाहिड़ी (चित्रापक्ष) अयनांश' : 'Lahiri (Chitrapaksha) Ayanamsa'}</div>
+      <div style="margin-top:8px;padding:5px 10px;border-radius:8px;background:#241937;color:#FCF7ED;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:10px;">
+        <span><strong style="color:#E6C272;">${lang === 'hi' ? 'परामर्श / WhatsApp:' : 'WhatsApp / Call:'}</strong> ${escapeHtml(WHATSAPP_DISPLAY_PHONE)}</span>
+        <span><strong style="color:#E6C272;">${lang === 'hi' ? 'ईमेल:' : 'Email:'}</strong> ${escapeHtml(CONTACT_EMAIL)}</span>
+        <span><strong style="color:#E6C272;">${lang === 'hi' ? 'वेबसाइट:' : 'Website:'}</strong> ${escapeHtml(host)}</span>
       </div>
     </div>
   `;
@@ -502,6 +518,17 @@ export async function downloadKundliPdf(
         </div>
       </div>
 
+      <div style="background:#241937;color:#FCF7ED;border:1.5px solid #C89535;border-radius:12px;padding:12px 16px;margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:11px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#E6C272;">${isHi ? `${ASTROLOGER_NAME.hi} — निजी वैदिक ज्योतिष परामर्श` : `${ASTROLOGER_NAME.en} — Private Vedic Astrology Consultation`}</div>
+          <div style="color:#F5EAD5;margin-top:2px;">${isHi ? 'हरिद्वार, उत्तराखंड (भारत) · विश्वव्यापी ऑनलाइन परामर्श' : 'Haridwar, Uttarakhand (India) · Private Online Consultations Worldwide'}</div>
+        </div>
+        <div style="text-align:right;line-height:1.6;">
+          <div><strong style="color:#E6C272;">WhatsApp:</strong> ${escapeHtml(WHATSAPP_DISPLAY_PHONE)}</div>
+          <div><strong style="color:#E6C272;">Email:</strong> ${escapeHtml(CONTACT_EMAIL)}</div>
+        </div>
+      </div>
+
       ${pdfFooterHtml(lang, 3, 3)}
     </div>
   `;
@@ -509,17 +536,20 @@ export async function downloadKundliPdf(
   document.body.appendChild(container);
 
   try {
-    // Wait for logo image to finish loading
+    // Wait for banner and logo images to finish loading & decoding
     const imgs = Array.from(container.querySelectorAll('img'));
     await Promise.all(
-      imgs.map((img) =>
-        img.complete
-          ? Promise.resolve()
-          : new Promise<void>((resolve) => {
-              img.addEventListener('load', () => resolve(), { once: true });
-              img.addEventListener('error', () => resolve(), { once: true });
-            })
-      )
+      imgs.map(async (img) => {
+        if (!img.complete) {
+          await new Promise<void>((resolve) => {
+            img.addEventListener('load', () => resolve(), { once: true });
+            img.addEventListener('error', () => resolve(), { once: true });
+          });
+        }
+        if (typeof img.decode === 'function') {
+          await img.decode().catch(() => undefined);
+        }
+      })
     );
 
     const pdf = new jsPDF({
