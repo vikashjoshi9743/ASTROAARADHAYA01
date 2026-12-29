@@ -234,7 +234,7 @@ export function Navbar() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 2xl:gap-2 min-h-[42px] 2xl:min-h-[44px] px-3 2xl:px-4 py-2 rounded-full bg-[#1B6B46] text-[#FCF7ED] hover:bg-[#155739] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 h-8 sm:h-9 px-2.5 sm:px-3 rounded-full bg-[#1B6B46] text-[#FCF7ED] hover:bg-[#155739] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>WhatsApp</span>
@@ -249,7 +249,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => handleLanguageSwitch('en')}
                 aria-pressed={language === 'en'}
-                className={`inline-flex items-center justify-center min-h-[38px] sm:min-h-[40px] 2xl:min-h-[44px] min-w-[36px] sm:min-w-[40px] 2xl:min-w-[44px] px-2 2xl:px-3 rounded-full text-xs font-medium tracking-[0.02em] whitespace-nowrap transition-colors duration-150 cursor-pointer ${
+                className={`inline-flex items-center justify-center h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-medium tracking-[0.02em] whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                   language === 'en'
                     ? 'bg-[#241937] text-[#FCF7ED]'
                     : 'text-[#433A4B] hover:text-[#241937]'
@@ -261,7 +261,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => handleLanguageSwitch('hi')}
                 aria-pressed={language === 'hi'}
-                className={`inline-flex items-center justify-center min-h-[38px] sm:min-h-[40px] 2xl:min-h-[44px] min-w-[36px] sm:min-w-[40px] 2xl:min-w-[44px] px-2 2xl:px-3 rounded-full text-xs font-medium font-hindi whitespace-nowrap transition-colors duration-150 cursor-pointer ${
+                className={`inline-flex items-center justify-center h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-medium font-hindi whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                   language === 'hi'
                     ? 'bg-[#241937] text-[#FCF7ED]'
                     : 'text-[#433A4B] hover:text-[#241937]'
