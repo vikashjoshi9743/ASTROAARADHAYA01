@@ -18,9 +18,56 @@ const leadCreateSchema = z.object({
   message: z.string().trim().max(2000).optional().default(''),
 });
 
-export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
-  if (!allowMethods(req, res, ['GET', 'POST'])) return;
+const leadPatchSchema = z.object({
+  status: z.enum(['new', 'contacted', 'booked', 'closed']).optional(),
+  notes: z.string().trim().max(2000).optional(),
+});
 
+export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+  const pathname = new URL(req.url || '/api/leads', 'http://localhost').pathname.replace(/\/+$/, '');
+  const id = pathname.startsWith('/api/leads/') ? decodeURIComponent(pathname.slice('/api/leads/'.length)) : '';
+
+  if (id) {
+    if (!allowMethods(req, res, ['PATCH', 'DELETE'])) return;
+    const session = requireAdmin(req, res);
+    if (!session) return;
+
+    try {
+      if (req.method === 'DELETE') {
+        const result = await executeStatement(`DELETE FROM leads WHERE id = ?`, [id]);
+        if (result.affectedRows === 0) {
+          sendJson(res, 404, { error: 'Lead not found.' });
+          return;
+        }
+        sendJson(res, 200, { ok: true, id });
+        return;
+      }
+
+      const input = leadPatchSchema.parse(parseJsonBody(req));
+      const existing = await queryRows<{ status: string; notes: string }[]>(
+        `SELECT status, notes FROM leads WHERE id = ? LIMIT 1`,
+        [id]
+      );
+      if (existing.length === 0) {
+        sendJson(res, 404, { error: 'Lead not found.' });
+        return;
+      }
+
+      const nextStatus = input.status ?? existing[0].status;
+      const nextNotes = input.notes ?? existing[0].notes;
+
+      await executeStatement(
+        `UPDATE leads SET status = ?, notes = ?, updated_at = NOW() WHERE id = ?`,
+        [nextStatus, nextNotes, id]
+      );
+      sendJson(res, 200, { ok: true, id, status: nextStatus, notes: nextNotes });
+    } catch (err) {
+      handleApiError(res, err);
+    }
+    return;
+  }
+
+  if (!allowMethods(req, res, ['GET', 'POST'])) return;
   try {
     if (req.method === 'GET') {
       const session = requireAdmin(req, res);
@@ -31,15 +78,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
                 service_label AS "serviceLabel", mode_label AS "modeLabel",
                 preferred_date AS "preferredDate", birth_details AS "birthDetails",
                 message, status, notes, created_at AS "createdAt", updated_at AS "updatedAt"
-         FROM leads
-         ORDER BY created_at DESC`
+         FROM leads ORDER BY created_at DESC`
       );
       sendJson(res, 200, { leads: rows });
       return;
     }
 
     const input = leadCreateSchema.parse(parseJsonBody(req));
-    const id = `lead-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+    const newId = `lead-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
     const refId = input.refId || `AA-${String(Date.now()).slice(-5)}`;
 
     await executeStatement(
@@ -48,7 +94,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         preferred_date, birth_details, message, status, notes
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', '')`,
       [
-        id,
+        newId,
         refId,
         input.source,
         input.name,
@@ -62,9 +108,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       ]
     );
 
-    sendJson(res, 201, { ok: true, id, refId });
+    sendJson(res, 201, { ok: true, id: newId, refId });
   } catch (err) {
     handleApiError(res, err);
   }
 }
-
