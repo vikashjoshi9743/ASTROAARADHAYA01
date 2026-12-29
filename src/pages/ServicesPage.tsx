@@ -54,12 +54,12 @@ export function ServicesPage() {
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const requestedCat = searchParams.get('category');
-  const activeCategory: CategoryFilter =
+  const activeCategory: CategoryFilter | null =
     requestedCat === 'all'
       ? 'all'
       : categories.some((c) => c.id === requestedCat)
         ? (requestedCat as MainServiceCategoryId)
-        : (categories[0]?.id ?? 'all');
+        : null;
 
   const selectCategory = (catId: CategoryFilter) => {
     const next = new URLSearchParams(searchParams);
@@ -117,8 +117,9 @@ export function ServicesPage() {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredCategories = useMemo(() => {
+    if (!activeCategory && !normalizedQuery) return [];
     const base =
-      activeCategory === 'all'
+      !activeCategory || activeCategory === 'all'
         ? categories
         : categories.filter((c) => c.id === activeCategory);
 
