@@ -35,15 +35,25 @@ export function FestiveEffectsOverlay({ dense = false }: { dense?: boolean }) {
     >
       <style>{`
         @keyframes aaPetalFall {
-          0% { transform: translateY(-16px) rotate(0deg) scale(0.9); opacity: 0; }
-          15% { opacity: 0.9; }
-          85% { opacity: 0.85; }
-          100% { transform: translateY(260px) rotate(220deg) scale(1); opacity: 0; }
+          0% { transform: translateY(-16px) rotate(0deg) scale(0.85); opacity: 0; }
+          15% { opacity: 0.55; }
+          85% { opacity: 0.45; }
+          100% { transform: translateY(260px) rotate(220deg) scale(0.95); opacity: 0; }
         }
         @keyframes aaSparkBurst {
           0%, 100% { transform: scale(0.4); opacity: 0; }
-          40% { transform: scale(1.25); opacity: 0.95; }
-          70% { transform: scale(0.9); opacity: 0.4; }
+          40% { transform: scale(1.15); opacity: 0.65; }
+          70% { transform: scale(0.85); opacity: 0.25; }
+        }
+        @keyframes aaCardFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-3px); }
+        }
+        .aa-festive-float {
+          animation: aaCardFloat 4.5s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .aa-festive-float { animation: none; }
         }
       `}</style>
 

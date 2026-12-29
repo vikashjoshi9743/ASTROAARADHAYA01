@@ -42,7 +42,7 @@ export function FestivalOfferBanner({
 
   const liveBadge = (
     <span
-      className={`inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-[#7B5613] ${
+      className={`inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-[#FDE68A] ${
         isHi ? 'font-hindi' : 'uppercase tracking-[0.08em]'
       }`}
     >
@@ -64,7 +64,7 @@ export function FestivalOfferBanner({
         data-festival-placement={placement}
         data-festival-variant="strip"
         aria-label={t(offer.badge)}
-        className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/55 bg-gradient-to-r from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] px-4 py-3.5 sm:px-5 sm:py-3.5 ${className}`}
+        className={`festival-offer-glow festival-offer-shimmer aa-festive-float relative overflow-hidden rounded-2xl border border-[#C89535]/55 bg-gradient-to-r from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] px-4 py-3.5 sm:px-5 sm:py-3.5 ${className}`}
       >
         <FestiveEffectsOverlay />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
@@ -108,7 +108,7 @@ export function FestivalOfferBanner({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-[#E6C272] text-[#241937] hover:bg-[#F3D895] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-center ${
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-[#E6C272] text-[#FCF7ED] hover:bg-[#F3D895] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-center ${
               isHi ? 'font-hindi' : ''
             }`}
           >
@@ -126,7 +126,7 @@ export function FestivalOfferBanner({
         data-festival-placement={placement}
         data-festival-variant="tile"
         aria-label={t(offer.badge)}
-        className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/55 bg-gradient-to-br from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] flex flex-col justify-between h-full ${className}`}
+        className={`festival-offer-glow festival-offer-shimmer aa-festive-float relative overflow-hidden rounded-2xl border border-[#C89535]/55 bg-gradient-to-br from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] flex flex-col justify-between h-full ${className}`}
       >
         <FestiveEffectsOverlay />
         <div className="relative z-10 flex flex-col h-full">
@@ -175,14 +175,14 @@ export function FestivalOfferBanner({
           <div className="p-5 flex-1 flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <h3
-                className={`text-lg sm:text-[19px] font-semibold text-[#241937] leading-[1.28] ${
+                className={`text-lg sm:text-[19px] font-semibold text-[#FCF7ED] leading-[1.28] ${
                   isHi ? 'font-hindi' : 'font-editorial'
                 }`}
               >
                 {t(offer.title)}
               </h3>
               <p
-                className={`text-xs sm:text-[13px] text-[#433A4B] leading-[1.6] ${
+                className={`text-xs sm:text-[13px] text-[#F5EAD5] leading-[1.6] ${
                   isHi ? 'font-hindi' : ''
                 }`}
               >
@@ -194,7 +194,7 @@ export function FestivalOfferBanner({
                     isHi ? 'font-hindi' : ''
                   }`}
                 >
-                  <Calendar className="w-3 h-3 text-[#7B5613] shrink-0" aria-hidden="true" />
+                  <Calendar className="w-3 h-3 text-[#FDE68A] shrink-0" aria-hidden="true" />
                   <span>{t(offer.dateNote)}</span>
                 </p>
               )}
@@ -220,7 +220,7 @@ export function FestivalOfferBanner({
         data-festival-placement={placement}
         data-festival-variant="banner"
         aria-label={t(offer.badge)}
-        className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/50 bg-gradient-to-br from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] ${className}`}
+        className={`festival-offer-glow festival-offer-shimmer aa-festive-float relative overflow-hidden rounded-2xl border border-[#C89535]/50 bg-gradient-to-br from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] ${className}`}
       >
         <FestiveEffectsOverlay dense />
         <div className="relative z-10">
@@ -264,7 +264,7 @@ export function FestivalOfferBanner({
                   </h2>
 
                   <p
-                    className={`text-sm sm:text-[15px] text-[#433A4B] leading-[1.6] max-w-xl ${
+                    className={`text-sm sm:text-[15px] text-[#F5EAD5] leading-[1.6] max-w-xl ${
                       isHi ? 'font-hindi' : ''
                     }`}
                   >
@@ -289,7 +289,7 @@ export function FestivalOfferBanner({
                         isHi ? 'font-hindi' : ''
                       }`}
                     >
-                      <Calendar className="w-3.5 h-3.5 text-[#7B5613] shrink-0" aria-hidden="true" />
+                      <Calendar className="w-3.5 h-3.5 text-[#FDE68A] shrink-0" aria-hidden="true" />
                       <span>{t(offer.dateNote)}</span>
                     </p>
                   )}
@@ -317,7 +317,7 @@ export function FestivalOfferBanner({
                   </h2>
 
                   <p
-                    className={`text-sm sm:text-[15px] text-[#433A4B] leading-[1.6] ${
+                    className={`text-sm sm:text-[15px] text-[#F5EAD5] leading-[1.6] ${
                       isHi ? 'font-hindi' : ''
                     }`}
                   >
@@ -330,7 +330,7 @@ export function FestivalOfferBanner({
                         isHi ? 'font-hindi' : ''
                       }`}
                     >
-                      <Calendar className="w-3.5 h-3.5 text-[#7B5613] shrink-0" aria-hidden="true" />
+                      <Calendar className="w-3.5 h-3.5 text-[#FDE68A] shrink-0" aria-hidden="true" />
                       <span>{t(offer.dateNote)}</span>
                     </p>
                   )}
