@@ -295,7 +295,7 @@ export function Navbar() {
           aria-label={isHi ? 'ज्योतिष सेवा श्रेणियाँ' : 'Astrology Service Categories'}
           onMouseEnter={openServicesMenu}
           onMouseLeave={scheduleCloseServicesMenu}
-          className="hidden xl:block absolute inset-x-0 top-full border-t border-[#C89535]/25 border-b border-b-[#8F7448] bg-[#FCF7ED] elevation-e3"
+          className="hidden xl:block absolute left-1/2 -translate-x-1/2 top-full mt-1 w-full max-w-[820px] rounded-2xl border border-[#8F7448] bg-[#FCF7ED] elevation-e3"
         >
           <Container className="py-6">
             <div className="grid grid-cols-12 gap-6 items-start">
