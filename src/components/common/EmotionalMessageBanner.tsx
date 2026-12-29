@@ -148,23 +148,19 @@ export function EmotionalMessageBanner({ variant }: EmotionalMessageBannerProps)
           {/* Inner Antique Gold Hairline Frame */}
           <div className="relative z-10 overflow-hidden rounded-[17px] border border-[#8F7448] bg-gradient-to-r from-[#FCF2EA]/80 via-[#FFFDF9]/90 to-[#F8EBD9]/80 px-6 py-6 sm:px-10 sm:py-7 md:min-h-[132px] flex flex-col items-center justify-center text-center">
             {/* Left & Right Symmetrical Rotating Rangoli / Mandala Accents */}
-            <m.div
+            <div
               aria-hidden="true"
-              animate={prefersReduced ? undefined : { rotate: 360 }}
-              transition={{ duration: 42, repeat: Infinity, ease: 'linear' }}
-              className="pointer-events-none absolute -left-8 sm:-left-4 top-1/2 -translate-y-1/2 w-28 h-28 sm:w-36 sm:h-36 opacity-85"
+              className="aa-rangoli-spin pointer-events-none absolute -left-8 sm:-left-4 top-1/2 w-28 h-28 sm:w-36 sm:h-36 opacity-85"
             >
               <RangoliAccent className="w-full h-full" />
-            </m.div>
+            </div>
 
-            <m.div
+            <div
               aria-hidden="true"
-              animate={prefersReduced ? undefined : { rotate: -360 }}
-              transition={{ duration: 42, repeat: Infinity, ease: 'linear' }}
-              className="pointer-events-none absolute -right-8 sm:-right-4 top-1/2 -translate-y-1/2 w-28 h-28 sm:w-36 sm:h-36 opacity-85"
+              className="aa-rangoli-spin-reverse pointer-events-none absolute -right-8 sm:-right-4 top-1/2 w-28 h-28 sm:w-36 sm:h-36 opacity-85"
             >
               <RangoliAccent className="w-full h-full" />
-            </m.div>
+            </div>
 
             {/* Top Decorative Gold Divider with Soft Blinking Gem */}
             <div

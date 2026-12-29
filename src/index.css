@@ -249,6 +249,34 @@
   box-shadow: 0 18px 44px -14px rgba(200, 149, 53, 0.42), 0 0 26px -4px rgba(251, 113, 133, 0.28);
 }
 
+@keyframes aaRangoliSpin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+@keyframes aaRangoliSpinReverse {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(-360deg);
+  }
+}
+
+.aa-rangoli-spin {
+  animation: aaRangoliSpin 24s linear infinite;
+  will-change: transform;
+}
+
+.aa-rangoli-spin-reverse {
+  animation: aaRangoliSpinReverse 24s linear infinite;
+  will-change: transform;
+}
+
 .emotional-headline-blink {
   opacity: 1;
 }
