@@ -164,7 +164,7 @@ export default async function handler(
     }
 
     const rows = await queryRows<AdminUserRow[]>(
-      'SELECT id, email, password_hash, is_active FROM admin_users WHERE email = ? LIMIT 1',
+      'SELECT id, email, password_hash, is_active FROM admin_users WHERE LOWER(TRIM(email)) = LOWER(?) LIMIT 1',
       [email]
     );
 
