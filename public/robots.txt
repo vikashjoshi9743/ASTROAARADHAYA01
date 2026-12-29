@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /api/
 
 # Replace with your final custom domain after connecting a custom domain
-Sitemap: https://bulbul01.vercel.app/sitemap.xml
+Sitemap: https://astroaaradhaya-01.vercel.app/sitemap.xml
