@@ -37,3 +37,4 @@ export function FloralDivider({ className = '' }: { className?: string }) {
     </div>
   );
 }
+

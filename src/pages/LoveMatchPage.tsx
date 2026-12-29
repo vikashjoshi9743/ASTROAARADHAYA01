@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowRight, Calendar, Heart, Lock, MessageCircle, RotateCcw, Sparkles } from 'lucide-react';
+import { useRef, useState, type FormEvent } from 'react';
+import { ArrowRight, Calendar, Download, Heart, Lock, MessageCircle, RotateCcw, Sparkles } from 'lucide-react';
+import { FloralDivider } from '@/src/components/common/FloralDivider';
 import { Button } from '@/src/components/common/Button';
 import { Container } from '@/src/components/common/Container';
 import { DynamicTopBrandBanner } from '@/src/components/common/DynamicTopBrandBanner';
@@ -69,6 +70,27 @@ export function LoveMatchPage() {
   const [dobB, setDobB] = useState('');
   const [numError, setNumError] = useState<string | null>(null);
   const [pairResult, setPairResult] = useState<{ a: number; b: number } | null>(null);
+  const [downloadingCard, setDownloadingCard] = useState(false);
+  const keepsakeRef = useRef<HTMLDivElement>(null);
+
+  const handleDownloadKeepsake = async () => {
+    if (!keepsakeRef.current || downloadingCard) return;
+    setDownloadingCard(true);
+    try {
+      const { default: html2canvas } = await import('html2canvas');
+      const canvas = await html2canvas(keepsakeRef.current, {
+        scale: 2,
+        backgroundColor: '#F7EFE1',
+        useCORS: true,
+      });
+      const link = document.createElement('a');
+      link.download = 'astro-aaradhya-love-match-card.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } finally {
+      setDownloadingCard(false);
+    }
+  };
 
   useDocumentTitle(
     language === 'hi'
@@ -228,7 +250,10 @@ export function LoveMatchPage() {
 
               <div className="lg:col-span-7">
                 {pairResult && harmony ? (
-                  <div className="rounded-2xl border border-[#8F7448] bg-[#F7EFE1] p-6 space-y-5">
+                  <div
+                    ref={keepsakeRef}
+                    className="rounded-2xl border border-[#8F7448] bg-[#F7EFE1] p-6 space-y-5"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#C89535]/20">
                       <div className="flex items-center gap-3">
                         <Heart className="w-6 h-6 text-[#9E4B0F] fill-[#9E4B0F]/20 shrink-0" aria-hidden="true" />
@@ -293,6 +318,23 @@ export function LoveMatchPage() {
                           {language === 'hi' ? 'WhatsApp पर गहराई से पूछें' : 'Ask Aaradhya About This Match'}
                         </span>
                       </a>
+                      <button
+                        type="button"
+                        onClick={handleDownloadKeepsake}
+                        disabled={downloadingCard}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#8F7448] bg-[#FCF7ED] text-[#241937] hover:bg-[#F5EAD5] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {downloadingCard
+                            ? language === 'hi'
+                              ? 'कार्ड बन रहा है…'
+                              : 'Saving…'
+                            : language === 'hi'
+                              ? 'Keepsake Card डाउनलोड करें'
+                              : 'Download Keepsake Card'}
+                        </span>
+                      </button>
                       <button
                         type="button"
                         onClick={() => setPairResult(null)}
