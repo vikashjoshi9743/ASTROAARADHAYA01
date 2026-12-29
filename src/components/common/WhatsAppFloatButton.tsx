@@ -130,10 +130,16 @@ export function WhatsAppFloatButton() {
         aria-label={language === 'hi' ? 'WhatsApp सहायता विकल्प खोलें' : 'Open private consultation quick menu'}
         className="inline-flex items-center justify-center min-[360px]:justify-start gap-2 max-[359px]:w-12 max-[359px]:h-12 max-[359px]:p-0 min-[360px]:min-h-[44px] sm:min-h-[48px] min-[360px]:pl-2 min-[360px]:pr-4 min-[360px]:py-2 rounded-full bg-[#241937]/95 backdrop-blur-sm text-[#FCF7ED] hover:bg-[#352650] border border-[#C89535]/55 elevation-e4 transition-colors whitespace-nowrap cursor-pointer"
       >
-        <MessageCircle
-          className="min-[360px]:hidden w-5 h-5 text-[#E6C272] shrink-0"
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 512 512"
+          className="min-[360px]:hidden w-6 h-6 shrink-0"
           aria-hidden="true"
-        />
+        >
+          <rect width="512" height="512" rx="15%" fill="#25d366" />
+          <path fill="#25d366" stroke="#ffffff" strokeWidth="26" d="M123 393l14-65a138 138 0 1150 47z" />
+          <path fill="#ffffff" d="M308 273c-3-2-6-3-9 1l-12 16c-3 2-5 3-9 1-15-8-36-17-54-47-1-4 1-6 3-8l9-14c2-2 1-4 0-6l-12-29c-3-8-6-7-9-7h-8c-2 0-6 1-10 5-22 22-13 53 3 73 3 4 23 40 66 59 32 14 39 12 48 10 11-1 22-10 27-19 1-3 6-16 2-18" />
+        </svg>
         <img
           src="/images/astro-aaradhya-logo.webp"
           alt=""
