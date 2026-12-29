@@ -135,6 +135,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/banners/(.*)",
+      "destination": "/api/banners"
+    },
+    {
       "source": "/api/reviews/(.*)",
       "destination": "/api/reviews"
     },
