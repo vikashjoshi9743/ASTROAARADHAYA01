@@ -5,8 +5,8 @@ import { executeStatement, queryRows } from '../_lib/db.js';
 import { allowMethods, handleApiError, parseJsonBody, sendJson } from '../_lib/http.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
-  const pathname = new URL(req.url || '/api/faqs', 'http://localhost').pathname.replace(/\/+$/, '');
-  const id = pathname.startsWith('/api/faqs/') ? decodeURIComponent(pathname.slice('/api/faqs/'.length)) : '';
+  const pathname = new URL(req.url || '/api/guides', 'http://localhost').pathname.replace(/\/+$/, '');
+  const id = pathname.startsWith('/api/guides/') ? decodeURIComponent(pathname.slice('/api/guides/'.length)) : '';
 
   if (id) {
     if (!allowMethods(req, res, ['PATCH', 'DELETE'])) return;
@@ -15,9 +15,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
     try {
       if (req.method === 'DELETE') {
-        const result = await executeStatement(`DELETE FROM faqs WHERE id = ?`, [id]);
+        const result = await executeStatement(`DELETE FROM guides WHERE id = ?`, [id]);
         if (result.affectedRows === 0) {
-          sendJson(res, 404, { error: 'FAQ not found.' });
+          sendJson(res, 404, { error: 'Guide not found.' });
           return;
         }
         sendJson(res, 200, { ok: true, id });
@@ -26,7 +26,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
       const body = parseJsonBody(req) as Record<string, unknown>;
       await executeStatement(
-        `UPDATE faqs SET is_published = COALESCE(?, is_published), updated_at = NOW() WHERE id = ?`,
+        `UPDATE guides SET is_published = COALESCE(?, is_published), updated_at = NOW() WHERE id = ?`,
         [typeof body.isPublished === 'boolean' ? body.isPublished : null, id]
       );
       sendJson(res, 200, { ok: true, id });
@@ -47,17 +47,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
       const where = scope === 'admin' ? '' : 'WHERE is_published = TRUE';
       const rows = await queryRows<Record<string, unknown>[]>(
-        `SELECT id, faq_type AS "faqType", category, question, answer, sort_order AS "sortOrder", is_published AS "isPublished"
-         FROM faqs ${where} ORDER BY sort_order ASC, id ASC`
+        `SELECT id, slug, title, summary, content, image_url AS "imageUrl",
+                is_published AS "isPublished", updated_at AS "updatedAt"
+         FROM guides ${where} ORDER BY updated_at DESC`
       );
-
-      const serviceFaqs = rows.filter((r) => r.faqType === 'service');
-      const categorizedFaqs = rows.filter((r) => r.faqType !== 'service');
-
       sendJson(
         res,
         200,
-        { serviceFaqs, categorizedFaqs },
+        { guides: rows },
         scope === 'admin' ? undefined : 'public, s-maxage=60, stale-while-revalidate=300'
       );
       return;
@@ -67,22 +64,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     if (!session) return;
 
     const body = parseJsonBody(req) as Record<string, unknown>;
-    const newId = `faq-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+    const newId = `guide-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+    const slug = String(body.slug || newId).trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+
     await executeStatement(
-      `INSERT INTO faqs (id, faq_type, category, question, answer, sort_order, is_published)
-       VALUES (?, ?, ?, ?::jsonb, ?::jsonb, ?, ?)`,
+      `INSERT INTO guides (id, slug, title, summary, content, image_url, is_published)
+       VALUES (?, ?, ?::jsonb, ?::jsonb, ?::jsonb, ?, ?)`,
       [
         newId,
-        String(body.faqType || 'service'),
-        String(body.category || 'general'),
-        JSON.stringify(body.question || { en: '', hi: '' }),
-        JSON.stringify(body.answer || { en: '', hi: '' }),
-        Number(body.sortOrder || 0),
+        slug,
+        JSON.stringify(body.title || { en: '', hi: '' }),
+        JSON.stringify(body.summary || { en: '', hi: '' }),
+        JSON.stringify(body.content || { en: '', hi: '' }),
+        String(body.imageUrl || ''),
         body.isPublished !== false,
       ]
     );
-    sendJson(res, 201, { ok: true, id: newId });
+    sendJson(res, 201, { ok: true, id: newId, slug });
   } catch (err) {
     handleApiError(res, err);
   }
 }
+

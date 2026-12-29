@@ -135,6 +135,18 @@
   ],
   "rewrites": [
     {
+      "source": "/api/reviews/(.*)",
+      "destination": "/api/reviews"
+    },
+    {
+      "source": "/api/faqs/(.*)",
+      "destination": "/api/faqs"
+    },
+    {
+      "source": "/api/guides/(.*)",
+      "destination": "/api/guides"
+    },
+    {
       "source": "/admin",
       "destination": "/"
     },
