@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react';
-import { usePrefersReducedMotion } from '@/src/hooks/usePrefersReducedMotion';
 
 const FLOWERS = [
   { left: '5%', delay: '0s', duration: '6.2s', size: 22, color: '#F59E0B', center: '#FEF3C7' },
@@ -28,9 +27,6 @@ const RAY_ANGLES = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
  * shifting aura, and multi-ray firework bursts for active festival banners.
  */
 export function FestiveEffectsOverlay({ dense = false }: { dense?: boolean }) {
-  const reduced = usePrefersReducedMotion();
-  if (reduced) return null;
-
   const activeFireworks = dense ? FIREWORKS : FIREWORKS.slice(0, 3);
   const activeFlowers = dense ? FLOWERS : FLOWERS.slice(0, 5);
 
