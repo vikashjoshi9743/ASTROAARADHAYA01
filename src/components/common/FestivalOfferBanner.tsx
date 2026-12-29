@@ -126,7 +126,7 @@ export function FestivalOfferBanner({
         data-festival-placement={placement}
         data-festival-variant="tile"
         aria-label={t(offer.badge)}
-        className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/55 bg-gradient-to-br from-[#FFFDF9] via-[#FCF7ED] to-[#F4E7CF] flex flex-col justify-between h-full ${className}`}
+        className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/55 bg-gradient-to-br from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] flex flex-col justify-between h-full ${className}`}
       >
         <FestiveEffectsOverlay />
         <div className="relative z-10 flex flex-col h-full">
@@ -220,7 +220,7 @@ export function FestivalOfferBanner({
         data-festival-placement={placement}
         data-festival-variant="banner"
         aria-label={t(offer.badge)}
-        className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/50 bg-gradient-to-br from-[#FFFDF9] via-[#FCF7ED] to-[#F6ECDA] ${className}`}
+        className={`festival-offer-glow festival-offer-shimmer relative overflow-hidden rounded-2xl border border-[#C89535]/50 bg-gradient-to-br from-[#241937] via-[#2F2147] to-[#241937] text-[#FCF7ED] ${className}`}
       >
         <FestiveEffectsOverlay dense />
         <div className="relative z-10">
