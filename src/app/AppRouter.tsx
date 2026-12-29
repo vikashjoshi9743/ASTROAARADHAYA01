@@ -165,6 +165,7 @@ export function AppRouter() {
       <RouteTracker />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
+          <Route path="/admin" element={<AdminFestivalsPage />} />
           <Route path="/admin/festivals" element={<AdminFestivalsPage />} />
           <Route path="/admin/settings" element={<AdminFestivalsPage initialTab="settings" />} />
           <Route
