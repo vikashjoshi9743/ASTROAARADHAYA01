@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { CheckCircle2, Clock, Lock, MessageCircle, Sparkles, X } from 'lucide-react';
+import { FestiveEffectsOverlay } from '@/src/components/common/FestiveEffectsOverlay';
 import { useFestivalOffer } from '@/src/contexts/FestivalOffersContext';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { useServiceCatalog } from '@/src/contexts/ServiceCatalogContext';
@@ -195,6 +196,7 @@ export function FirstIntroModal({ initialOpen = false }: FirstIntroModalProps) {
               {/* Left Compact Editorial Plum Panel */}
               <div className="relative overflow-hidden bg-gradient-to-br from-[#241937] via-[#2B1F42] to-[#1D142E] text-[#FCF7ED] px-5 py-4 pr-12 md:p-6 md:pr-6 flex flex-col justify-between gap-4 border-b md:border-b-0 md:border-r border-[#C89535]/30">
                 <MandalaCornerArc />
+                {festivalOffer && <FestiveEffectsOverlay dense />}
 
                 <div className="relative z-10 space-y-2">
                   <p

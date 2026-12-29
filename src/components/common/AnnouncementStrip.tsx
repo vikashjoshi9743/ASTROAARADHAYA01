@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Clock, MessageCircle, Sparkles } from 'lucide-react';
+import { FestiveEffectsOverlay } from '@/src/components/common/FestiveEffectsOverlay';
 import { useFestivalOffer } from '@/src/contexts/FestivalOffersContext';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { useSiteBanners } from '@/src/contexts/SiteBannersContext';
@@ -36,9 +37,10 @@ export function AnnouncementStrip() {
         data-festival-offer={activeOffer.id}
         data-festival-placement="strip"
         aria-label={t(activeOffer.badge)}
-        className="relative z-30 w-full bg-[#241937] text-[#FCF7ED] border-b border-[#C89535]/50 min-h-[44px] px-4 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs"
+        className="relative z-30 w-full overflow-hidden bg-gradient-to-r from-[#241937] via-[#32214E] to-[#241937] text-[#FCF7ED] border-b border-[#C89535]/50 min-h-[44px] px-4 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs"
       >
-        <div className="inline-flex items-center gap-2 text-center">
+        <FestiveEffectsOverlay />
+        <div className="relative z-10 inline-flex items-center gap-2 text-center">
           <span
             aria-hidden="true"
             className="festival-offer-dot h-2 w-2 rounded-full bg-[#E6C272] shrink-0"
@@ -53,7 +55,7 @@ export function AnnouncementStrip() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center gap-1 min-h-[44px] px-4 py-2 rounded-full bg-[#E6C272] text-[#241937] hover:bg-[#F3D895] text-xs font-semibold transition-colors whitespace-nowrap ${
+          className={`relative z-10 inline-flex items-center gap-1 min-h-[44px] px-4 py-2 rounded-full bg-[#E6C272] text-[#241937] hover:bg-[#F3D895] text-xs font-semibold transition-colors whitespace-nowrap ${
             isHi ? 'font-hindi' : ''
           }`}
         >

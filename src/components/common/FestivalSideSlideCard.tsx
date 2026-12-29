@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
 import { CalendarDays, MessageCircle, Sparkles, X } from 'lucide-react';
+import { FestiveEffectsOverlay } from '@/src/components/common/FestiveEffectsOverlay';
 import { useFestivalOffer } from '@/src/contexts/FestivalOffersContext';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import {
@@ -176,7 +177,7 @@ export function FestivalSideSlideCard() {
             className={`fixed z-40 w-[min(328px,calc(100vw-1.5rem))] ${positionClass}`}
           >
             {/* Outer drop-shadow wrapper preserves shadow along the angled clip-path */}
-            <div className="relative drop-shadow-[0_18px_36px_rgba(30,20,48,0.28)]">
+            <div className="aa-festive-float relative drop-shadow-[0_18px_36px_rgba(30,20,48,0.28)]">
               {/* Close (X) button anchored cleanly at the unclipped safe corner */}
               <button
                 type="button"
@@ -227,6 +228,7 @@ export function FestivalSideSlideCard() {
                         className="h-full w-full object-cover"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1430]/85 via-[#1E1430]/25 to-transparent" />
+                      <FestiveEffectsOverlay />
                       <div
                         className={`absolute bottom-2.5 flex items-center gap-1.5 text-[#F3D28B] ${
                           isLeft ? 'left-3.5 right-10' : 'left-10 right-3.5 justify-end'
@@ -243,8 +245,9 @@ export function FestivalSideSlideCard() {
                       </div>
                     </div>
                   ) : (
-                    <div className="relative px-4 pt-12 pb-3.5 bg-gradient-to-br from-[#241937] via-[#311F4E] to-[#1E1430] text-[#FCF7ED]">
-                      <div className="flex items-center gap-1.5 text-[#F3D28B]">
+                    <div className="relative overflow-hidden px-4 pt-12 pb-3.5 bg-gradient-to-br from-[#241937] via-[#311F4E] to-[#1E1430] text-[#FCF7ED]">
+                      <FestiveEffectsOverlay />
+                      <div className="relative z-10 flex items-center gap-1.5 text-[#F3D28B]">
                         <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span
                           className={`text-[11px] font-semibold tracking-[0.06em] ${
