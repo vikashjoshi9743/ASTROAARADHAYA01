@@ -113,7 +113,7 @@ export function RelationshipHeroSection() {
       )}
 
       {/* Main Content Foreground — Balanced Editorial Height so next section peeks above fold */}
-      <Container className="relative z-10 py-8 sm:py-10 lg:py-8 px-6 sm:px-10 lg:min-h-[430px] xl:min-h-[460px] flex items-center">
+      <Container className="relative z-10 py-6 sm:py-8 lg:py-6 px-6 sm:px-10 lg:min-h-[370px] xl:min-h-[395px] flex items-center">
         <div className="w-full lg:w-[49%] xl:w-[47%]">
           <div className="flex flex-col items-start">
             <div className="flex items-center gap-2 w-full max-w-md">

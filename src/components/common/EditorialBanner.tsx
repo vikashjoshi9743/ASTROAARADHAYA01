@@ -37,7 +37,7 @@ export function EditorialBanner({
   const [imgError, setImgError] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-[#FCF7ED] border-b border-[#C89535]/30 py-7 sm:py-9 lg:py-11">
+    <section className="relative overflow-hidden bg-[#FCF7ED] border-b border-[#C89535]/30 py-6 sm:py-7 lg:py-6">
       {/* Subtle warm radial glow matching top home banner ambiance */}
       <div
         aria-hidden="true"
@@ -98,7 +98,7 @@ export function EditorialBanner({
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl border border-[#8F7448] bg-[#FFFDF9] p-2 shadow-[0_16px_40px_-22px_rgba(36,25,55,0.24)]">
               <div
-                className={`relative w-full overflow-hidden rounded-xl bg-[#F5ECDA] max-h-[290px] sm:max-h-[320px] ${
+                className={`relative w-full overflow-hidden rounded-xl bg-[#F5ECDA] max-h-[240px] sm:max-h-[250px] ${
                   imageAspect === 'fourThree' ? 'aspect-[4/3]' : 'aspect-video'
                 }`}
               >
