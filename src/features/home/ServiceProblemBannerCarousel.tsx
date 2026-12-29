@@ -88,7 +88,7 @@ export function ServiceProblemBannerCarousel() {
   const total = homeSlides.length;
   const safeIndex = total > 0 ? activeIndex % total : 0;
   const activeSlide = homeSlides[safeIndex];
-  const intervalMs = Math.max(800, Number(carouselIntervalMs) || 1500);
+  const intervalMs = Math.max(800, Number(carouselIntervalMs) || 2000);
 
   const centerTabHorizontally = useCallback((index: number) => {
     const list = tabListRef.current;
