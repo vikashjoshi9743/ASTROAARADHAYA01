@@ -254,6 +254,13 @@ export function LoveMatchPage() {
                     ref={keepsakeRef}
                     className="rounded-2xl border border-[#8F7448] bg-[#F7EFE1] p-6 space-y-5"
                   >
+                    <div className="rounded-xl overflow-hidden border border-[#C89535]/60">
+                      <img
+                        src="/images/hero-astro-aaradhya-desktop.webp"
+                        alt="ASTRO AARADHYA"
+                        className="w-full h-24 sm:h-28 object-cover"
+                      />
+                    </div>
                     <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#C89535]/20">
                       <div className="flex items-center gap-3">
                         <Heart className="w-6 h-6 text-[#9E4B0F] fill-[#9E4B0F]/20 shrink-0" aria-hidden="true" />

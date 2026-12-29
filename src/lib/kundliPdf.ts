@@ -144,7 +144,7 @@ function pdfFooterHtml(lang: 'en' | 'hi', pageNum: number, totalPages: number): 
   return `
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid #C89535;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#6E6178;">
       <span>${lang === 'hi' ? 'एस्ट्रो आराध्या — गोपनीय वैदिक ज्योतिष एवं जन्म कुंडली रिपोर्ट' : 'ASTRO AARADHYA — Vedic Astrology & Janam Kundli Report'}</span>
-      <span>${lang === 'hi' ? `पृष्ठ ${pageNum} / ${totalPages}` : `Page ${pageNum} of ${totalPages}`} · bulbul01.vercel.app</span>
+      <span>${lang === 'hi' ? `पृष्ठ ${pageNum} / ${totalPages}` : `Page ${pageNum} of ${totalPages}`} · astroaaradhaya-01.vercel.app</span>
     </div>
   `;
 }
@@ -152,6 +152,9 @@ function pdfFooterHtml(lang: 'en' | 'hi', pageNum: number, totalPages: number): 
 function pdfHeaderHtml(lang: 'en' | 'hi', logoSrc: string, titleEn: string, titleHi: string): string {
   return `
     <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:2px solid #C89535;margin-bottom:16px;">
+      <div style="margin-bottom:10px;border-radius:10px;overflow:hidden;border:1px solid #C89535;">
+        <img src="${window.location.origin}/images/hero-astro-aaradhya-desktop.webp" alt="ASTRO AARADHYA" style="width:100%;height:78px;object-fit:cover;display:block;" />
+      </div>
       <div style="display:flex;align-items:center;gap:12px;">
         <img src="${logoSrc}" alt="ASTRO AARADHYA" width="52" height="52" style="width:52px;height:52px;border-radius:12px;object-fit:contain;border:1px solid #C89535;background:#FCF7ED;padding:3px;" />
         <div>
