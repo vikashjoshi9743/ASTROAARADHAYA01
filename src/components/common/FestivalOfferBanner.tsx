@@ -108,7 +108,7 @@ export function FestivalOfferBanner({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-[#E6C272] text-[#FCF7ED] hover:bg-[#F3D895] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-center ${
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-[#E6C272] text-[#241937] hover:bg-[#F3D895] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-center ${
               isHi ? 'font-hindi' : ''
             }`}
           >
@@ -190,7 +190,7 @@ export function FestivalOfferBanner({
               </p>
               {offer.dateNote && (
                 <p
-                  className={`inline-flex items-center gap-1.5 text-[11px] text-[#6E6178] leading-[1.45] pt-0.5 ${
+                  className={`inline-flex items-center gap-1.5 text-[11px] text-[#EBD9B7] leading-[1.45] pt-0.5 ${
                     isHi ? 'font-hindi' : ''
                   }`}
                 >
@@ -254,7 +254,7 @@ export function FestivalOfferBanner({
                   {liveBadge}
 
                   <h2
-                    className={`w-fit max-w-full font-semibold title-royal-gradient leading-[1.28] pb-1 ${
+                    className={`w-fit max-w-full font-semibold text-[#FCF7ED] leading-[1.28] pb-1 ${
                       compact
                         ? 'text-xl sm:text-[23px]'
                         : 'text-[22px] sm:text-[26px] lg:text-[28px]'
@@ -285,7 +285,7 @@ export function FestivalOfferBanner({
 
                   {offer.dateNote && (
                     <p
-                      className={`inline-flex items-center gap-1.5 text-xs text-[#6E6178] leading-[1.45] ${
+                      className={`inline-flex items-center gap-1.5 text-xs text-[#EBD9B7] leading-[1.45] ${
                         isHi ? 'font-hindi' : ''
                       }`}
                     >
@@ -307,7 +307,7 @@ export function FestivalOfferBanner({
                   {liveBadge}
 
                   <h2
-                    className={`w-fit max-w-full font-semibold title-royal-gradient leading-[1.28] pb-1 ${
+                    className={`w-fit max-w-full font-semibold text-[#FCF7ED] leading-[1.28] pb-1 ${
                       compact
                         ? 'text-xl sm:text-[22px]'
                         : 'text-[22px] sm:text-[26px]'
@@ -326,7 +326,7 @@ export function FestivalOfferBanner({
 
                   {offer.dateNote && (
                     <p
-                      className={`inline-flex items-center gap-1.5 text-xs text-[#6E6178] ${
+                      className={`inline-flex items-center gap-1.5 text-xs text-[#EBD9B7] ${
                         isHi ? 'font-hindi' : ''
                       }`}
                     >
