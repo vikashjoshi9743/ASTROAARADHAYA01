@@ -89,7 +89,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           announcementStrip: map.announcementStrip ?? null,
           homeHero: map.homeHero,
           carouselIntervalMs:
-            typeof map.carouselIntervalMs === 'number' ? map.carouselIntervalMs : 6000,
+            typeof map.carouselIntervalMs === 'number' ? map.carouselIntervalMs : 2000,
           pageBanners: map.pageBanners,
           homeSlides,
         };

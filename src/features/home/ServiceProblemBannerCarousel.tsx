@@ -116,7 +116,7 @@ export function ServiceProblemBannerCarousel() {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  const shouldAutoPlay = total > 1 && !isHovering && !prefersReduced;
+  const shouldAutoPlay = total > 1 && !isHovering;
 
   useEffect(() => {
     if (!shouldAutoPlay) return;
