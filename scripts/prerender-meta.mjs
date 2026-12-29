@@ -32,6 +32,16 @@ const ROUTES_META = [
     description: 'Explore 7 categories and 46 private readings for women: love, marriage astrology, married life, career, family & children, personal growth, Tarot & Vedic.',
   },
   {
+    route: '/free-kundli',
+    title: 'Free Vedic Kundli & Birth Chart (PDF) | Astro Aaradhya',
+    description: 'Generate your free Vedic Janam Kundli, Lagna & Navamsha charts, Nakshatra, and Vimshottari Dasha online with instant PDF download.',
+  },
+  {
+    route: '/hi/free-kundli',
+    title: 'मुफ़्त वैदिक कुंडली और जन्म पत्रिका (PDF) | एस्ट्रो आराध्या',
+    description: 'अपनी मुफ़्त वैदिक जन्म कुंडली, लग्न व नवमांश चार्ट, नक्षत्र और विंशोत्तरी दशा ऑनलाइन बनाएं और तुरंत PDF डाउनलोड करें।',
+  },
+  {
     route: '/love-compatibility',
     title: 'Love Match & 36-Guna Compatibility Tool | Astro Aaradhya',
     description: 'Check quick relationship harmony preview and book deep 36-Guna Ashtakoota & Navamsha Kundli matching privately with Astro Aaradhya.',
