@@ -16,6 +16,7 @@ import {
   Loader2,
   Lock,
   LogOut,
+  Menu,
   Plus,
   RefreshCw,
   Search,
@@ -223,6 +224,7 @@ export function AdminFestivalsPage({
   const [activeTab, setActiveTabState] = useState<AdminDashboardTab>(() =>
     parseAdminTab(searchParams.get('tab'), initialTab)
   );
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     const paramTab = searchParams.get('tab');
@@ -713,175 +715,306 @@ export function AdminFestivalsPage({
     );
   }
 
+  const liveFestivalCount = useMemo(
+    () => festivals.filter((f) => getCampaignStatus(f, todayIst) === 'live').length,
+    [festivals, todayIst]
+  );
+  const scheduledFestivalCount = useMemo(
+    () => festivals.filter((f) => getCampaignStatus(f, todayIst) === 'scheduled').length,
+    [festivals, todayIst]
+  );
+  const draftFestivalCount = useMemo(
+    () => festivals.filter((f) => getCampaignStatus(f, todayIst) === 'draft').length,
+    [festivals, todayIst]
+  );
+
+  const navGroups: Array<{
+    label: string;
+    items: Array<{
+      id: AdminDashboardTab;
+      label: string;
+      desc: string;
+      icon: typeof Sparkles;
+      badge?: number;
+    }>;
+  }> = [
+    {
+      label: 'Campaigns & Site',
+      items: [
+        {
+          id: 'festivals',
+          label: 'Festivals',
+          desc: 'Manage festival banners, strips, popups & side cards.',
+          icon: Sparkles,
+          badge: liveFestivalCount || undefined,
+        },
+        {
+          id: 'banners',
+          label: 'Top Banners',
+          desc: 'Edit hero images, page banners, strip & carousel slides.',
+          icon: Image,
+        },
+        {
+          id: 'services',
+          label: 'Services & Categories',
+          desc: 'Add, edit or toggle astrology categories and readings.',
+          icon: Layers,
+        },
+      ],
+    },
+    {
+      label: 'Clients & Content',
+      items: [
+        {
+          id: 'leads',
+          label: 'Leads & Inquiries',
+          desc: 'Track booking requests, contacts & follow-up notes.',
+          icon: Inbox,
+        },
+        {
+          id: 'reviews',
+          label: 'Reviews',
+          desc: 'Approve, add, edit or feature client testimonials.',
+          icon: Star,
+        },
+        {
+          id: 'faqs',
+          label: 'FAQs',
+          desc: 'Manage service and categorized bilingual questions.',
+          icon: HelpCircle,
+        },
+        {
+          id: 'guides',
+          label: 'Guides & Articles',
+          desc: 'Publish or update Vedic astrology guides and articles.',
+          icon: BookOpen,
+        },
+      ],
+    },
+    {
+      label: 'System',
+      items: [
+        {
+          id: 'settings',
+          label: 'Site Settings',
+          desc: 'Contact info, WhatsApp, social links & brand details.',
+          icon: Settings,
+        },
+      ],
+    },
+  ];
+
+  const activeNavMeta =
+    navGroups.flatMap((g) => g.items).find((item) => item.id === activeTab) ??
+    navGroups[0].items[0];
+
+  const handleSelectNav = (tab: AdminDashboardTab) => {
+    setActiveTab(tab);
+    setSidebarOpen(false);
+  };
+
   return (
-    <div className="min-h-screen bg-[#FCF7ED] text-[#241937]">
-      {/* Header Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#8F7448] bg-[#241937] text-[#FCF7ED]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Sparkles className="w-5 h-5 text-[#E6C272] shrink-0" aria-hidden="true" />
+    <div className="min-h-screen bg-[#F5EFE4] text-[#241937] flex">
+      {/* Mobile Sidebar Backdrop */}
+      {sidebarOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-[#241937]/60 backdrop-blur-[1px] lg:hidden"
+        />
+      )}
+
+      {/* Fixed Left Sidebar */}
+      <aside
+        aria-label="Admin navigation sidebar"
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#241937] text-[#FCF7ED] border-r border-[#C89535]/35 flex flex-col transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {/* Brand Header */}
+        <div className="px-5 py-4 border-b border-[#E6C272]/20 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/images/astro-aaradhya-logo.webp"
+              alt="Astro Aaradhya"
+              className="w-10 h-10 rounded-full object-contain border border-[#E6C272]/60 bg-[#FCF7ED] p-0.5 shrink-0"
+            />
             <div className="min-w-0">
-              <h1 className="font-editorial text-lg font-semibold leading-tight truncate">
-                Admin Dashboard
-              </h1>
-              <p className="text-[11px] text-[#E6C272] truncate">
-                {admin.email} · IST Date: {todayIst}
+              <p className="font-editorial text-sm font-bold tracking-[0.06em] text-[#FCF7ED] truncate">
+                ASTRO AARADHYA
+              </p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E6C272]">
+                Admin Console
               </p>
             </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={loadAdminList}
-              disabled={listLoading}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-[#E6C272]/40 bg-[#352650] text-[#FCF7ED] hover:border-[#E6C272] text-xs font-medium cursor-pointer disabled:opacity-60"
-            >
-              <RefreshCw
-                className={`w-3.5 h-3.5 ${listLoading ? 'animate-spin' : ''}`}
-                aria-hidden="true"
-              />
-              <span>Refresh</span>
-            </button>
-            <Link
-              to={ROUTES.home}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full border border-[#E6C272]/40 bg-[#352650] text-[#FCF7ED] hover:border-[#E6C272] text-xs font-medium"
-            >
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>View Site</span>
-            </Link>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-[#E6C272] text-[#241937] hover:bg-[#F3D895] text-xs font-semibold cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Logout</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
+            className="lg:hidden p-1.5 rounded-lg text-[#E6C272] hover:bg-white/10 cursor-pointer"
+          >
+            <X className="w-5 h-5" aria-hidden="true" />
+          </button>
         </div>
-      </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        {/* Admin Section Tabs */}
-        <div
+        {/* Navigation Groups */}
+        <nav
           role="tablist"
           aria-label="Admin sections"
-          className="flex w-full flex-wrap items-center gap-1.5 rounded-2xl border border-[#C89535]/40 bg-[#FFFDF9] p-2 shadow-sm"
+          className="flex-1 overflow-y-auto px-3 py-4 space-y-5"
         >
+          {navGroups.map((group) => (
+            <div key={group.label} className="space-y-1">
+              <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#E6C272]/70">
+                {group.label}
+              </p>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleSelectNav(item.id)}
+                    className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#E6C272] text-[#241937] font-semibold shadow-sm'
+                        : 'text-[#F5EAD5]/90 hover:bg-white/10 hover:text-[#FCF7ED]'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2.5 min-w-0">
+                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {typeof item.badge === 'number' && (
+                      <span
+                        className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums ${
+                          isActive
+                            ? 'bg-[#241937] text-[#E6C272]'
+                            : 'bg-[#1B6B46] text-[#FCF7ED]'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
+
+        {/* Sidebar Footer */}
+        <div className="p-4 border-t border-[#E6C272]/20 space-y-3 bg-[#1C132B]">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-[#FCF7ED] truncate">{admin.email}</p>
+            <p className="text-[11px] text-[#E6C272]/80 mt-0.5">IST Date: {todayIst}</p>
+          </div>
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === 'festivals'}
-            onClick={() => setActiveTab('festivals')}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === 'festivals'
-                ? 'bg-[#241937] text-[#FCF7ED]'
-                : 'text-[#433A4B] hover:bg-[#F5ECDA] hover:text-[#241937]'
-            }`}
+            onClick={handleLogout}
+            className="w-full inline-flex items-center justify-center gap-2 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E6C272]/40 bg-transparent text-[#FCF7ED] hover:bg-[#E6C272] hover:text-[#241937] text-xs font-semibold transition-colors cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Festivals</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'services'}
-            onClick={() => setActiveTab('services')}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === 'services'
-                ? 'bg-[#241937] text-[#FCF7ED]'
-                : 'text-[#433A4B] hover:bg-[#F5ECDA] hover:text-[#241937]'
-            }`}
-          >
-            <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Services & Categories</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'banners'}
-            onClick={() => setActiveTab('banners')}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === 'banners'
-                ? 'bg-[#241937] text-[#FCF7ED]'
-                : 'text-[#433A4B] hover:bg-[#F5ECDA] hover:text-[#241937]'
-            }`}
-          >
-            <Image className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Top Banners</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'leads'}
-            onClick={() => setActiveTab('leads')}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === 'leads'
-                ? 'bg-[#241937] text-[#FCF7ED]'
-                : 'text-[#433A4B] hover:bg-[#F5ECDA] hover:text-[#241937]'
-            }`}
-          >
-            <Inbox className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Leads</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'reviews'}
-            onClick={() => setActiveTab('reviews')}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === 'reviews'
-                ? 'bg-[#241937] text-[#FCF7ED]'
-                : 'text-[#433A4B] hover:bg-[#F5ECDA] hover:text-[#241937]'
-            }`}
-          >
-            <Star className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Reviews</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'faqs'}
-            onClick={() => setActiveTab('faqs')}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === 'faqs'
-                ? 'bg-[#241937] text-[#FCF7ED]'
-                : 'text-[#433A4B] hover:bg-[#F5ECDA] hover:text-[#241937]'
-            }`}
-          >
-            <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>FAQs</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'guides'}
-            onClick={() => setActiveTab('guides')}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === 'guides'
-                ? 'bg-[#241937] text-[#FCF7ED]'
-                : 'text-[#433A4B] hover:bg-[#F5ECDA] hover:text-[#241937]'
-            }`}
-          >
-            <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Guides</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'settings'}
-            onClick={() => setActiveTab('settings')}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === 'settings'
-                ? 'bg-[#241937] text-[#FCF7ED]'
-                : 'text-[#433A4B] hover:bg-[#F5ECDA] hover:text-[#241937]'
-            }`}
-          >
-            <Settings className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Site Settings</span>
+            <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Sign Out</span>
           </button>
         </div>
+      </aside>
+
+      {/* Main Content Shell */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Sticky Top Bar */}
+        <header className="sticky top-0 z-30 border-b border-[#C89535]/35 bg-[#FFFDF9]/95 backdrop-blur-sm">
+          <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                aria-label="Open admin menu"
+                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#C89535]/50 bg-[#FCF7ED] text-[#241937] hover:bg-[#F5ECDA] cursor-pointer shrink-0"
+              >
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              </button>
+              <div className="min-w-0">
+                <h1 className="font-editorial text-xl sm:text-2xl font-semibold text-[#241937] leading-tight truncate">
+                  {activeNavMeta.label}
+                </h1>
+                <p className="text-xs text-[#6E6178] truncate hidden sm:block">
+                  {activeNavMeta.desc}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={loadAdminList}
+                disabled={listLoading}
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl border border-[#C89535]/50 bg-[#FCF7ED] text-[#241937] hover:bg-[#F5ECDA] text-xs font-semibold cursor-pointer disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 ${listLoading ? 'animate-spin' : ''}`}
+                  aria-hidden="true"
+                />
+                <span className="hidden sm:inline">Refresh</span>
+              </button>
+              <Link
+                to={ROUTES.home}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#241937] text-[#FCF7ED] hover:bg-[#352650] text-xs font-semibold"
+              >
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">View Site</span>
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+          {/* Quick KPI Overview Row (shown on Festivals home tab) */}
+          {activeTab === 'festivals' && (
+            <section
+              aria-label="Admin overview stats"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
+            >
+              <div className="rounded-2xl border border-[#C89535]/35 bg-[#FFFDF9] p-4 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7B5613]">
+                  Total Festivals
+                </p>
+                <p className="mt-1 font-editorial text-2xl sm:text-3xl font-bold text-[#241937] tabular-nums">
+                  {festivals.length}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#1B6B46]/30 bg-[#F2FAF5] p-4 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1B6B46]">
+                  Live Now
+                </p>
+                <p className="mt-1 font-editorial text-2xl sm:text-3xl font-bold text-[#1B6B46] tabular-nums">
+                  {liveFestivalCount}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#8F7448]/40 bg-[#FBF2DF] p-4 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7B5613]">
+                  Scheduled
+                </p>
+                <p className="mt-1 font-editorial text-2xl sm:text-3xl font-bold text-[#7B5613] tabular-nums">
+                  {scheduledFestivalCount}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#C89535]/35 bg-[#FFFDF9] p-4 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6E6178]">
+                  Drafts
+                </p>
+                <p className="mt-1 font-editorial text-2xl sm:text-3xl font-bold text-[#433A4B] tabular-nums">
+                  {draftFestivalCount}
+                </p>
+              </div>
+            </section>
+          )}
 
         {activeTab === 'services' ? (
           <AdminServicesManager
@@ -1601,7 +1734,8 @@ export function AdminFestivalsPage({
         )}
         </>
         )}
-      </main>
+        </main>
+      </div>
 
       {/* Accessible Delete Confirmation Modal */}
       {deleteTarget && (

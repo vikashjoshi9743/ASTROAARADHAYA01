@@ -139,6 +139,10 @@
       "destination": "/api/banners"
     },
     {
+      "source": "/api/services/(.*)",
+      "destination": "/api/services"
+    },
+    {
       "source": "/api/reviews/(.*)",
       "destination": "/api/reviews"
     },
