@@ -23,6 +23,8 @@ interface EditorialServiceTierCardProps {
   wide?: boolean;
   isHindi?: boolean;
   footerNote?: string;
+  /** When true, hides the entire readings list panel (keeps cards compact) */
+  hideList?: boolean;
   /** When true, keeps the readings list collapsed by default inside a clickable toggle */
   collapsibleList?: boolean;
   /** Label shown on the collapse/expand toggle button */
@@ -55,6 +57,7 @@ export function EditorialServiceTierCard({
   wide = false,
   isHindi = false,
   footerNote,
+  hideList = false,
   collapsibleList = false,
   collapseToggleLabel,
   actions,
@@ -126,7 +129,7 @@ export function EditorialServiceTierCard({
     </div>
   );
 
-  const listPanel = (
+  const listPanel = hideList ? null : (
     <div
       className={
         hasRichContent

@@ -117,8 +117,7 @@ export function LifeSolutionsSection() {
                   listLabel={card.listLabel}
                   bullets={card.bulletItems.map((b) => b.label)}
                   bulletItems={card.bulletItems}
-                  collapsibleList
-                  collapseToggleLabel={card.collapseToggleLabel}
+                  hideList
                   footerNote={card.footerNote}
                   isHindi={isHi}
                   className="h-full"
