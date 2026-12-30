@@ -123,8 +123,8 @@ export function Navbar() {
         scrolled || mobileOpen || servicesMenuOpen ? 'elevation-e2' : ''
       }`}
     >
-      <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-14 max-[359px]:px-2">
-        <div className="flex h-16 sm:h-[72px] items-center justify-between gap-2 sm:gap-3 xl:gap-3 2xl:gap-6">
+      <div className="mx-auto w-full max-w-[1520px] px-3 sm:px-5 lg:px-6 xl:px-5 2xl:px-10 max-[359px]:px-2">
+        <div className="flex h-[68px] sm:h-[76px] xl:h-[84px] items-center justify-between gap-2 sm:gap-3 xl:gap-3 2xl:gap-5">
           {/* Brand Identity */}
           <Link
             to={localizePath(ROUTES.home, language)}
@@ -142,7 +142,7 @@ export function Navbar() {
           {/* Primary Desktop Navigation */}
           <nav
             aria-label={t(SITE_COPY.nav.primaryNavAria)}
-            className="hidden xl:flex items-center gap-2 2xl:gap-4"
+            className="hidden xl:flex items-center gap-0.5 min-[1360px]:gap-1.5 2xl:gap-3"
           >
             {NAVIGATION_ITEMS.map((item) => {
               const isServices = item.path === ROUTES.services;
@@ -166,7 +166,7 @@ export function Navbar() {
                       aria-haspopup="menu"
                       aria-expanded={servicesMenuOpen}
                       className={({ isActive }) =>
-                        `relative inline-flex items-center gap-1 min-h-[44px] px-1.5 2xl:px-2 py-2 text-[13px] 2xl:text-sm font-medium tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                        `relative inline-flex items-center gap-1 min-h-[44px] px-1.5 min-[1360px]:px-2 py-2 text-[15px] min-[1340px]:text-[16px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 ${
                           isActive || servicesMenuOpen
                             ? 'text-[#7B5613]'
                             : 'text-[#433A4B] hover:text-[#241937]'
@@ -177,14 +177,14 @@ export function Navbar() {
                         <>
                           <span>{t(item.label)}</span>
                           <ChevronDown
-                            className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                            className={`w-4 h-4 transition-transform duration-150 ${
                               servicesMenuOpen ? 'rotate-180 text-[#7B5613]' : 'opacity-75'
                             }`}
                             aria-hidden="true"
                           />
                           <span
                             aria-hidden="true"
-                            className={`absolute left-0 right-0 bottom-1 h-[2px] rounded-full bg-[#C89535] transition-opacity duration-150 ${
+                            className={`absolute left-1.5 right-1.5 min-[1360px]:left-2 min-[1360px]:right-2 bottom-1 h-[2px] rounded-full bg-[#C89535] transition-opacity duration-150 ${
                               isActive || servicesMenuOpen ? 'opacity-100' : 'opacity-0'
                             }`}
                           />
@@ -205,7 +205,7 @@ export function Navbar() {
                     setServicesMenuOpen(false);
                   }}
                   className={({ isActive }) =>
-                    `relative inline-flex items-center min-h-[44px] px-1.5 2xl:px-2 py-2 text-[13px] 2xl:text-sm font-medium tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                    `relative inline-flex items-center min-h-[44px] px-1.5 min-[1360px]:px-2 py-2 text-[15px] min-[1340px]:text-[16px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 ${
                       isActive
                         ? 'text-[#7B5613]'
                         : 'text-[#433A4B] hover:text-[#241937]'
@@ -217,7 +217,7 @@ export function Navbar() {
                       <span>{t(item.label)}</span>
                       <span
                         aria-hidden="true"
-                        className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#C89535] transition-opacity duration-150 ${
+                        className={`absolute left-1.5 right-1.5 min-[1360px]:left-2 min-[1360px]:right-2 bottom-1 h-[2px] rounded-full bg-[#C89535] transition-opacity duration-150 ${
                           isActive ? 'opacity-100' : 'opacity-0'
                         }`}
                       />
@@ -476,7 +476,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-cosmic-navigation"
-          className="xl:hidden border-t border-[#C89535]/25 bg-[#FCF7ED] max-h-[calc(100vh-4rem)] supports-[height:100dvh]:max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] pb-[env(safe-area-inset-bottom)] overflow-y-auto elevation-e3"
+          className="xl:hidden border-t border-[#C89535]/25 bg-[#FCF7ED] max-h-[calc(100vh-68px)] sm:max-h-[calc(100vh-76px)] supports-[height:100dvh]:max-h-[calc(100dvh-68px-env(safe-area-inset-top))] sm:supports-[height:100dvh]:max-h-[calc(100dvh-76px-env(safe-area-inset-top))] pb-[env(safe-area-inset-bottom)] overflow-y-auto elevation-e3"
         >
           <Container className="py-4 space-y-4">
             <nav

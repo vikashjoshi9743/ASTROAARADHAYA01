@@ -118,23 +118,29 @@ export function BrandMark({ compact = false, iconOnly = false }: BrandMarkProps)
   }
 
   return (
-    <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap max-[359px]:whitespace-normal max-[359px]:min-w-0 shrink-0 max-[359px]:shrink">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 xl:gap-3 whitespace-nowrap max-[359px]:min-w-0 shrink-0 max-[359px]:shrink">
       {logoImg(
         compact
-          ? 'w-8 h-8 sm:w-9 sm:h-9 shrink-0'
-          : 'w-11 h-11 sm:w-12 sm:h-12 shrink-0',
+          ? 'w-10 h-10 max-[359px]:w-9 max-[359px]:h-9 shrink-0'
+          : 'w-[52px] h-[52px] xl:w-[60px] xl:h-[60px] shrink-0',
         true
       )}
       {compact ? (
-        <span className="font-editorial text-xs sm:text-sm font-bold tracking-[0.04em] sm:tracking-[0.08em] text-[#241937] whitespace-nowrap max-[359px]:whitespace-normal leading-[1.2]">
-          ASTRO AARADHYA
+        <span className="flex flex-col leading-none min-w-0">
+          <span className="font-editorial text-[15px] max-[359px]:text-[13px] font-bold tracking-[0.04em] text-[#241937] whitespace-nowrap leading-[1.15]">
+            ASTRO AARADHYA
+          </span>
+          <span className="mt-0.5 text-[9.5px] max-[359px]:text-[8.5px] font-semibold uppercase tracking-[0.04em] text-[#7B5613] whitespace-nowrap leading-[1.15]">
+            <span className="hidden min-[430px]:inline">Vedic Astrology &amp; Guidance</span>
+            <span className="min-[430px]:hidden">Vedic Astrology</span>
+          </span>
         </span>
       ) : (
         <span className="flex flex-col leading-none">
-          <span className="font-editorial font-bold tracking-[0.06em] 2xl:tracking-[0.08em] text-[#241937] text-[15px] sm:text-base 2xl:text-lg whitespace-nowrap leading-[1.15]">
+          <span className="font-editorial font-bold tracking-[0.05em] 2xl:tracking-[0.07em] text-[#241937] text-[19px] xl:text-[22px] whitespace-nowrap leading-[1.12]">
             ASTRO AARADHYA
           </span>
-          <span className="mt-1 text-[10px] 2xl:text-[11px] font-semibold uppercase tracking-[0.04em] 2xl:tracking-[0.08em] text-[#7B5613] whitespace-nowrap leading-[1.15]">
+          <span className="mt-1 text-[10.5px] xl:text-[11px] 2xl:text-[11.5px] font-semibold uppercase tracking-[0.03em] 2xl:tracking-[0.05em] text-[#7B5613] whitespace-nowrap leading-[1.15]">
             Vedic Astrology &amp; Relationship Guidance
           </span>
         </span>
