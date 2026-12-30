@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { Lock, Sparkles, UserCheck, type LucideIcon } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
+import { ChevronDown, Lock, Sparkles, UserCheck, type LucideIcon } from 'lucide-react';
 
 export interface EditorialServiceBulletItem {
   label: string;
@@ -23,6 +23,10 @@ interface EditorialServiceTierCardProps {
   wide?: boolean;
   isHindi?: boolean;
   footerNote?: string;
+  /** When true, keeps the readings list collapsed by default inside a clickable toggle */
+  collapsibleList?: boolean;
+  /** Label shown on the collapse/expand toggle button */
+  collapseToggleLabel?: string;
   actions: ReactNode;
   className?: string;
 }
@@ -51,10 +55,14 @@ export function EditorialServiceTierCard({
   wide = false,
   isHindi = false,
   footerNote,
+  collapsibleList = false,
+  collapseToggleLabel,
   actions,
   className = '',
 }: EditorialServiceTierCardProps) {
   const [imgError, setImgError] = useState(false);
+  const [listExpanded, setListExpanded] = useState(false);
+  const listRegionId = useId();
   const BadgeIcon = ServiceIcon ?? Sparkles;
 
   const normalizedBullets: readonly EditorialServiceBulletItem[] =
@@ -122,7 +130,9 @@ export function EditorialServiceTierCard({
     <div
       className={
         hasRichContent
-          ? `w-full rounded-2xl border p-3.5 sm:p-4 transition-colors duration-300 ${
+          ? `w-full rounded-2xl border ${
+              collapsibleList && !listExpanded ? 'p-1.5 sm:p-2' : 'p-3.5 sm:p-4'
+            } transition-colors duration-300 ${
               featured
                 ? 'bg-[#FFFDF9]/95 border-[#4B2E8A]/25'
                 : 'bg-[#FFFDF9]/90 border-[#C89535]/28 group-hover:bg-[#FFFDF9]/95 group-hover:border-[#4B2E8A]/35 group-focus-within:border-[#4B2E8A]/35'
@@ -130,55 +140,124 @@ export function EditorialServiceTierCard({
           : 'mt-3.5 w-full max-w-[296px]'
       }
     >
-      {listLabel && (
-        <p
-          className={`mb-2.5 text-[10.5px] font-semibold transition-colors duration-300 ${
-            featured
-              ? 'text-[#4B2E8A]'
-              : 'text-[#7B5613] group-hover:text-[#4B2E8A] group-focus-within:text-[#4B2E8A]'
-          } ${isHindi ? 'font-hindi' : 'uppercase tracking-[0.1em]'}`}
-        >
-          {listLabel}
-        </p>
-      )}
-
-      <ul
-        className={`text-[13px] text-[#433A4B] leading-[1.45] ${
-          wide ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5' : 'space-y-2'
-        } ${isHindi ? 'font-hindi' : ''}`}
-      >
-        {normalizedBullets.map((item, idx) => (
-          <li key={idx} className="flex items-start gap-2.5 min-w-0">
-            <span
-              aria-hidden="true"
-              className={`mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 transition-colors duration-300 ${
-                featured
-                  ? 'bg-[#4B2E8A]'
-                  : 'bg-[#C89535] group-hover:bg-[#4B2E8A] group-focus-within:bg-[#4B2E8A]'
+      {collapsibleList ? (
+        <>
+          <button
+            type="button"
+            aria-expanded={listExpanded}
+            aria-controls={listRegionId}
+            onClick={() => setListExpanded((prev) => !prev)}
+            className={`w-full flex items-center justify-between gap-2 min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer ${
+              featured
+                ? 'text-[#4B2E8A] hover:bg-[#F4EEF9]'
+                : 'text-[#7B5613] hover:bg-[#F5ECDA] group-hover:text-[#4B2E8A] group-focus-within:text-[#4B2E8A]'
+            } ${isHindi ? 'font-hindi' : ''}`}
+          >
+            <span>{collapseToggleLabel ?? footerNote ?? listLabel}</span>
+            <ChevronDown
+              className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                listExpanded ? 'rotate-180' : ''
               }`}
+              aria-hidden="true"
             />
-            <div className="min-w-0">
-              <span className="font-medium text-[#2E2236]">{item.label}</span>
-              {item.meta && (
-                <span className="block text-[11px] font-normal text-[#7B6559] mt-0.5 leading-snug">
-                  {item.meta}
-                </span>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
+          </button>
 
-      {footerNote && (
-        <p
-          className={`mt-3 pt-2.5 border-t border-[#C89535]/25 text-xs font-semibold transition-colors duration-300 ${
-            featured
-              ? 'text-[#4B2E8A]'
-              : 'text-[#7B5613] group-hover:text-[#4B2E8A] group-focus-within:text-[#4B2E8A]'
-          } ${wide ? 'text-left' : 'text-center'} ${isHindi ? 'font-hindi' : ''}`}
-        >
-          {footerNote}
-        </p>
+          {listExpanded && (
+            <div id={listRegionId} className="mt-2.5 pt-2.5 border-t border-[#C89535]/25 px-1.5">
+              {listLabel && (
+                <p
+                  className={`mb-2.5 text-[10.5px] font-semibold transition-colors duration-300 ${
+                    featured
+                      ? 'text-[#4B2E8A]'
+                      : 'text-[#7B5613] group-hover:text-[#4B2E8A] group-focus-within:text-[#4B2E8A]'
+                  } ${isHindi ? 'font-hindi' : 'uppercase tracking-[0.1em]'}`}
+                >
+                  {listLabel}
+                </p>
+              )}
+
+              <ul
+                className={`text-[13px] text-[#433A4B] leading-[1.45] ${
+                  wide ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5' : 'space-y-2'
+                } ${isHindi ? 'font-hindi' : ''}`}
+              >
+                {normalizedBullets.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className={`mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 transition-colors duration-300 ${
+                        featured
+                          ? 'bg-[#4B2E8A]'
+                          : 'bg-[#C89535] group-hover:bg-[#4B2E8A] group-focus-within:bg-[#4B2E8A]'
+                      }`}
+                    />
+                    <div className="min-w-0">
+                      <span className="font-medium text-[#2E2236]">{item.label}</span>
+                      {item.meta && (
+                        <span className="block text-[11px] font-normal text-[#7B6559] mt-0.5 leading-snug">
+                          {item.meta}
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          {listLabel && (
+            <p
+              className={`mb-2.5 text-[10.5px] font-semibold transition-colors duration-300 ${
+                featured
+                  ? 'text-[#4B2E8A]'
+                  : 'text-[#7B5613] group-hover:text-[#4B2E8A] group-focus-within:text-[#4B2E8A]'
+              } ${isHindi ? 'font-hindi' : 'uppercase tracking-[0.1em]'}`}
+            >
+              {listLabel}
+            </p>
+          )}
+
+          <ul
+            className={`text-[13px] text-[#433A4B] leading-[1.45] ${
+              wide ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5' : 'space-y-2'
+            } ${isHindi ? 'font-hindi' : ''}`}
+          >
+            {normalizedBullets.map((item, idx) => (
+              <li key={idx} className="flex items-start gap-2.5 min-w-0">
+                <span
+                  aria-hidden="true"
+                  className={`mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 transition-colors duration-300 ${
+                    featured
+                      ? 'bg-[#4B2E8A]'
+                      : 'bg-[#C89535] group-hover:bg-[#4B2E8A] group-focus-within:bg-[#4B2E8A]'
+                  }`}
+                />
+                <div className="min-w-0">
+                  <span className="font-medium text-[#2E2236]">{item.label}</span>
+                  {item.meta && (
+                    <span className="block text-[11px] font-normal text-[#7B6559] mt-0.5 leading-snug">
+                      {item.meta}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {footerNote && (
+            <p
+              className={`mt-3 pt-2.5 border-t border-[#C89535]/25 text-xs font-semibold transition-colors duration-300 ${
+                featured
+                  ? 'text-[#4B2E8A]'
+                  : 'text-[#7B5613] group-hover:text-[#4B2E8A] group-focus-within:text-[#4B2E8A]'
+              } ${wide ? 'text-left' : 'text-center'} ${isHindi ? 'font-hindi' : ''}`}
+            >
+              {footerNote}
+            </p>
+          )}
+        </>
       )}
     </div>
   );

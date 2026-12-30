@@ -86,18 +86,14 @@ export function LifeSolutionsSection() {
               ? `${category.services.length} परामर्श`
               : `${category.services.length} Readings`,
             listLabel: isHi ? 'मुख्य शामिल परामर्श' : 'Popular readings inside',
-            bulletItems: category.services.slice(0, 4).map((sub) => ({
+            bulletItems: category.services.map((sub) => ({
               label: t(sub.title),
               meta: t(sub.chartFocus),
             })),
-            footerNote:
-              category.services.length > 4
-                ? isHi
-                  ? `+ ${category.services.length - 4} और विशेष परामर्श शामिल`
-                  : `+ ${category.services.length - 4} more readings inside`
-                : isHi
-                  ? 'विवरण कॉल पर निजी रूप से तय'
-                  : 'Session details shared privately on call',
+            collapseToggleLabel: isHi
+              ? `+ ${category.services.length} विशेष परामर्श शामिल`
+              : `+ ${category.services.length} readings inside`,
+            footerNote: undefined,
             exploreTo: `${ROUTES.services}?category=${category.id}`,
             exploreLabel: isHi ? 'सभी देखें' : 'Explore All',
             waMessage: isHi
@@ -121,6 +117,8 @@ export function LifeSolutionsSection() {
                   listLabel={card.listLabel}
                   bullets={card.bulletItems.map((b) => b.label)}
                   bulletItems={card.bulletItems}
+                  collapsibleList
+                  collapseToggleLabel={card.collapseToggleLabel}
                   footerNote={card.footerNote}
                   isHindi={isHi}
                   className="h-full"
