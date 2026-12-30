@@ -715,18 +715,9 @@ export function AdminFestivalsPage({
     );
   }
 
-  const liveFestivalCount = useMemo(
-    () => festivals.filter((f) => getCampaignStatus(f, todayIst) === 'live').length,
-    [festivals, todayIst]
-  );
-  const scheduledFestivalCount = useMemo(
-    () => festivals.filter((f) => getCampaignStatus(f, todayIst) === 'scheduled').length,
-    [festivals, todayIst]
-  );
-  const draftFestivalCount = useMemo(
-    () => festivals.filter((f) => getCampaignStatus(f, todayIst) === 'draft').length,
-    [festivals, todayIst]
-  );
+  const liveFestivalCount = counts.live;
+  const scheduledFestivalCount = counts.scheduled;
+  const draftFestivalCount = counts.draft;
 
   const navGroups: Array<{
     label: string;
