@@ -1,10 +1,22 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Heart, MessageCircle, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Download,
+  Heart,
+  MessageCircle,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react';
 import { Button } from '@/src/components/common/Button';
 import { Container } from '@/src/components/common/Container';
 import { TypewriterText } from '@/src/components/common/TypewriterText';
 import { useLanguage } from '@/src/contexts/LanguageContext';
+import { getNameMatchInsights } from '@/src/data/loveInsightsData';
+import { downloadLoveMatchPdf } from '@/src/lib/loveMatchPdf';
 import { localizePath, ROUTES } from '@/src/lib/routes';
 import { buildWhatsAppUrl } from '@/src/lib/whatsapp';
 
@@ -58,6 +70,41 @@ export function CompatibilityPreviewSection({
   const [nameB, setNameB] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MatchResult | null>(null);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+
+  const isHi = language === 'hi';
+  const insights = result ? getNameMatchInsights(result.gunaScore) : null;
+
+  const handleDownloadPdf = async () => {
+    if (!result || !insights || downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      await downloadLoveMatchPdf({
+        kind: 'name',
+        lang: language,
+        titleA: result.nameA,
+        titleB: result.nameB,
+        scoreLabel: `${result.gunaScore} / 36`,
+        subScoreLabel: isHi ? `${result.percent}% नाम झलक` : `${result.percent}% Fun Preview`,
+        badgeText: isHi
+          ? 'मनोरंजक नाम झलक (असली कुंडली मिलान नहीं)'
+          : 'Fun Name Preview · Not Real Ashtakoota',
+        metrics: [
+          { label: isHi ? 'भावनात्मक जुड़ाव' : 'Emotional Bond', value: result.emotional },
+          { label: isHi ? 'आपसी संवाद' : 'Communication', value: result.communication },
+          { label: isHi ? 'विश्वास व स्थिरता' : 'Trust & Stability', value: result.trust },
+        ],
+        insights,
+        disclaimerEn:
+          'This PDF is a lighthearted name-based entertainment preview, not a real Vedic 36-Guna Ashtakoota Kundli calculation. Always verify marriage decisions with exact birth date, time, and place.',
+        disclaimerHi:
+          'यह PDF केवल मनोरंजक नाम-आधारित झलक है, वास्तविक वैदिक 36-गुण अष्टकूट कुंडली मिलान नहीं। विवाह से पूर्व सही जन्म तिथि, समय व स्थान से मिलान अवश्य कराएँ।',
+        fileNameSlug: `${result.nameA}-${result.nameB}`,
+      });
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -71,22 +118,6 @@ export function CompatibilityPreviewSection({
     }
     setError(null);
     setResult(computePreviewMatch(nameA, nameB));
-  };
-
-  const getVerdict = (score: number) => {
-    if (score >= 29) {
-      return language === 'hi'
-        ? 'उत्कृष्ट आत्मीयता और दीर्घकालिक सामंजस्य का सुंदर संकेत।'
-        : 'Strong emotional warmth and promising long-term harmony potential.';
-    }
-    if (score >= 24) {
-      return language === 'hi'
-        ? 'अच्छा संतुलन—स्पष्ट संवाद और समझ से संबंध और गहरा होता है।'
-        : 'Balanced connection—open communication and timing deepen mutual trust.';
-    }
-    return language === 'hi'
-      ? 'मिश्रित संकेत—वास्तविक नवांश और दशा मिलान से सही दिशा जानना उपयोगी रहेगा।'
-      : 'Mixed energy—a full birth-chart & Navamsha reading will reveal the best path forward.';
   };
 
   const whatsappMatchUrl = buildWhatsAppUrl(
@@ -179,9 +210,16 @@ export function CompatibilityPreviewSection({
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#352C40] leading-[1.65]">
-                    {getVerdict(result.gunaScore)}
-                  </p>
+                  {insights && (
+                    <>
+                      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4B2E8A]">
+                        {isHi ? insights.tierTitle.hi : insights.tierTitle.en}
+                      </p>
+                      <p className="text-sm text-[#352C40] leading-[1.65] -mt-2">
+                        {isHi ? insights.summary.hi : insights.summary.en}
+                      </p>
+                    </>
+                  )}
 
                   {/* Mini Progress Bars */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -214,7 +252,77 @@ export function CompatibilityPreviewSection({
                     ))}
                   </div>
 
+                  {/* Positive Strengths & Negative Watch-Outs */}
+                  {insights && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                      <div className="rounded-xl border border-[#1B6B46]/30 bg-[#F2FAF5] p-3.5 space-y-2">
+                        <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B6B46]">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isHi ? 'सकारात्मक पक्ष (ताकत)' : 'Positive Strengths'}</span>
+                        </p>
+                        <ul className="space-y-1.5 text-xs text-[#241937] leading-[1.5]">
+                          {insights.positives.map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5">
+                              <span className="text-[#1B6B46] font-bold shrink-0">✓</span>
+                              <span>{isHi ? item.hi : item.en}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="rounded-xl border border-[#9E4B0F]/30 bg-[#FFF6F0] p-3.5 space-y-2">
+                        <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9E4B0F]">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isHi ? 'सावधानी व चुनौतियाँ' : 'Challenges & Watch-Outs'}</span>
+                        </p>
+                        <ul className="space-y-1.5 text-xs text-[#241937] leading-[1.5]">
+                          {insights.challenges.map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5">
+                              <span className="text-[#9E4B0F] font-bold shrink-0">!</span>
+                              <span>{isHi ? item.hi : item.en}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {insights && (
+                    <div className="rounded-xl border border-[#4B2E8A]/25 bg-[#F4EEF9] p-3.5 space-y-1.5">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4B2E8A]">
+                        <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{isHi ? 'एस्ट्रो आराध्या की सलाह' : 'Guidance & Next Steps'}</span>
+                      </p>
+                      <ul className="space-y-1 text-xs text-[#241937] leading-[1.5]">
+                        {insights.advice.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5">
+                            <span className="text-[#4B2E8A] font-bold shrink-0">✦</span>
+                            <span>{isHi ? item.hi : item.en}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={handleDownloadPdf}
+                      disabled={downloadingPdf}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full border border-[#8F7448] bg-[#FFFDF9] text-[#241937] hover:bg-[#F5EAD5] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                    >
+                      <Download className="w-4 h-4 shrink-0 text-[#7B5613]" aria-hidden="true" />
+                      <span>
+                        {downloadingPdf
+                          ? isHi
+                            ? 'PDF बन रहा है…'
+                            : 'Generating PDF…'
+                          : isHi
+                            ? 'Love Match PDF डाउनलोड करें'
+                            : 'Download Love Match PDF'}
+                      </span>
+                    </button>
+
                     <a
                       href={whatsappMatchUrl}
                       target="_blank"

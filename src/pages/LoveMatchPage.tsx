@@ -1,5 +1,16 @@
-import { useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Calendar, Download, Heart, Lock, MessageCircle, RotateCcw, Sparkles } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Download,
+  Heart,
+  Lock,
+  MessageCircle,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react';
 import { FloralDivider } from '@/src/components/common/FloralDivider';
 import { Button } from '@/src/components/common/Button';
 import { Container } from '@/src/components/common/Container';
@@ -11,9 +22,11 @@ import { SectionHeading } from '@/src/components/common/SectionHeading';
 import { TypewriterText } from '@/src/components/common/TypewriterText';
 import { WomenSafeSpaceSection } from '@/src/components/common/WomenSafeSpaceSection';
 import { useLanguage } from '@/src/contexts/LanguageContext';
+import { getMoolankMatchInsights } from '@/src/data/loveInsightsData';
 import { LOVE_SCENARIOS, MOOLANK_TRAITS } from '@/src/data/womenSanctuaryData';
 import { CompatibilityPreviewSection } from '@/src/features/home/CompatibilityPreviewSection';
 import { useDocumentTitle } from '@/src/hooks/useDocumentTitle';
+import { downloadLoveMatchPdf } from '@/src/lib/loveMatchPdf';
 import {
   buildLanguagePairHreflangs,
   localizePath,
@@ -70,25 +83,54 @@ export function LoveMatchPage() {
   const [dobB, setDobB] = useState('');
   const [numError, setNumError] = useState<string | null>(null);
   const [pairResult, setPairResult] = useState<{ a: number; b: number } | null>(null);
-  const [downloadingCard, setDownloadingCard] = useState(false);
-  const keepsakeRef = useRef<HTMLDivElement>(null);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
 
-  const handleDownloadKeepsake = async () => {
-    if (!keepsakeRef.current || downloadingCard) return;
-    setDownloadingCard(true);
+  const isHi = language === 'hi';
+  const moolankHarmony = pairResult ? getPairHarmony(pairResult.a, pairResult.b) : null;
+  const moolankInsights =
+    pairResult && moolankHarmony
+      ? getMoolankMatchInsights(moolankHarmony.score, pairResult.a, pairResult.b)
+      : null;
+
+  const handleDownloadMoolankPdf = async () => {
+    if (!pairResult || !moolankHarmony || !moolankInsights || downloadingPdf) return;
+    setDownloadingPdf(true);
     try {
-      const { default: html2canvas } = await import('html2canvas');
-      const canvas = await html2canvas(keepsakeRef.current, {
-        scale: 2,
-        backgroundColor: '#F7EFE1',
-        useCORS: true,
+      const traitA = MOOLANK_TRAITS[pairResult.a];
+      const traitB = MOOLANK_TRAITS[pairResult.b];
+      await downloadLoveMatchPdf({
+        kind: 'moolank',
+        lang: language,
+        titleA: isHi ? `मूलांक ${pairResult.a} (${dobA})` : `Moolank ${pairResult.a} (${dobA})`,
+        titleB: isHi ? `मूलांक ${pairResult.b} (${dobB})` : `Moolank ${pairResult.b} (${dobB})`,
+        scoreLabel: `${moolankHarmony.score}%`,
+        subScoreLabel: isHi ? 'प्राकृतिक संतुलन' : 'Natural Flow',
+        badgeText: isHi
+          ? 'जन्म तिथि आधारित मूलांक प्रेम सामंजस्य'
+          : 'Birth-Date Moolank Love Harmony',
+        traits: [
+          {
+            heading: isHi ? `आपका मूलांक · ${pairResult.a}` : `Your Moolank · ${pairResult.a}`,
+            planet: t(traitA.planet),
+            vibe: t(traitA.vibe),
+            strength: t(traitA.strength),
+          },
+          {
+            heading: isHi ? `साथी का मूलांक · ${pairResult.b}` : `Partner’s Moolank · ${pairResult.b}`,
+            planet: t(traitB.planet),
+            vibe: t(traitB.vibe),
+            strength: t(traitB.strength),
+          },
+        ],
+        insights: moolankInsights,
+        disclaimerEn:
+          'This Moolank report is based on birth-date numerology (no birth time used). For exact marriage timing, Manglik evaluation, and D9 Navamsha matching, consult ASTRO AARADHYA privately.',
+        disclaimerHi:
+          'यह मूलांक रिपोर्ट केवल जन्म तिथि पर आधारित अंकज्योतिष विश्लेषण है (जन्म समय शामिल नहीं)। सटीक विवाह समय, मांगलिक जाँच व नवांश (D9) मिलान हेतु एस्ट्रो आराध्या से गोपनीय परामर्श लें।',
+        fileNameSlug: `Moolank-${pairResult.a}-${pairResult.b}`,
       });
-      const link = document.createElement('a');
-      link.download = 'astro-aaradhya-love-match-card.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
     } finally {
-      setDownloadingCard(false);
+      setDownloadingPdf(false);
     }
   };
 
@@ -249,11 +291,8 @@ export function LoveMatchPage() {
               </div>
 
               <div className="lg:col-span-7">
-                {pairResult && harmony ? (
-                  <div
-                    ref={keepsakeRef}
-                    className="rounded-2xl border border-[#8F7448] bg-[#F7EFE1] p-6 space-y-5"
-                  >
+                {pairResult && harmony && moolankInsights ? (
+                  <div className="rounded-2xl border border-[#8F7448] bg-[#F7EFE1] p-6 space-y-5">
                     <div className="rounded-xl overflow-hidden border border-[#C89535]/60">
                       <img
                         src="/images/hero-astro-aaradhya-desktop.webp"
@@ -283,8 +322,11 @@ export function LoveMatchPage() {
                       </div>
                     </div>
 
-                    <p className="text-sm text-[#352C40] leading-[1.68]">
-                      {language === 'hi' ? harmony.noteHi : harmony.noteEn}
+                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4B2E8A]">
+                      {isHi ? moolankInsights.tierTitle.hi : moolankInsights.tierTitle.en}
+                    </p>
+                    <p className="text-sm text-[#352C40] leading-[1.68] -mt-2">
+                      {isHi ? moolankInsights.summary.hi : moolankInsights.summary.en}
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -313,7 +355,72 @@ export function LoveMatchPage() {
                       })}
                     </div>
 
+                    {/* Positive Strengths & Negative Watch-Outs */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="rounded-xl border border-[#1B6B46]/30 bg-[#F2FAF5] p-3.5 space-y-2">
+                        <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B6B46]">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isHi ? 'सकारात्मक पक्ष (ताकत)' : 'Positive Strengths'}</span>
+                        </p>
+                        <ul className="space-y-1.5 text-xs text-[#241937] leading-[1.5]">
+                          {moolankInsights.positives.map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5">
+                              <span className="text-[#1B6B46] font-bold shrink-0">✓</span>
+                              <span>{isHi ? item.hi : item.en}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="rounded-xl border border-[#9E4B0F]/30 bg-[#FFF6F0] p-3.5 space-y-2">
+                        <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9E4B0F]">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isHi ? 'सावधानी व चुनौतियाँ' : 'Challenges & Watch-Outs'}</span>
+                        </p>
+                        <ul className="space-y-1.5 text-xs text-[#241937] leading-[1.5]">
+                          {moolankInsights.challenges.map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5">
+                              <span className="text-[#9E4B0F] font-bold shrink-0">!</span>
+                              <span>{isHi ? item.hi : item.en}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[#4B2E8A]/25 bg-[#F4EEF9] p-3.5 space-y-1.5">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4B2E8A]">
+                        <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{isHi ? 'एस्ट्रो आराध्या की सलाह' : 'Guidance & Next Steps'}</span>
+                      </p>
+                      <ul className="space-y-1 text-xs text-[#241937] leading-[1.5]">
+                        {moolankInsights.advice.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5">
+                            <span className="text-[#4B2E8A] font-bold shrink-0">✦</span>
+                            <span>{isHi ? item.hi : item.en}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
                     <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={handleDownloadMoolankPdf}
+                        disabled={downloadingPdf}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#8F7448] bg-[#FCF7ED] text-[#241937] hover:bg-[#F5EAD5] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        <Download className="w-3.5 h-3.5 shrink-0 text-[#7B5613]" aria-hidden="true" />
+                        <span>
+                          {downloadingPdf
+                            ? isHi
+                              ? 'PDF बन रहा है…'
+                              : 'Generating PDF…'
+                            : isHi
+                              ? 'Love Match PDF डाउनलोड करें'
+                              : 'Download Love Match PDF'}
+                        </span>
+                      </button>
                       <a
                         href={waMoolankUrl}
                         target="_blank"
@@ -325,23 +432,6 @@ export function LoveMatchPage() {
                           {language === 'hi' ? 'WhatsApp पर गहराई से पूछें' : 'Ask Aaradhya About This Match'}
                         </span>
                       </a>
-                      <button
-                        type="button"
-                        onClick={handleDownloadKeepsake}
-                        disabled={downloadingCard}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#8F7448] bg-[#FCF7ED] text-[#241937] hover:bg-[#F5EAD5] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
-                      >
-                        <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>
-                          {downloadingCard
-                            ? language === 'hi'
-                              ? 'कार्ड बन रहा है…'
-                              : 'Saving…'
-                            : language === 'hi'
-                              ? 'Keepsake Card डाउनलोड करें'
-                              : 'Download Keepsake Card'}
-                        </span>
-                      </button>
                       <button
                         type="button"
                         onClick={() => setPairResult(null)}

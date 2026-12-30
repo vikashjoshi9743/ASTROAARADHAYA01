@@ -1,3 +1,4 @@
+import { getKundliSummaryInsights } from '@/src/data/loveInsightsData';
 import {
   formatChartDate,
   PLANET_META,
@@ -504,6 +505,44 @@ export async function downloadKundliPdf(
       `
           : ''
       }
+
+      ${(() => {
+        const kundliInsights = getKundliSummaryInsights(result);
+        const posList = kundliInsights.positives
+          .map(
+            (i) =>
+              `<li style="margin-bottom:4px;line-height:1.45;"><span style="color:#1B6B46;font-weight:700;margin-right:5px;">✓</span>${escapeHtml(isHi ? i.hi : i.en)}</li>`
+          )
+          .join('');
+        const chList = kundliInsights.challenges
+          .map(
+            (i) =>
+              `<li style="margin-bottom:4px;line-height:1.45;"><span style="color:#9E4B0F;font-weight:700;margin-right:5px;">!</span>${escapeHtml(isHi ? i.hi : i.en)}</li>`
+          )
+          .join('');
+        const advList = kundliInsights.advice
+          .map(
+            (i) =>
+              `<li style="margin-bottom:3px;line-height:1.45;"><span style="color:#4B2E8A;font-weight:700;margin-right:5px;">✦</span>${escapeHtml(isHi ? i.hi : i.en)}</li>`
+          )
+          .join('');
+        return `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div style="background:#F2FAF5;border:1.2px solid #1B6B46;border-radius:10px;padding:10px 12px;">
+              <div style="font-size:11.5px;font-weight:700;color:#1B6B46;margin-bottom:6px;">${isHi ? '✓ सकारात्मक पक्ष (शक्ति)' : '✓ Positive Strengths'}</div>
+              <ul style="list-style:none;padding:0;margin:0;font-size:10.5px;color:#241937;">${posList}</ul>
+            </div>
+            <div style="background:#FFF6F0;border:1.2px solid #9E4B0F;border-radius:10px;padding:10px 12px;">
+              <div style="font-size:11.5px;font-weight:700;color:#9E4B0F;margin-bottom:6px;">${isHi ? '! सावधानी व चुनौतियाँ' : '! Challenges & Watch-Outs'}</div>
+              <ul style="list-style:none;padding:0;margin:0;font-size:10.5px;color:#241937;">${chList}</ul>
+            </div>
+          </div>
+          <div style="background:#F4EEF9;border:1.2px solid #4B2E8A;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
+            <div style="font-size:11.5px;font-weight:700;color:#4B2E8A;margin-bottom:4px;">${isHi ? '✦ एस्ट्रो आराध्या की सलाह' : '✦ Personal Guidance'}</div>
+            <ul style="list-style:none;padding:0;margin:0;font-size:10.5px;color:#241937;">${advList}</ul>
+          </div>
+        `;
+      })()}
 
       <div style="background:#FCF7ED;border:1px solid #C89535;border-radius:12px;padding:14px 16px;font-size:11px;color:#433A4B;line-height:1.6;">
         <div style="font-weight:700;color:#241937;margin-bottom:4px;">
