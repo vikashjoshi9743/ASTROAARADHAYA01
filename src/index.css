@@ -236,15 +236,15 @@
 
 @keyframes aaCardFloat {
   0%, 100% {
-    transform: translateY(0px) rotate(-0.85deg);
+    transform: translateY(0px) rotate(-0.25deg);
   }
   50% {
-    transform: translateY(-7px) rotate(0.85deg);
+    transform: translateY(-3.5px) rotate(0.25deg);
   }
 }
 
 .aa-festive-float {
-  animation: aaCardFloat 2.8s ease-in-out infinite;
+  animation: aaCardFloat 6s ease-in-out infinite;
   will-change: transform;
   box-shadow: 0 18px 44px -14px rgba(200, 149, 53, 0.42), 0 0 26px -4px rgba(251, 113, 133, 0.28);
 }
