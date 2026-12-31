@@ -54,7 +54,7 @@ export function NavagrahaPage() {
         }
       />
 
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED]">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED]">
         <Container>
           {/* Interactive 9-Graha Selector Grid */}
           <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 sm:gap-3">

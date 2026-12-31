@@ -242,7 +242,7 @@ export function ServicesPage() {
       {/* Category Tabs, Live Search & 7×46 Catalog on Soft Ivory Backdrop */}
       <section
         id="services-catalog"
-        className="relative overflow-hidden py-8 sm:py-10 lg:py-20 bg-[#F7EFE1] border-b border-[#C89535]/25"
+        className="relative overflow-hidden py-6 sm:py-8 lg:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25"
       >
         <svg
           aria-hidden="true"

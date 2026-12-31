@@ -32,7 +32,7 @@ export function AstrologerConsultSection() {
     <section
       id="astrologer-services"
       aria-labelledby="astrologer-services-heading"
-      className="relative py-9 sm:py-12 border-b border-[#C89535]/25 bg-[#F7EFE1]"
+      className="relative py-5 sm:py-7 lg:py-8 border-b border-[#C89535]/25 bg-[#F7EFE1]"
     >
       <Container className="space-y-14">
         {/* Part 1: Astrologer Consultation Highlight Banner Photo Card + Services Grid */}

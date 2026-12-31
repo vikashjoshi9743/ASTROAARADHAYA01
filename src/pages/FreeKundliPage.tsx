@@ -338,7 +338,7 @@ export function FreeKundliPage() {
       <DynamicTopBrandBanner pageKey="freeKundli" />
 
       {/* 1. Compact Editorial Heading & Breadcrumb Strip */}
-      <section className="relative border-b border-[#C89535]/20 bg-gradient-to-b from-[#FFFDF9] to-[#FCF7ED] py-8 sm:py-10">
+      <section className="relative border-b border-[#C89535]/20 bg-gradient-to-b from-[#FFFDF9] to-[#FCF7ED] py-5 sm:py-6">
         <Container className="text-center max-w-3xl">
           <nav
             aria-label="Breadcrumb"
@@ -390,7 +390,7 @@ export function FreeKundliPage() {
       </section>
 
       {/* 2. Luxury Split Sanctuary Kundli Form */}
-      <section id="kundli-form" className="py-10 sm:py-14 scroll-mt-20">
+      <section id="kundli-form" className="py-5 sm:py-7 lg:py-8 scroll-mt-20">
         <Container className="max-w-6xl">
           <div className="overflow-hidden rounded-[28px] border border-[#C89535]/45 bg-[#FFFDF9] shadow-[0_20px_60px_-24px_rgba(36,25,55,0.22)] grid grid-cols-1 lg:grid-cols-12">
             {/* LEFT: Royal Plum Sacred Kundli Showcase Panel */}
@@ -1015,7 +1015,7 @@ export function FreeKundliPage() {
         <section
           ref={resultSectionRef}
           aria-live="polite"
-          className="pb-14 sm:pb-16 scroll-mt-24"
+          className="pb-6 sm:pb-8 scroll-mt-24"
         >
           <Container className="space-y-8">
             <div className="rounded-3xl border border-[#C89535]/45 bg-[#FFFDF9] p-6 sm:p-8 shadow-sm">
@@ -1498,11 +1498,11 @@ export function FreeKundliPage() {
       <FestivalOfferBanner
         placement="freeKundli"
         withContainer
-        sectionClassName="py-8 sm:py-10 bg-[#FCF7ED] border-t border-[#C89535]/20"
+        sectionClassName="py-5 sm:py-6 bg-[#FCF7ED] border-t border-[#C89535]/20"
       />
 
       {/* 5. Soft Private Consultation CTA */}
-      <section className="py-10 sm:py-14 bg-[#FCF7ED]">
+      <section className="py-5 sm:py-7 lg:py-8 bg-[#FCF7ED]">
         <Container className="max-w-6xl">
           <div className="rounded-3xl border border-[#C89535]/40 bg-[#241937] p-6 sm:p-9 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
             <div className="space-y-1.5">

@@ -186,7 +186,7 @@ export function StoriesPage() {
       <EmotionalMessageBanner variant="stories" />
 
       {/* Honest Metrics Strip (100% Private, EN & HI, 28 Countries, 113 Cities) */}
-      <section className="py-10 sm:py-14 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-5 sm:py-7 lg:py-8 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {settings.impactStats.map((stat) => (
@@ -208,7 +208,7 @@ export function StoriesPage() {
       {/* How Guidance Helps Across 4 Core Concerns */}
       <section
         id="stories-section"
-        className="scroll-mt-24 py-9 sm:py-12 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25"
+        className="scroll-mt-24 py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25"
       >
         <Container className="space-y-10">
           <SectionHeading
@@ -326,7 +326,7 @@ export function StoriesPage() {
         placement="stories"
         withContainer
         compact
-        sectionClassName="py-8 sm:py-10 bg-[#FCF7ED] border-t border-[#C89535]/20"
+        sectionClassName="py-5 sm:py-6 bg-[#FCF7ED] border-t border-[#C89535]/20"
       />
 
       <WomenSafeSpaceSection />

@@ -155,7 +155,7 @@ export function UniversePage() {
       />
 
       {/* Editorial Photo Cards Directory */}
-      <section className="py-9 sm:py-11 lg:py-20 bg-[#FCF7ED]">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED]">
         <Container className="space-y-12">
           <SectionHeading
             sanskritLabel="अखण्ड मण्डलाकारं व्याप्तं येन चराचरम्"

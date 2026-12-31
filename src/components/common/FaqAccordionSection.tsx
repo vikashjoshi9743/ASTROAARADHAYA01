@@ -19,7 +19,7 @@ export function FaqAccordionSection({ background = 'cream' }: FaqAccordionSectio
   return (
     <section
       aria-labelledby="faq-heading"
-      className={`py-9 sm:py-12 lg:py-20 ${
+      className={`py-6 sm:py-8 lg:py-10 ${
         background === 'cream' ? 'bg-[#FCF7ED]' : 'bg-[#F7EFE1]'
       }`}
     >

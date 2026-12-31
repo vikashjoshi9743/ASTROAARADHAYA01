@@ -11,7 +11,7 @@ export function FreeKundliCardSection() {
   return (
     <section
       aria-labelledby="free-kundli-home-heading"
-      className="py-10 sm:py-14 bg-[#FCF7ED] border-b border-[#C89535]/20"
+      className="py-5 sm:py-7 lg:py-8 bg-[#FCF7ED] border-b border-[#C89535]/20"
     >
       <Container>
         <div className="relative overflow-hidden rounded-3xl border border-[#C89535]/45 bg-gradient-to-br from-[#241937] via-[#2F2047] to-[#241937] p-6 sm:p-10 lg:p-12 shadow-lg">

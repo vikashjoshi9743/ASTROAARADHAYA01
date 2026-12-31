@@ -57,7 +57,7 @@ export function RashisPage() {
         isHindi={language === 'hi'}
       />
 
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED]">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED]">
         <Container>
           {/* Element Filter Tabs */}
           <div className="flex flex-wrap items-center gap-2.5">

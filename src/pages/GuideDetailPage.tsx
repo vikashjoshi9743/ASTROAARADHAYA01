@@ -117,7 +117,7 @@ export function GuideDetailPage() {
         isHindi={isHi}
       />
 
-      <article className="py-8 sm:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <article className="py-5 sm:py-6 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="max-w-3xl space-y-8">
           {guide.sections.map((section) => (
             <section key={section.heading.en} className="space-y-3">
@@ -193,7 +193,7 @@ export function GuideDetailPage() {
       </article>
 
       {/* Related Guides */}
-      <section className="py-12 bg-[#F7EFE1]">
+      <section className="py-6 sm:py-7 bg-[#F7EFE1]">
         <Container className="max-w-5xl space-y-5">
           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7B5613]">
             {isHi ? 'संबंधित अध्ययन' : 'CONTINUE READING'}

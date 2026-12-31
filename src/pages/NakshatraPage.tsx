@@ -65,7 +65,7 @@ export function NakshatraPage() {
         isHindi={language === 'hi'}
       />
 
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED]">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED]">
         <Container>
           {/* Search & Ruler Filter Bar */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

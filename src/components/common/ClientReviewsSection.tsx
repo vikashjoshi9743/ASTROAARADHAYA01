@@ -333,7 +333,7 @@ export function ClientReviewsSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`py-9 sm:py-12 lg:py-20 border-b border-[#C89535]/25 ${
+      className={`py-6 sm:py-8 lg:py-10 border-b border-[#C89535]/25 ${
         background === 'cream' ? 'bg-[#FCF7ED]' : 'bg-[#F7EFE1]'
       }`}
     >
@@ -432,7 +432,7 @@ export function ClientReviewsSection({
         {showReviewBoard && (
         <div
           id={`${id}-board`}
-          className="mt-12 sm:mt-14 pt-10 border-t border-[#C89535]/30 space-y-6"
+          className="mt-7 sm:mt-8 pt-6 border-t border-[#C89535]/30 space-y-5"
         >
           {/* Show Preview Mode Notice only if any sample entries remain */}
           {hasSampleReviews && (

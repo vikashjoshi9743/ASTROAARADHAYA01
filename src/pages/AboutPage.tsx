@@ -350,7 +350,7 @@ export function AboutPage() {
       {/* 2. Verified Credentials & Haridwar Key Stats Strip */}
       <section
         aria-label={isHi ? 'मुख्य उपलब्धियाँ और अनुभव' : 'Key Credentials and Rating'}
-        className="py-10 sm:py-12 bg-[#F7EFE1] border-b border-[#C89535]/25"
+        className="py-5 sm:py-6 bg-[#F7EFE1] border-b border-[#C89535]/25"
       >
         <Container>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -392,7 +392,7 @@ export function AboutPage() {
       </section>
 
       {/* 3. Sacred Haridwar Spiritual Experience & Signature Quote Band */}
-      <section className="py-10 sm:py-14 lg:py-16 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-5 sm:py-7 lg:py-8 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container>
           <div className="editorial-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-[#FFFDF9] border border-[#C89535]/35">
             {/* Haridwar Visual */}
@@ -519,7 +519,7 @@ export function AboutPage() {
       {/* 4. Framed Honours & Recognition Section */}
       <section
         id="honours-recognition"
-        className="scroll-mt-24 py-10 sm:py-14 lg:py-20 bg-[#F7EFE1] border-b border-[#C89535]/25"
+        className="scroll-mt-24 py-6 sm:py-8 lg:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25"
       >
         <Container className="space-y-10">
           <SectionHeading
@@ -672,7 +672,7 @@ export function AboutPage() {
       </section>
 
       {/* 5. Founder Story & Philosophy Letter */}
-      <section className="py-9 sm:py-12 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5">
@@ -762,7 +762,7 @@ export function AboutPage() {
       </section>
 
       {/* 4. Practice Overview & Consultation Focus */}
-      <section className="py-9 sm:py-12 lg:py-20 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container className="space-y-12">
           <SectionHeading
             sanskritLabel="अध्ययन एवं पद्धति"
@@ -893,7 +893,7 @@ export function AboutPage() {
       </section>
 
       {/* 7. Core Practice Photo Cards (Vedic Astrology, Kundli Analysis, Vastu Consultation) */}
-      <section className="py-9 sm:py-11 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="space-y-10">
           <SectionHeading
             sanskritLabel="सत्यं शिवं सुन्दरम्"
@@ -967,7 +967,7 @@ export function AboutPage() {
         variant="banner"
         withContainer
         compact
-        sectionClassName="py-8 sm:py-10 bg-[#F7EFE1] border-t border-[#C89535]/20"
+        sectionClassName="py-5 sm:py-6 bg-[#F7EFE1] border-t border-[#C89535]/20"
       />
 
       {/* 6. Women Safe Space + Global Reach + Client Reviews + FAQs */}

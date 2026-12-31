@@ -126,7 +126,7 @@ export function PrivacyFaqPage() {
       />
 
       {/* 6-Point Women-Only Safety Charter */}
-      <section className="py-9 sm:py-12 lg:py-20 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container className="space-y-10">
           <SectionHeading
             sanskritLabel="६-सूत्रीय विश्वास संकल्प"
@@ -167,7 +167,7 @@ export function PrivacyFaqPage() {
       </section>
 
       {/* Global Timezone Session Window Table */}
-      <section className="py-8 sm:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-5 sm:py-6 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <SectionHeading
@@ -203,7 +203,7 @@ export function PrivacyFaqPage() {
       </section>
 
       {/* Categorized Interactive FAQ Accordion */}
-      <section className="py-9 sm:py-12 lg:py-20 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container className="space-y-8">
           <SectionHeading
             sanskritLabel="अक्सर पूछे जाने वाले प्रश्न"

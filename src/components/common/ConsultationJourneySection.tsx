@@ -19,7 +19,7 @@ export function ConsultationJourneySection({
   return (
     <section
       aria-labelledby="journey-heading"
-      className={`py-9 sm:py-12 lg:py-20 border-b border-[#C89535]/25 ${
+      className={`py-6 sm:py-8 lg:py-10 border-b border-[#C89535]/25 ${
         background === 'cream' ? 'bg-[#FCF7ED]' : 'bg-[#F7EFE1]'
       }`}
     >

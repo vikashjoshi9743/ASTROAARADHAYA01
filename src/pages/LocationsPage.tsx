@@ -165,7 +165,7 @@ export function LocationsPage() {
       />
 
       {/* Region Filters & Quick City Search */}
-      <section className="py-8 sm:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-5 sm:py-6 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container className="space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div
@@ -236,7 +236,7 @@ export function LocationsPage() {
       </section>
 
       {/* Regional Country & City Directory */}
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="space-y-14">
           {visibleRegions.length === 0 ? (
             <div className="editorial-card rounded-2xl p-8 bg-[#FFFDF9] text-center space-y-3">

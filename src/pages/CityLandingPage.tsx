@@ -111,7 +111,7 @@ export function CityLandingPage({ citySlug }: CityLandingPageProps) {
       />
 
       {/* Local Guidance Focus */}
-      <section className="py-10 sm:py-14 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-5 sm:py-7 lg:py-8 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7B5613]">
@@ -174,7 +174,7 @@ export function CityLandingPage({ citySlug }: CityLandingPageProps) {
       />
 
       {/* City FAQs */}
-      <section className="py-10 sm:py-14 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-5 sm:py-7 lg:py-8 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="max-w-4xl space-y-6">
           <SectionHeading
             sanskritLabel="सामान्य प्रश्न"
@@ -201,7 +201,7 @@ export function CityLandingPage({ citySlug }: CityLandingPageProps) {
       <WomenSafeSpaceSection />
 
       {/* Other City Landing Pages */}
-      <section className="py-10 sm:py-14 bg-[#F7EFE1]">
+      <section className="py-5 sm:py-7 lg:py-8 bg-[#F7EFE1]">
         <Container className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

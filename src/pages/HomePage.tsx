@@ -53,7 +53,7 @@ export function HomePage() {
       <FestivalOfferBanner
         placement="home"
         withContainer
-        sectionClassName="py-8 sm:py-10 bg-[#FCF7ED] border-b border-[#C89535]/20"
+        sectionClassName="py-5 sm:py-6 bg-[#FCF7ED] border-b border-[#C89535]/20"
       />
       <ClientReviewsSection limit={6} background="cream" />
       <WomenSafeSpaceSection />

@@ -73,7 +73,7 @@ export function HonestPromiseStrip() {
     <section
       id="honest-promise"
       aria-labelledby="honest-promise-heading"
-      className="py-8 sm:py-10 bg-[#FFFDF9] border-b border-[#C89535]/20"
+      className="py-5 sm:py-6 bg-[#FFFDF9] border-b border-[#C89535]/20"
     >
       <Container>
         <div className="rounded-2xl border border-[#8F7448] bg-gradient-to-br from-[#FCF7ED] via-[#FFFDF9] to-[#F6F0FA] p-6 sm:p-8">

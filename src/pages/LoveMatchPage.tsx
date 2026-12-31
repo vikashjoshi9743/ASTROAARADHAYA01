@@ -245,7 +245,7 @@ export function LoveMatchPage() {
       {/* 2. Birth-Date Moolank (Numerology) Love Harmony Check */}
       <section
         aria-labelledby="moolank-match-heading"
-        className="py-8 sm:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25"
+        className="py-5 sm:py-6 bg-[#F7EFE1] border-b border-[#C89535]/25"
       >
         <Container>
           <div className="editorial-card rounded-2xl p-6 sm:p-8 lg:p-10 bg-[#FFFDF9] border-[#8F7448]">
@@ -509,7 +509,7 @@ export function LoveMatchPage() {
       </section>
 
       {/* 3. 6 Real Love & Relationship Scenarios Women Ask Most */}
-      <section className="py-9 sm:py-12 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="space-y-10">
           <SectionHeading
             sanskritLabel="नारी मन की सबसे आम उलझनें"

@@ -117,7 +117,7 @@ export function CountryLandingPage({
       />
 
       {/* Local Session Window & Major Cities Strip */}
-      <section className="py-10 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-5 sm:py-6 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-5 space-y-1.5">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#7B5613]">
@@ -160,7 +160,7 @@ export function CountryLandingPage({
       />
 
       {/* Market-Specific Topics */}
-      <section className="py-9 sm:py-12 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="space-y-10">
           <SectionHeading
             sanskritLabel="स्थानीय जीवन व भावनात्मक स्पष्टता"
@@ -202,7 +202,7 @@ export function CountryLandingPage({
       </section>
 
       {/* Country-Specific FAQs */}
-      <section className="py-8 sm:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-5 sm:py-6 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container className="max-w-4xl space-y-6">
           <SectionHeading
             sanskritLabel="सामान्य प्रश्न"
@@ -233,7 +233,7 @@ export function CountryLandingPage({
       <WomenSafeSpaceSection />
 
       {/* Sibling Regions Internal Linking */}
-      <section className="py-10 sm:py-12 bg-[#FCF7ED]">
+      <section className="py-5 sm:py-6 bg-[#FCF7ED]">
         <Container className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#7B5613]">

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import { MessageCircle, Pause, Play, Sparkles } from 'lucide-react';
-import { Container } from '@/src/components/common/Container';
+import { MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { useServiceCatalog } from '@/src/contexts/ServiceCatalogContext';
 import { getSubServiceIcon } from '@/src/lib/serviceIcons';
@@ -33,7 +32,6 @@ export function QuickProblemsMarquee() {
   const { language, t } = useLanguage();
   const { categories } = useServiceCatalog();
   const isHi = language === 'hi';
-  const [userPaused, setUserPaused] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
 
   const items = useMemo<TopProblemItem[]>(() => {
@@ -55,7 +53,7 @@ export function QuickProblemsMarquee() {
     );
   }, [categories]);
 
-  const isPaused = userPaused || hoverPaused;
+  const isPaused = hoverPaused;
 
   const renderCard = (item: TopProblemItem, keyPrefix: string, ariaHidden = false) => {
     const label = t(item.title);
@@ -117,47 +115,13 @@ export function QuickProblemsMarquee() {
   return (
     <section
       id="quick-problems"
-      aria-labelledby="quick-problems-heading"
-      className="relative w-full overflow-hidden bg-[#F7EFE1] border-b border-[#C89535]/25 py-4 sm:py-6"
+      aria-label={
+        isHi
+          ? 'मुख्य समस्याओं के त्वरित WhatsApp कार्ड'
+          : 'Quick life concern WhatsApp cards'
+      }
+      className="relative w-full overflow-hidden bg-[#F7EFE1] border-b border-[#C89535]/25 py-3 sm:py-4"
     >
-      <Container className="mb-3 flex items-center justify-between gap-3">
-        <p
-          id="quick-problems-heading"
-          className={`inline-flex items-center gap-2 text-xs font-semibold text-[#7B5613] ${
-            isHi ? 'font-hindi' : 'uppercase tracking-[0.08em]'
-          }`}
-        >
-          <Sparkles className="w-4 h-4 text-[#9E4B0F] shrink-0" aria-hidden="true" />
-          <span>
-            {isHi
-              ? 'अपनी समस्या चुनें · सीधे WhatsApp पर बात करें'
-              : 'Tap Your Concern · Direct WhatsApp Guidance'}
-          </span>
-        </p>
-
-        <button
-          type="button"
-          onClick={() => setUserPaused((p) => !p)}
-          aria-pressed={userPaused}
-          aria-label={
-            userPaused
-              ? isHi
-                ? 'स्लाइडर चलाएँ'
-                : 'Play scrolling concerns'
-              : isHi
-                ? 'स्लाइडर रोकें'
-                : 'Pause scrolling concerns'
-          }
-          className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#8F7448] bg-[#FFFDF9] text-[#241937] hover:border-[#7B5613] transition-colors shrink-0 cursor-pointer"
-        >
-          {userPaused ? (
-            <Play className="w-4 h-4" aria-hidden="true" />
-          ) : (
-            <Pause className="w-4 h-4" aria-hidden="true" />
-          )}
-        </button>
-      </Container>
-
       <div
         className="relative w-full overflow-x-auto sm:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onMouseEnter={() => setHoverPaused(true)}

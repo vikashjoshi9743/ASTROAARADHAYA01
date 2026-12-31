@@ -130,7 +130,7 @@ export function CompatibilityPreviewSection({
     <section
       id="compatibility-preview"
       aria-labelledby="compat-heading"
-      className="py-8 sm:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25"
+      className="py-5 sm:py-6 bg-[#FCF7ED] border-b border-[#C89535]/25"
     >
       <Container>
         <div className="editorial-card rounded-2xl p-6 sm:p-8 lg:p-10 bg-[#FFFDF9] border-[#8F7448]">

@@ -48,7 +48,7 @@ export function QuickBirthDetailsSection() {
     <section
       id="share-birth-details"
       aria-labelledby="birth-form-heading"
-      className="py-9 sm:py-12 lg:py-20 bg-[#F7EFE1] border-b border-[#C89535]/25"
+      className="py-6 sm:py-8 lg:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25"
     >
       <Container>
         <div className="editorial-card rounded-2xl p-6 sm:p-8 lg:p-10">

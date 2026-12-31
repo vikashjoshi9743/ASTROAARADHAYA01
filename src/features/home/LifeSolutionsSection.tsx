@@ -20,7 +20,7 @@ export function LifeSolutionsSection() {
     <section
       id="life-solutions"
       aria-labelledby="life-solutions-heading"
-      className="relative overflow-hidden py-9 sm:py-12 bg-[#F7EFE1] border-b border-[#C89535]/25"
+      className="relative overflow-hidden py-5 sm:py-7 lg:py-8 bg-[#F7EFE1] border-b border-[#C89535]/25"
     >
       {/* Subtle delicate corner botanical accent in soft antique gold */}
       <svg

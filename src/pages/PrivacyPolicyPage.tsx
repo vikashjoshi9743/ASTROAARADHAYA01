@@ -140,7 +140,7 @@ export function PrivacyPolicyPage() {
         isHindi={language === 'hi'}
       />
 
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="max-w-4xl space-y-6">
           <div className="rounded-2xl border border-[#8F7448] bg-[#F7EFE1] p-5 sm:p-6 flex items-start gap-3.5">
             <ShieldCheck className="w-5 h-5 text-[#1B6B46] shrink-0 mt-0.5" aria-hidden="true" />

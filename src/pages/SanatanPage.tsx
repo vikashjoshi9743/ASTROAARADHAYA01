@@ -78,7 +78,7 @@ export function SanatanPage() {
       />
 
       {/* 2. Interactive Astrology Specialties Gallery (Zero God Photos) */}
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#F7EFE1] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#F7EFE1] border-b border-[#C89535]/25">
         <Container>
           <SectionHeading
             sanskritLabel="ज्योतिष विशेषज्ञता"
@@ -222,7 +222,7 @@ export function SanatanPage() {
       </section>
 
       {/* 3. Planetary Mantras & Simple Remedies */}
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED]">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED]">
         <Container>
           <SectionHeading
             sanskritLabel="सौम्य ग्रह मंत्र एवं दैनिक शांति पाठ"

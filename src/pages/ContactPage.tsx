@@ -163,7 +163,7 @@ export function ContactPage() {
 
       <EmotionalMessageBanner variant="contact" />
 
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED]">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED]">
         <Container className="space-y-6 sm:space-y-8">
           <FestivalOfferBanner placement="contact" variant="strip" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

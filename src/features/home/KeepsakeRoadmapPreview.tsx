@@ -207,7 +207,7 @@ export function KeepsakeRoadmapPreview() {
     <section
       id="keepsake-roadmap"
       aria-labelledby="keepsake-roadmap-heading"
-      className="py-9 sm:py-12 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25"
+      className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25"
     >
       <Container className="space-y-9">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

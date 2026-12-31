@@ -23,7 +23,7 @@ export function CosmicPillarsSection() {
     <section
       id="cosmic-foundations"
       aria-labelledby="cosmic-foundations-heading"
-      className="relative py-9 sm:py-12 bg-[#FCF7ED]"
+      className="relative py-5 sm:py-7 lg:py-8 bg-[#FCF7ED]"
     >
       <Container>
         <div id="cosmic-foundations-heading">

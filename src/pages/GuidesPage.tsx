@@ -108,7 +108,7 @@ export function GuidesPage() {
       </section>
 
       {/* Guides Grid */}
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED] border-b border-[#C89535]/25">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="space-y-10">
           <SectionHeading
             sanskritLabel="प्रमुख विषय समूह"
@@ -187,11 +187,11 @@ export function GuidesPage() {
         placement="guides"
         withContainer
         compact
-        sectionClassName="py-8 sm:py-10 bg-[#FCF7ED] border-t border-[#C89535]/20"
+        sectionClassName="py-5 sm:py-6 bg-[#FCF7ED] border-t border-[#C89535]/20"
       />
 
       {/* Regional Guidance Cross-Links */}
-      <section className="py-12 sm:py-14 bg-[#F7EFE1]">
+      <section className="py-6 sm:py-8 bg-[#F7EFE1]">
         <Container className="space-y-5">
           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7B5613]">
             {isHi ? 'देश अनुसार ज्योतिष मार्गदर्शन' : 'Regional Astrology Pages'}

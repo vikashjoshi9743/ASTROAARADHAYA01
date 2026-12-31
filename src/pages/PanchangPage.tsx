@@ -66,7 +66,7 @@ export function PanchangPage() {
         isHindi={language === 'hi'}
       />
 
-      <section className="py-8 sm:py-10 lg:py-20 bg-[#FCF7ED]">
+      <section className="py-6 sm:py-8 lg:py-10 bg-[#FCF7ED]">
         <Container>
           {/* Today's Live Panchang Highlight */}
           <div className="editorial-card rounded-2xl p-6 sm:p-8">
