@@ -9,8 +9,8 @@ import {
 import { SITE_URL } from '@/src/lib/siteConfig';
 import {
   ASTROLOGER_NAME,
-  CONTACT_EMAIL,
-  WHATSAPP_DISPLAY_PHONE,
+  getDynamicContactEmail,
+  getDynamicWhatsAppDisplayPhone,
 } from '@/src/lib/whatsapp';
 
 const NORTH_COORDS: Record<number, { px: number; py: number; rx: number; ry: number }> = {
@@ -149,9 +149,11 @@ function buildSouthSvgString(result: KundliResult, lang: 'en' | 'hi', sizePx = 2
 
 function pdfFooterHtml(lang: 'en' | 'hi', pageNum: number, totalPages: number): string {
   const host = SITE_URL.replace(/^https?:\/\//i, '');
+  const phone = escapeHtml(getDynamicWhatsAppDisplayPhone());
+  const email = escapeHtml(getDynamicContactEmail());
   return `
     <div style="margin-top:auto;padding-top:10px;border-top:1px solid #C89535;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#6E6178;gap:8px;">
-      <span>${lang === 'hi' ? `${ASTROLOGER_NAME.hi} · WhatsApp: ${WHATSAPP_DISPLAY_PHONE} · ${CONTACT_EMAIL}` : `${ASTROLOGER_NAME.en} · WhatsApp: ${WHATSAPP_DISPLAY_PHONE} · ${CONTACT_EMAIL}`}</span>
+      <span>${lang === 'hi' ? `${ASTROLOGER_NAME.hi} · WhatsApp: ${phone} · ${email}` : `${ASTROLOGER_NAME.en} · WhatsApp: ${phone} · ${email}`}</span>
       <span style="white-space:nowrap;">${lang === 'hi' ? `पृष्ठ ${pageNum} / ${totalPages}` : `Page ${pageNum} of ${totalPages}`} · ${escapeHtml(host)}</span>
     </div>
   `;
@@ -160,6 +162,8 @@ function pdfFooterHtml(lang: 'en' | 'hi', pageNum: number, totalPages: number): 
 function pdfHeaderHtml(lang: 'en' | 'hi', logoSrc: string, titleEn: string, titleHi: string): string {
   const bannerSrc = `${window.location.origin}/images/hero-astro-aaradhya-desktop.webp`;
   const host = SITE_URL.replace(/^https?:\/\//i, '');
+  const phone = escapeHtml(getDynamicWhatsAppDisplayPhone());
+  const email = escapeHtml(getDynamicContactEmail());
   return `
     <div style="padding-bottom:10px;border-bottom:2px solid #C89535;margin-bottom:14px;">
       <div style="margin-bottom:10px;border-radius:10px;overflow:hidden;border:1.5px solid #C89535;background:#241937;">
@@ -179,8 +183,8 @@ function pdfHeaderHtml(lang: 'en' | 'hi', logoSrc: string, titleEn: string, titl
         </div>
       </div>
       <div style="margin-top:8px;padding:5px 10px;border-radius:8px;background:#241937;color:#FCF7ED;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:10px;">
-        <span><strong style="color:#E6C272;">${lang === 'hi' ? 'परामर्श / WhatsApp:' : 'WhatsApp / Call:'}</strong> ${escapeHtml(WHATSAPP_DISPLAY_PHONE)}</span>
-        <span><strong style="color:#E6C272;">${lang === 'hi' ? 'ईमेल:' : 'Email:'}</strong> ${escapeHtml(CONTACT_EMAIL)}</span>
+        <span><strong style="color:#E6C272;">${lang === 'hi' ? 'परामर्श / WhatsApp:' : 'WhatsApp / Call:'}</strong> ${phone}</span>
+        <span><strong style="color:#E6C272;">${lang === 'hi' ? 'ईमेल:' : 'Email:'}</strong> ${email}</span>
         <span><strong style="color:#E6C272;">${lang === 'hi' ? 'वेबसाइट:' : 'Website:'}</strong> ${escapeHtml(host)}</span>
       </div>
     </div>
@@ -563,8 +567,8 @@ export async function downloadKundliPdf(
           <div style="color:#F5EAD5;margin-top:2px;">${isHi ? 'हरिद्वार, उत्तराखंड (भारत) · विश्वव्यापी ऑनलाइन परामर्श' : 'Haridwar, Uttarakhand (India) · Private Online Consultations Worldwide'}</div>
         </div>
         <div style="text-align:right;line-height:1.6;">
-          <div><strong style="color:#E6C272;">WhatsApp:</strong> ${escapeHtml(WHATSAPP_DISPLAY_PHONE)}</div>
-          <div><strong style="color:#E6C272;">Email:</strong> ${escapeHtml(CONTACT_EMAIL)}</div>
+          <div><strong style="color:#E6C272;">WhatsApp:</strong> ${escapeHtml(getDynamicWhatsAppDisplayPhone())}</div>
+          <div><strong style="color:#E6C272;">Email:</strong> ${escapeHtml(getDynamicContactEmail())}</div>
         </div>
       </div>
 

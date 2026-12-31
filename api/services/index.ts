@@ -1,8 +1,19 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdminAsync } from '../_lib/auth.js';
 import { executeStatement, queryRows } from '../_lib/db.js';
-import { allowMethods, handleApiError, parseJsonBody, sendJson } from '../_lib/http.js';
+import {
+  allowMethods,
+  handleApiError,
+  parseJsonBody,
+  requireSameOrigin,
+  sendJson,
+} from '../_lib/http.js';
+import {
+  serviceActivePatchSchema,
+  serviceCategoryUpsertSchema,
+  serviceItemUpsertSchema,
+} from '../_lib/validation.js';
 
 function getSubPath(req: VercelRequest): string {
   const pathname = new URL(req.url || '/api/services', 'http://localhost').pathname.replace(/\/+$/, '');
@@ -77,7 +88,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
       const scope = typeof req.query.scope === 'string' ? req.query.scope.trim().toLowerCase() : 'public';
       if (scope === 'admin') {
-        const session = requireAdmin(req, res);
+        const session = await requireAdminAsync(req, res);
         if (!session) return;
       }
 
@@ -119,27 +130,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         res,
         200,
         { categories: combined, totalCategories: combined.length, totalServices: services.length },
-        scope === 'admin' ? undefined : 'public, s-maxage=60, stale-while-revalidate=300'
+        scope === 'admin' ? undefined : 'no-store, max-age=0'
       );
       return;
     }
 
     // All mutations require admin authentication
-    const session = requireAdmin(req, res);
+    if (!requireSameOrigin(req, res)) return;
+    const session = await requireAdminAsync(req, res);
     if (!session) return;
 
     // 2. POST /api/services/categories
     if (sub === 'categories') {
       if (!allowMethods(req, res, ['POST'])) return;
-      const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
-      const title = toBilingual(body.title);
-      if (!title.en) {
-        sendJson(res, 400, { error: 'Category English title is required.' });
-        return;
-      }
-      const id = typeof body.id === 'string' && body.id.trim()
-        ? slugifyId(body.id, 'cat')
-        : slugifyId(title.en, 'cat');
+      const body = serviceCategoryUpsertSchema.parse(parseJsonBody(req));
+      const title = body.title;
+      const id = body.id ? slugifyId(body.id, 'cat') : slugifyId(title.en, 'cat');
 
       await executeStatement(
         `INSERT INTO service_categories (
@@ -149,17 +155,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         [
           id,
           JSON.stringify(title),
-          JSON.stringify(toBilingual(body.shortTab ?? body.short_tab ?? title)),
-          JSON.stringify(toBilingual(body.tagline)),
-          JSON.stringify(toBilingual(body.description)),
-          typeof body.photo === 'string' ? body.photo.trim() : '',
-          JSON.stringify(toBilingual(body.photoAlt ?? body.photo_alt ?? title)),
-          JSON.stringify(toBilingual(body.idealFor ?? body.ideal_for)),
-          typeof (body.bookingServiceId ?? body.booking_service_id) === 'string'
-            ? String(body.bookingServiceId ?? body.booking_service_id).trim()
-            : id,
-          Number.isFinite(Number(body.sort_order)) ? Math.round(Number(body.sort_order)) : 0,
-          body.is_active !== false,
+          JSON.stringify(body.shortTab ?? body.short_tab ?? title),
+          JSON.stringify(body.tagline ?? { en: '', hi: '' }),
+          JSON.stringify(body.description ?? { en: '', hi: '' }),
+          body.photo,
+          JSON.stringify(body.photoAlt ?? body.photo_alt ?? title),
+          JSON.stringify(body.idealFor ?? body.ideal_for ?? { en: '', hi: '' }),
+          body.bookingServiceId || body.booking_service_id || id,
+          body.sort_order,
+          body.is_active,
         ]
       );
 
@@ -204,8 +208,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       }
 
       if (method === 'PATCH') {
-        const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
-        const nextActive = Boolean(body.is_active);
+        const body = serviceActivePatchSchema.parse(parseJsonBody(req));
+        const nextActive = body.is_active;
         const upd = await executeStatement(
           `UPDATE service_categories SET is_active = ?, updated_at = NOW() WHERE id = ?`,
           [nextActive, id]
@@ -227,12 +231,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       }
 
       // PUT full update
-      const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
-      const title = toBilingual(body.title);
-      if (!title.en) {
-        sendJson(res, 400, { error: 'Category English title is required.' });
-        return;
-      }
+      const body = serviceCategoryUpsertSchema.parse(parseJsonBody(req));
+      const title = body.title;
       const upd = await executeStatement(
         `UPDATE service_categories
          SET title = ?::jsonb,
@@ -249,17 +249,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
          WHERE id = ?`,
         [
           JSON.stringify(title),
-          JSON.stringify(toBilingual(body.shortTab ?? body.short_tab ?? title)),
-          JSON.stringify(toBilingual(body.tagline)),
-          JSON.stringify(toBilingual(body.description)),
-          typeof body.photo === 'string' ? body.photo.trim() : '',
-          JSON.stringify(toBilingual(body.photoAlt ?? body.photo_alt ?? title)),
-          JSON.stringify(toBilingual(body.idealFor ?? body.ideal_for)),
-          typeof (body.bookingServiceId ?? body.booking_service_id) === 'string'
-            ? String(body.bookingServiceId ?? body.booking_service_id).trim()
-            : id,
-          Number.isFinite(Number(body.sort_order)) ? Math.round(Number(body.sort_order)) : 0,
-          body.is_active !== false,
+          JSON.stringify(body.shortTab ?? body.short_tab ?? title),
+          JSON.stringify(body.tagline ?? { en: '', hi: '' }),
+          JSON.stringify(body.description ?? { en: '', hi: '' }),
+          body.photo,
+          JSON.stringify(body.photoAlt ?? body.photo_alt ?? title),
+          JSON.stringify(body.idealFor ?? body.ideal_for ?? { en: '', hi: '' }),
+          body.bookingServiceId || body.booking_service_id || id,
+          body.sort_order,
+          body.is_active,
           id,
         ]
       );
@@ -282,16 +280,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     // 4. POST /api/services/items
     if (sub === 'items') {
       if (!allowMethods(req, res, ['POST'])) return;
-      const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
-      const title = toBilingual(body.title);
-      const categoryId = String(body.category_id ?? body.categoryId ?? '').trim();
-      if (!title.en || !categoryId) {
-        sendJson(res, 400, { error: 'Service English title and category are required.' });
-        return;
-      }
-      const id = typeof body.id === 'string' && body.id.trim()
-        ? slugifyId(body.id, 'srv')
-        : slugifyId(title.en, 'srv');
+      const body = serviceItemUpsertSchema.parse(parseJsonBody(req));
+      const title = body.title;
+      const categoryId = (body.category_id || body.categoryId || '').trim();
+      const id = body.id ? slugifyId(body.id, 'srv') : slugifyId(title.en, 'srv');
 
       await executeStatement(
         `INSERT INTO services (
@@ -302,14 +294,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           id,
           categoryId,
           JSON.stringify(title),
-          JSON.stringify(toBilingual(body.summary)),
-          JSON.stringify(toBilingual(body.chartFocus ?? body.chart_focus)),
-          typeof body.photo === 'string' ? body.photo.trim() : '',
-          typeof (body.bookingServiceId ?? body.booking_service_id) === 'string'
-            ? String(body.bookingServiceId ?? body.booking_service_id).trim()
-            : categoryId,
-          Number.isFinite(Number(body.sort_order)) ? Math.round(Number(body.sort_order)) : 0,
-          body.is_active !== false,
+          JSON.stringify(body.summary ?? { en: '', hi: '' }),
+          JSON.stringify(body.chartFocus ?? body.chart_focus ?? { en: '', hi: '' }),
+          body.photo,
+          body.bookingServiceId || body.booking_service_id || categoryId,
+          body.sort_order,
+          body.is_active,
         ]
       );
 
@@ -340,8 +330,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       }
 
       if (method === 'PATCH') {
-        const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
-        const nextActive = Boolean(body.is_active);
+        const body = serviceActivePatchSchema.parse(parseJsonBody(req));
+        const nextActive = body.is_active;
         const upd = await executeStatement(
           `UPDATE services SET is_active = ?, updated_at = NOW() WHERE id = ?`,
           [nextActive, id]
@@ -361,13 +351,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         return;
       }
 
-      const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
-      const title = toBilingual(body.title);
-      const categoryId = String(body.category_id ?? body.categoryId ?? '').trim();
-      if (!title.en || !categoryId) {
-        sendJson(res, 400, { error: 'Service English title and category are required.' });
-        return;
-      }
+      const body = serviceItemUpsertSchema.parse(parseJsonBody(req));
+      const title = body.title;
+      const categoryId = (body.category_id || body.categoryId || '').trim();
       const upd = await executeStatement(
         `UPDATE services
          SET category_id = ?,
@@ -383,14 +369,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         [
           categoryId,
           JSON.stringify(title),
-          JSON.stringify(toBilingual(body.summary)),
-          JSON.stringify(toBilingual(body.chartFocus ?? body.chart_focus)),
-          typeof body.photo === 'string' ? body.photo.trim() : '',
-          typeof (body.bookingServiceId ?? body.booking_service_id) === 'string'
-            ? String(body.bookingServiceId ?? body.booking_service_id).trim()
-            : categoryId,
-          Number.isFinite(Number(body.sort_order)) ? Math.round(Number(body.sort_order)) : 0,
-          body.is_active !== false,
+          JSON.stringify(body.summary ?? { en: '', hi: '' }),
+          JSON.stringify(body.chartFocus ?? body.chart_focus ?? { en: '', hi: '' }),
+          body.photo,
+          body.bookingServiceId || body.booking_service_id || categoryId,
+          body.sort_order,
+          body.is_active,
           id,
         ]
       );

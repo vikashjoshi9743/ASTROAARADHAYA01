@@ -143,17 +143,15 @@ export function FirstIntroModal({ initialOpen = false }: FirstIntroModalProps) {
       return;
     }
     setError(null);
-    if (import.meta.env.DEV) {
-      void submitPublicLead({
-        source: 'intro_modal',
-        name: name.trim(),
-        contact: phone.trim(),
-        serviceLabel: selectedCategory.title.en,
-        message: festivalOffer ? festivalOffer.title.en : 'Free 10-Min First Clarity Intro',
-      }).catch(() => {
-        // Keep WhatsApp handoff non-blocking even if local save fails
-      });
-    }
+    void submitPublicLead({
+      source: 'intro_modal',
+      name: name.trim(),
+      contact: phone.trim(),
+      serviceLabel: selectedCategory.title.en,
+      message: festivalOffer ? festivalOffer.title.en : 'Free 10-Min First Clarity Intro',
+    }).catch(() => {
+      // Keep WhatsApp handoff non-blocking even if save fails
+    });
     setSubmitted(true);
   };
 

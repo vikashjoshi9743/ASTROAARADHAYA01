@@ -17,12 +17,36 @@ export const SERVICE_REGION = {
 };
 
 let runtimeWhatsAppRaw = WHATSAPP_RAW_NUMBER;
+let runtimeWhatsAppDisplay = WHATSAPP_DISPLAY_PHONE;
+let runtimeContactEmail = CONTACT_EMAIL;
 
 export function setDynamicWhatsAppRawNumber(rawDigits: string): void {
   const digits = rawDigits.replace(/\D/g, '');
   if (digits.length >= 8 && digits.length <= 15) {
     runtimeWhatsAppRaw = digits;
   }
+}
+
+export function setDynamicWhatsAppDisplayPhone(displayPhone: string): void {
+  const trimmed = displayPhone.trim();
+  if (trimmed.length >= 5 && trimmed.length <= 32) {
+    runtimeWhatsAppDisplay = trimmed;
+  }
+}
+
+export function getDynamicWhatsAppDisplayPhone(): string {
+  return runtimeWhatsAppDisplay;
+}
+
+export function setDynamicContactEmail(email: string): void {
+  const trimmed = email.trim();
+  if (trimmed.length >= 5 && trimmed.includes('@')) {
+    runtimeContactEmail = trimmed;
+  }
+}
+
+export function getDynamicContactEmail(): string {
+  return runtimeContactEmail;
 }
 
 export function buildWhatsAppUrl(customMessage?: string): string {

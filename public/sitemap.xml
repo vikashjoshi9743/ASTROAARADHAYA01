@@ -39,6 +39,15 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://astroaaradhaya-01.vercel.app/free-kundli</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://astroaaradhaya-01.vercel.app/free-kundli" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://astroaaradhaya-01.vercel.app/hi/free-kundli" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://astroaaradhaya-01.vercel.app/free-kundli" />
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://astroaaradhaya-01.vercel.app/love-compatibility</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://astroaaradhaya-01.vercel.app/love-compatibility" />
@@ -511,6 +520,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://astroaaradhaya-01.vercel.app/privacy-faq" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://astroaaradhaya-01.vercel.app/hi/free-kundli</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://astroaaradhaya-01.vercel.app/free-kundli" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://astroaaradhaya-01.vercel.app/hi/free-kundli" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://astroaaradhaya-01.vercel.app/free-kundli" />
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://astroaaradhaya-01.vercel.app/hi/privacy-policy</loc>

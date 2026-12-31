@@ -24,11 +24,7 @@ import {
   TOTAL_GLOBAL_COUNTRIES,
 } from '@/src/data/globalLocationsData';
 import type { ClientReviewItem, ReviewLanguage } from '@/src/data/reviewsSeedData';
-import {
-  loadReviews,
-  removeLocalReview,
-  submitReview,
-} from '@/src/lib/reviewsRepository';
+import { removeLocalReview } from '@/src/lib/reviewsRepository';
 import { submitPublicReview } from '@/src/lib/siteContentApi';
 import { localizePath, ROUTES } from '@/src/lib/routes';
 import { buildWhatsAppUrl } from '@/src/lib/whatsapp';
@@ -158,28 +154,24 @@ export function ClientReviewsSection({
   const { reviews: managedReviews } = useSiteContent();
   const isHi = language === 'hi';
 
-  const [localOnlyReviews, setLocalOnlyReviews] = useState<ClientReviewItem[]>(() =>
-    import.meta.env.DEV ? [] : loadReviews()
-  );
+  const [localOnlyReviews, setLocalOnlyReviews] = useState<ClientReviewItem[]>([]);
   const reviews = useMemo<ClientReviewItem[]>(() => {
-    if (import.meta.env.DEV) {
-      const safeManaged = Array.isArray(managedReviews) ? managedReviews : [];
-      return safeManaged.map((r) => ({
-        id: r.id,
-        name: r.name,
-        city: r.city,
-        country: r.country,
-        language: r.language,
-        rating: r.rating,
-        topic: r.topic,
-        comment: r.comment,
-        createdAt: r.createdAt,
-        source: r.source === 'WhatsApp' ? 'WhatsApp' : undefined,
-        isSample: false,
-        isLocalDraft: false,
-      }));
-    }
-    return localOnlyReviews;
+    const safeManaged = Array.isArray(managedReviews) ? managedReviews : [];
+    const mapped = safeManaged.map((r) => ({
+      id: r.id,
+      name: r.name,
+      city: r.city,
+      country: r.country,
+      language: r.language,
+      rating: r.rating,
+      topic: r.topic,
+      comment: r.comment,
+      createdAt: r.createdAt,
+      source: r.source === 'WhatsApp' ? ('WhatsApp' as const) : undefined,
+      isSample: false,
+      isLocalDraft: false,
+    }));
+    return localOnlyReviews.length > 0 ? [...localOnlyReviews, ...mapped] : mapped;
   }, [managedReviews, localOnlyReviews]);
   const [filterLang, setFilterLang] = useState<'all' | ReviewLanguage>('all');
   const [showForm, setShowForm] = useState(false);
@@ -264,63 +256,38 @@ export function ClientReviewsSection({
       return;
     }
 
-    if (import.meta.env.DEV) {
-      void submitPublicReview({
-        name: name.trim(),
-        city: city.trim(),
-        country: country.trim(),
-        language: reviewLang,
-        rating,
-        topic: topic.trim(),
-        comment: comment.trim(),
-      })
-        .then(() => {
-          setFilterLang('all');
-          setName('');
-          setCity('');
-          setCountry('');
-          setTopic('');
-          setComment('');
-          setRating(5);
-          setHoverRating(0);
-          setFormError(null);
-          setSavedBanner(true);
-          setShowForm(false);
-        })
-        .catch((err) => {
-          setFormError(
-            err instanceof Error
-              ? err.message
-              : isHi
-                ? 'समीक्षा भेजी नहीं जा सकी। कृपया पुनः प्रयास करें।'
-                : 'Could not submit your review. Please try again.'
-          );
-        });
-      return;
-    }
-
-    const created = submitReview({
-      name,
-      city,
-      country,
+    void submitPublicReview({
+      name: name.trim(),
+      city: city.trim(),
+      country: country.trim(),
       language: reviewLang,
       rating,
-      topic,
-      comment,
-    });
-
-    setLocalOnlyReviews((prev) => [created, ...prev]);
-    setFilterLang('all');
-    setName('');
-    setCity('');
-    setCountry('');
-    setTopic('');
-    setComment('');
-    setRating(5);
-    setHoverRating(0);
-    setFormError(null);
-    setSavedBanner(true);
-    setShowForm(false);
+      topic: topic.trim(),
+      comment: comment.trim(),
+    })
+      .then(() => {
+        setFilterLang('all');
+        setName('');
+        setCity('');
+        setCountry('');
+        setTopic('');
+        setComment('');
+        setRating(5);
+        setHoverRating(0);
+        setFormError(null);
+        setSavedBanner(true);
+        setShowForm(false);
+      })
+      .catch((err) => {
+        setFormError(
+          err instanceof Error
+            ? err.message
+            : isHi
+              ? 'समीक्षा भेजी नहीं जा सकी। कृपया पुनः प्रयास करें।'
+              : 'Could not submit your review. Please try again.'
+        );
+      });
+    return;
   };
 
   const handleDeleteLocal = (reviewId: string) => {
@@ -542,13 +509,9 @@ export function ClientReviewsSection({
               role="status"
               className="rounded-xl border border-[#1B6B46]/35 bg-[#F3F8F5] px-4 py-3 text-xs sm:text-sm text-[#1B6B46] font-medium"
             >
-              {import.meta.env.DEV
-                ? isHi
-                  ? 'धन्यवाद! आपकी समीक्षा Admin समीक्षा (Pending Approval) के लिए सुरक्षित हो गई है। स्वीकृति के बाद यह वेबसाइट पर दिखाई देगी।'
-                  : 'Thank you! Your review has been sent for Admin approval and will appear publicly once approved.'
-                : isHi
-                  ? 'आपकी समीक्षा अभी इस ब्राउज़र पूर्वावलोकन में सहेजी गई है। सभी विज़िटर को दिखाने के लिए Firebase Firestore जोड़ें।'
-                  : 'Your review is saved in this browser preview only. Connect Firebase Firestore to publish reviews globally for all visitors.'}
+              {isHi
+                ? 'धन्यवाद! आपकी समीक्षा Admin समीक्षा (Pending Approval) के लिए सुरक्षित हो गई है। स्वीकृति के बाद यह वेबसाइट पर दिखाई देगी।'
+                : 'Thank you! Your review has been sent for Admin approval and will appear publicly once approved.'}
             </div>
           )}
 

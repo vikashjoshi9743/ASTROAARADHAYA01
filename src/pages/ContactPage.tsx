@@ -76,18 +76,16 @@ export function ContactPage() {
       return;
     }
     setError(null);
-    if (import.meta.env.DEV) {
-      void submitPublicLead({
-        source: 'contact',
-        name: name.trim(),
-        contact: cleanedContact,
-        serviceLabel: selectedService.title.en,
-        birthDetails: birthDetails.trim(),
-        message: message.trim(),
-      }).catch(() => {
-        // Keep WhatsApp handoff non-blocking
-      });
-    }
+    void submitPublicLead({
+      source: 'contact',
+      name: name.trim(),
+      contact: cleanedContact,
+      serviceLabel: selectedService.title.en,
+      birthDetails: birthDetails.trim(),
+      message: message.trim(),
+    }).catch(() => {
+      // Keep WhatsApp handoff non-blocking
+    });
     setSubmitted(true);
   };
 

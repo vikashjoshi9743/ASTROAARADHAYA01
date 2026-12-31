@@ -2,11 +2,12 @@ import crypto from 'node:crypto';
 import { put } from '@vercel/blob';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdminAsync } from '../_lib/auth.js';
 import {
   allowMethods,
   handleApiError,
   parseJsonBody,
+  requireSameOrigin,
   sendJson,
 } from '../_lib/http.js';
 import { MAX_BASE64_UPLOAD_CHARS, validateUploadFile } from '../_lib/validation.js';
@@ -64,8 +65,9 @@ export default async function handler(
   res: VercelResponse
 ): Promise<void> {
   if (!allowMethods(req, res, ['POST'])) return;
+  if (!requireSameOrigin(req, res)) return;
 
-  const session = requireAdmin(req, res);
+  const session = await requireAdminAsync(req, res);
   if (!session) return;
 
   try {

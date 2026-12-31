@@ -1,8 +1,15 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdminAsync } from '../_lib/auth.js';
 import { executeStatement, queryRows } from '../_lib/db.js';
-import { allowMethods, handleApiError, parseJsonBody, sendJson } from '../_lib/http.js';
+import {
+  allowMethods,
+  handleApiError,
+  parseJsonBody,
+  requireSameOrigin,
+  sendJson,
+} from '../_lib/http.js';
+import { guidePatchSchema, guideUpsertSchema } from '../_lib/validation.js';
 
 function mapGuideRow(r: Record<string, unknown>) {
   const isPublished = Boolean(r.isPublished ?? r.is_published ?? true);
@@ -32,7 +39,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   try {
     if (slugOrId) {
       if (!allowMethods(req, res, ['PUT', 'PATCH', 'DELETE'])) return;
-      const session = requireAdmin(req, res);
+      if (!requireSameOrigin(req, res)) return;
+      const session = await requireAdminAsync(req, res);
       if (!session) return;
 
       if (method === 'DELETE') {
@@ -48,9 +56,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         return;
       }
 
-      const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
       if (method === 'PUT') {
-        const nextSlug = String(body.slug || slugOrId)
+        const body = guideUpsertSchema.parse(parseJsonBody(req));
+        const nextSlug = (body.slug || slugOrId)
           .trim()
           .toLowerCase()
           .replace(/[^a-z0-9-]+/g, '-');
@@ -73,10 +81,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
            WHERE slug = ? OR id = ?`,
           [
             nextSlug,
-            JSON.stringify(body.title || { en: '', hi: '' }),
-            JSON.stringify(body.summary || { en: '', hi: '' }),
-            JSON.stringify(body.content || { en: '', hi: '' }),
-            String(body.imageUrl ?? body.image_url ?? ''),
+            JSON.stringify(body.title),
+            JSON.stringify(body.summary),
+            JSON.stringify(body.content),
+            body.imageUrl || body.image_url || '',
             nextPublished,
             slugOrId,
             slugOrId,
@@ -98,6 +106,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       }
 
       // PATCH publish toggle
+      const body = guidePatchSchema.parse(parseJsonBody(req));
       const nextPub =
         typeof body.is_published === 'boolean'
           ? body.is_published
@@ -128,7 +137,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     if (method === 'GET') {
       const scope = typeof req.query.scope === 'string' ? req.query.scope.trim().toLowerCase() : 'public';
       if (scope === 'admin') {
-        const session = requireAdmin(req, res);
+        const session = await requireAdminAsync(req, res);
         if (!session) return;
       }
 
@@ -142,17 +151,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         res,
         200,
         { guides: rows.map(mapGuideRow) },
-        scope === 'admin' ? undefined : 'public, s-maxage=60, stale-while-revalidate=300'
+        scope === 'admin' ? undefined : 'no-store, max-age=0'
       );
       return;
     }
 
-    const session = requireAdmin(req, res);
+    if (!requireSameOrigin(req, res)) return;
+    const session = await requireAdminAsync(req, res);
     if (!session) return;
 
-    const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
+    const body = guideUpsertSchema.parse(parseJsonBody(req));
     const newId = `guide-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
-    const slug = String(body.slug || newId).trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    const slug = (body.slug || newId).trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
     const isPublished =
       typeof body.is_published === 'boolean'
         ? body.is_published
@@ -164,10 +174,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       [
         newId,
         slug,
-        JSON.stringify(body.title || { en: '', hi: '' }),
-        JSON.stringify(body.summary || { en: '', hi: '' }),
-        JSON.stringify(body.content || { en: '', hi: '' }),
-        String(body.imageUrl ?? body.image_url ?? ''),
+        JSON.stringify(body.title),
+        JSON.stringify(body.summary),
+        JSON.stringify(body.content),
+        body.imageUrl || body.image_url || '',
         isPublished,
       ]
     );

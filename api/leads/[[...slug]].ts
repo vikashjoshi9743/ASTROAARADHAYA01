@@ -1,9 +1,16 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdminAsync } from '../_lib/auth.js';
 import { executeStatement, queryRows } from '../_lib/db.js';
-import { allowMethods, handleApiError, parseJsonBody, sendJson } from '../_lib/http.js';
+import {
+  allowMethods,
+  checkPublicRateLimit,
+  handleApiError,
+  parseJsonBody,
+  requireSameOrigin,
+  sendJson,
+} from '../_lib/http.js';
 
 const leadCreateSchema = z.object({
   refId: z.string().trim().max(40).optional().default(''),
@@ -16,6 +23,8 @@ const leadCreateSchema = z.object({
   preferredDate: z.string().trim().max(40).optional().default(''),
   birthDetails: z.string().trim().max(400).optional().default(''),
   message: z.string().trim().max(2000).optional().default(''),
+  // Optional honeypot field for bot detection (must stay empty).
+  website: z.string().optional().default(''),
 });
 
 const leadPatchSchema = z.object({
@@ -29,7 +38,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   if (id) {
     if (!allowMethods(req, res, ['PATCH', 'DELETE'])) return;
-    const session = requireAdmin(req, res);
+    if (!requireSameOrigin(req, res)) return;
+    const session = await requireAdminAsync(req, res);
     if (!session) return;
 
     try {
@@ -70,21 +80,40 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   if (!allowMethods(req, res, ['GET', 'POST'])) return;
   try {
     if (req.method === 'GET') {
-      const session = requireAdmin(req, res);
+      const session = await requireAdminAsync(req, res);
       if (!session) return;
 
-      const rows = await queryRows<Record<string, unknown>[]>(
-        `SELECT id, ref_id AS "refId", source, name, contact, city,
-                service_label AS "serviceLabel", mode_label AS "modeLabel",
-                preferred_date AS "preferredDate", birth_details AS "birthDetails",
-                message, status, notes, created_at AS "createdAt", updated_at AS "updatedAt"
-         FROM leads ORDER BY created_at DESC`
-      );
-      sendJson(res, 200, { leads: rows });
+      const rawLimit = Number(Array.isArray(req.query.limit) ? req.query.limit[0] : req.query.limit);
+      const rawOffset = Number(Array.isArray(req.query.offset) ? req.query.offset[0] : req.query.offset);
+      const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(500, Math.floor(rawLimit)) : 100;
+      const offset = Number.isFinite(rawOffset) && rawOffset >= 0 ? Math.floor(rawOffset) : 0;
+
+      const [rows, countRows] = await Promise.all([
+        queryRows<Record<string, unknown>[]>(
+          `SELECT id, ref_id AS "refId", source, name, contact, city,
+                  service_label AS "serviceLabel", mode_label AS "modeLabel",
+                  preferred_date AS "preferredDate", birth_details AS "birthDetails",
+                  message, status, notes, created_at AS "createdAt", updated_at AS "updatedAt"
+           FROM leads ORDER BY created_at DESC LIMIT ? OFFSET ?`,
+          [limit, offset]
+        ),
+        queryRows<{ total: string | number }[]>(`SELECT COUNT(*)::int AS total FROM leads`),
+      ]);
+      const total = Number(countRows[0]?.total ?? rows.length);
+      sendJson(res, 200, { leads: rows, total, limit, offset });
       return;
     }
 
+    if (!requireSameOrigin(req, res)) return;
+    const allowed = await checkPublicRateLimit(req, res, 'leads', 10, 15 * 60 * 1000);
+    if (!allowed) return;
+
     const input = leadCreateSchema.parse(parseJsonBody(req));
+    // Reject automated bots filling the hidden honeypot field.
+    if (input.website && input.website.trim().length > 0) {
+      sendJson(res, 400, { error: 'Invalid submission.' });
+      return;
+    }
     const newId = `lead-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
     const refId = input.refId || `AA-${String(Date.now()).slice(-5)}`;
 

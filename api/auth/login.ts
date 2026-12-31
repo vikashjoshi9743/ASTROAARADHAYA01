@@ -1,6 +1,5 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import type { RowDataPacket } from 'mysql2/promise';
 import {
   createSessionToken,
   setSessionCookie,
@@ -11,6 +10,7 @@ import {
   allowMethods,
   handleApiError,
   parseJsonBody,
+  requireSameOrigin,
   sendJson,
 } from '../_lib/http.js';
 import { adminLoginSchema } from '../_lib/validation.js';
@@ -23,12 +23,12 @@ interface AttemptRecord {
   resetAt: number;
 }
 
-interface LoginAttemptRow extends RowDataPacket {
+interface LoginAttemptRow {
   attempt_count: number;
-  reset_at_ms: number;
+  reset_at_ms: string | number;
 }
 
-// Fallback only when the shared TiDB rate-limit table cannot be accessed (e.g., restricted DDL).
+// Fallback only when the shared PostgreSQL rate-limit table cannot be accessed (e.g., restricted DDL).
 const fallbackAttempts = new Map<string, AttemptRecord>();
 let rateLimitTableReady = false;
 
@@ -52,11 +52,11 @@ async function ensureRateLimitTable(): Promise<boolean> {
   try {
     await executeStatement(`
       CREATE TABLE IF NOT EXISTS admin_login_attempts (
-        attempt_key CHAR(64) NOT NULL PRIMARY KEY,
-        attempt_count INT NOT NULL DEFAULT 0,
+        attempt_key CHAR(64) PRIMARY KEY,
+        attempt_count INTEGER NOT NULL DEFAULT 0,
         reset_at_ms BIGINT NOT NULL,
-        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
     `);
     rateLimitTableReady = true;
     return true;
@@ -111,11 +111,18 @@ async function recordFailure(key: string): Promise<void> {
   if (await ensureRateLimitTable()) {
     try {
       await executeStatement(
-        `INSERT INTO admin_login_attempts (attempt_key, attempt_count, reset_at_ms)
-         VALUES (?, 1, ?)
-         ON DUPLICATE KEY UPDATE
-           attempt_count = IF(reset_at_ms < ?, 1, attempt_count + 1),
-           reset_at_ms = IF(reset_at_ms < ?, ?, reset_at_ms)`,
+        `INSERT INTO admin_login_attempts (attempt_key, attempt_count, reset_at_ms, updated_at)
+         VALUES (?, 1, ?, NOW())
+         ON CONFLICT (attempt_key) DO UPDATE SET
+           attempt_count = CASE
+             WHEN admin_login_attempts.reset_at_ms < ? THEN 1
+             ELSE admin_login_attempts.attempt_count + 1
+           END,
+           reset_at_ms = CASE
+             WHEN admin_login_attempts.reset_at_ms < ? THEN ?
+             ELSE admin_login_attempts.reset_at_ms
+           END,
+           updated_at = NOW()`,
         [key, nextReset, now, now, nextReset]
       );
       return;
@@ -148,6 +155,7 @@ export default async function handler(
   res: VercelResponse
 ): Promise<void> {
   if (!allowMethods(req, res, ['POST'])) return;
+  if (!requireSameOrigin(req, res)) return;
 
   try {
     const body = parseJsonBody(req);
@@ -169,7 +177,7 @@ export default async function handler(
     );
 
     const admin = rows[0];
-    if (!admin || Number(admin.is_active) !== 1) {
+    if (!admin || !admin.is_active) {
       await recordFailure(rateKey);
       sendJson(res, 401, { error: 'Invalid email or password.' });
       return;

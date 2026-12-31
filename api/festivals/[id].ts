@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdminAsync } from '../_lib/auth.js';
 import {
   executeStatement,
   queryRows,
@@ -9,6 +9,7 @@ import {
   allowMethods,
   handleApiError,
   parseJsonBody,
+  requireSameOrigin,
   sendJson,
 } from '../_lib/http.js';
 import {
@@ -25,7 +26,8 @@ export default async function handler(
   if (!allowMethods(req, res, ['GET', 'PUT', 'PATCH', 'DELETE'])) return;
 
   // Every single-item endpoint (read draft, edit, publish toggle, delete) requires admin auth.
-  const session = requireAdmin(req, res);
+  if (!requireSameOrigin(req, res)) return;
+  const session = await requireAdminAsync(req, res);
   if (!session) return;
 
   try {

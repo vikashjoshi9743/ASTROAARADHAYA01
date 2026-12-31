@@ -15,6 +15,13 @@ CREATE TABLE IF NOT EXISTS revoked_sessions (
   expires_at TIMESTAMPTZ NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS admin_login_attempts (
+  attempt_key CHAR(64) PRIMARY KEY,
+  attempt_count INTEGER NOT NULL DEFAULT 0,
+  reset_at_ms BIGINT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS festival_offers (
   id SERIAL PRIMARY KEY,
   festival_name_en VARCHAR(120) NOT NULL,

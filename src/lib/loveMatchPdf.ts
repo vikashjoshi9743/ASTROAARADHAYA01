@@ -2,8 +2,8 @@ import type { LoveInsightBundle } from '@/src/data/loveInsightsData';
 import { SITE_URL } from '@/src/lib/siteConfig';
 import {
   ASTROLOGER_NAME,
-  CONTACT_EMAIL,
-  WHATSAPP_DISPLAY_PHONE,
+  getDynamicContactEmail,
+  getDynamicWhatsAppDisplayPhone,
 } from '@/src/lib/whatsapp';
 
 export interface LoveMatchPdfMetric {
@@ -152,8 +152,8 @@ export async function downloadLoveMatchPdf(payload: LoveMatchPdfPayload): Promis
           </div>
         </div>
         <div style="margin-top:8px;padding:6px 12px;border-radius:8px;background:#241937;color:#FCF7ED;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;">
-          <span><strong style="color:#E6C272;">WhatsApp:</strong> ${escapeHtml(WHATSAPP_DISPLAY_PHONE)}</span>
-          <span><strong style="color:#E6C272;">Email:</strong> ${escapeHtml(CONTACT_EMAIL)}</span>
+          <span><strong style="color:#E6C272;">WhatsApp:</strong> ${escapeHtml(getDynamicWhatsAppDisplayPhone())}</span>
+          <span><strong style="color:#E6C272;">Email:</strong> ${escapeHtml(getDynamicContactEmail())}</span>
           <span><strong style="color:#E6C272;">Web:</strong> ${escapeHtml(host)}</span>
         </div>
       </div>
@@ -222,14 +222,14 @@ export async function downloadLoveMatchPdf(payload: LoveMatchPdfPayload): Promis
           <div style="color:#F5EAD5;margin-top:2px;">${isHi ? 'सटीक विवाह, प्रेम, 36-गुण कुंडली मिलान व दशा विश्लेषण हेतु संपर्क करें' : 'For exact love, marriage, 36-Guna Kundli matching & Dasha timing'}</div>
         </div>
         <div style="text-align:right;line-height:1.6;white-space:nowrap;">
-          <div><strong style="color:#E6C272;">WhatsApp:</strong> ${escapeHtml(WHATSAPP_DISPLAY_PHONE)}</div>
-          <div><strong style="color:#E6C272;">Email:</strong> ${escapeHtml(CONTACT_EMAIL)}</div>
+          <div><strong style="color:#E6C272;">WhatsApp:</strong> ${escapeHtml(getDynamicWhatsAppDisplayPhone())}</div>
+          <div><strong style="color:#E6C272;">Email:</strong> ${escapeHtml(getDynamicContactEmail())}</div>
         </div>
       </div>
 
       <!-- Footer -->
       <div style="margin-top:auto;padding-top:10px;border-top:1px solid #C89535;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#6E6178;gap:8px;">
-        <span>${isHi ? `${ASTROLOGER_NAME.hi} · हरिद्वार, भारत · ${WHATSAPP_DISPLAY_PHONE}` : `${ASTROLOGER_NAME.en} · Haridwar, India · ${WHATSAPP_DISPLAY_PHONE}`}</span>
+        <span>${isHi ? `${ASTROLOGER_NAME.hi} · हरिद्वार, भारत · ${escapeHtml(getDynamicWhatsAppDisplayPhone())}` : `${ASTROLOGER_NAME.en} · Haridwar, India · ${escapeHtml(getDynamicWhatsAppDisplayPhone())}`}</span>
         <span>${isHi ? 'पृष्ठ 1 / 1' : 'Page 1 of 1'} · ${escapeHtml(host)}</span>
       </div>
     </div>

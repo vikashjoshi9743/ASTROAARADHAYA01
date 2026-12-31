@@ -1,8 +1,15 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdminAsync } from '../_lib/auth.js';
 import { executeStatement, queryRows } from '../_lib/db.js';
-import { allowMethods, handleApiError, parseJsonBody, sendJson } from '../_lib/http.js';
+import {
+  allowMethods,
+  handleApiError,
+  parseJsonBody,
+  requireSameOrigin,
+  sendJson,
+} from '../_lib/http.js';
+import { faqPatchSchema, faqUpsertSchema } from '../_lib/validation.js';
 
 function mapFaqRow(r: Record<string, unknown>) {
   const isActive = Boolean(r.isPublished ?? r.is_published ?? true);
@@ -31,7 +38,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     if (!sub && method === 'GET') {
       const scope = typeof req.query.scope === 'string' ? req.query.scope.trim().toLowerCase() : 'public';
       if (scope === 'admin') {
-        const session = requireAdmin(req, res);
+        const session = await requireAdminAsync(req, res);
         if (!session) return;
       }
 
@@ -50,30 +57,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         res,
         200,
         { serviceFaqs, categorizedFaqs },
-        scope === 'admin' ? undefined : 'public, s-maxage=60, stale-while-revalidate=300'
+        scope === 'admin' ? undefined : 'no-store, max-age=0'
       );
       return;
     }
 
-    // All mutations require admin session
-    const session = requireAdmin(req, res);
+    // All mutations require same-origin CSRF check + active admin session
+    if (!requireSameOrigin(req, res)) return;
+    const session = await requireAdminAsync(req, res);
     if (!session) return;
 
     // 2. POST /api/faqs or /api/faqs/service or /api/faqs/categorized
     if ((!sub || sub === 'service' || sub === 'categorized') && method === 'POST') {
-      const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
+      const body = faqUpsertSchema.parse(parseJsonBody(req));
       const faqType =
         sub === 'service'
           ? 'service'
           : sub === 'categorized'
             ? 'categorized'
-            : String(body.faqType || 'service');
+            : body.faqType ?? 'service';
       const newId = `faq-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
       const isActive =
         typeof body.is_active === 'boolean'
           ? body.is_active
           : body.isPublished !== false;
-      const sortOrder = Number(body.sort_order ?? body.sortOrder ?? 0) || 0;
+      const sortOrder = body.sort_order ?? body.sortOrder ?? 0;
 
       await executeStatement(
         `INSERT INTO faqs (id, faq_type, category, question, answer, sort_order, is_published)
@@ -81,9 +89,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         [
           newId,
           faqType,
-          String(body.category || (faqType === 'service' ? 'service' : 'general')),
-          JSON.stringify(body.question || { en: '', hi: '' }),
-          JSON.stringify(body.answer || { en: '', hi: '' }),
+          body.category || (faqType === 'service' ? 'service' : 'general'),
+          JSON.stringify(body.question),
+          JSON.stringify(body.answer),
           sortOrder,
           isActive,
         ]
@@ -122,15 +130,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         return;
       }
 
-      const body = (parseJsonBody(req) ?? {}) as Record<string, unknown>;
       if (method === 'PUT') {
+        const body = faqUpsertSchema.parse(parseJsonBody(req));
         const isActive =
           typeof body.is_active === 'boolean'
             ? body.is_active
             : typeof body.isPublished === 'boolean'
               ? body.isPublished
               : true;
-        const sortOrder = Number(body.sort_order ?? body.sortOrder ?? 0) || 0;
+        const sortOrder = body.sort_order ?? body.sortOrder ?? 0;
 
         const upd = await executeStatement(
           `UPDATE faqs
@@ -142,9 +150,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
                updated_at = NOW()
            WHERE id = ?`,
           [
-            typeof body.category === 'string' && body.category.trim() ? body.category.trim() : null,
-            JSON.stringify(body.question || { en: '', hi: '' }),
-            JSON.stringify(body.answer || { en: '', hi: '' }),
+            body.category && body.category.length > 0 ? body.category : null,
+            JSON.stringify(body.question),
+            JSON.stringify(body.answer),
             sortOrder,
             isActive,
             targetId,
@@ -155,6 +163,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           return;
         }
       } else {
+        const body = faqPatchSchema.parse(parseJsonBody(req));
         const nextActive =
           typeof body.is_active === 'boolean'
             ? body.is_active

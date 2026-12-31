@@ -1,9 +1,15 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdminAsync } from '../_lib/auth.js';
 import { executeStatement, queryRows } from '../_lib/db.js';
-import { allowMethods, handleApiError, parseJsonBody, sendJson } from '../_lib/http.js';
+import {
+  allowMethods,
+  handleApiError,
+  parseJsonBody,
+  requireSameOrigin,
+  sendJson,
+} from '../_lib/http.js';
 
 interface BannerRow {
   key: string;
@@ -67,7 +73,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       if (method === 'GET') {
         const scope = typeof req.query.scope === 'string' ? req.query.scope.trim().toLowerCase() : 'public';
         if (scope === 'admin') {
-          const session = requireAdmin(req, res);
+          const session = await requireAdminAsync(req, res);
           if (!session) return;
         }
 
@@ -98,12 +104,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           res,
           200,
           payload,
-          scope === 'admin' ? undefined : 'public, s-maxage=60, stale-while-revalidate=300'
+          scope === 'admin' ? undefined : 'no-store, max-age=0'
         );
         return;
       }
 
-      const session = requireAdmin(req, res);
+      if (!requireSameOrigin(req, res)) return;
+      const session = await requireAdminAsync(req, res);
       if (!session) return;
 
       const body = parseJsonBody(req) as Record<string, unknown>;
@@ -123,7 +130,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     }
 
     // All sub-routes require admin authentication
-    const session = requireAdmin(req, res);
+    if (!requireSameOrigin(req, res)) return;
+    const session = await requireAdminAsync(req, res);
     if (!session) return;
 
     // 2. PUT /api/banners/pages/:pageKey

@@ -8,11 +8,12 @@ import { SectionHeading } from '@/src/components/common/SectionHeading';
 import { StructuredData } from '@/src/components/common/StructuredData';
 import { WomenSafeSpaceSection } from '@/src/components/common/WomenSafeSpaceSection';
 import { useLanguage } from '@/src/contexts/LanguageContext';
+import { useSiteContent } from '@/src/contexts/SiteContentContext';
 import { CITY_LANDING_PAGES, type CitySeoData } from '@/src/data/citySeoData';
 import { useDocumentTitle } from '@/src/hooks/useDocumentTitle';
 import { ROUTES } from '@/src/lib/routes';
 import { BRAND_NAME, SCHEMA_IDS, toAbsoluteUrl } from '@/src/lib/siteConfig';
-import { buildWhatsAppUrl, WHATSAPP_DISPLAY_PHONE } from '@/src/lib/whatsapp';
+import { buildWhatsAppUrl } from '@/src/lib/whatsapp';
 
 interface CityLandingPageProps {
   citySlug: CitySeoData['slug'];
@@ -22,6 +23,7 @@ export function CityLandingPage({ citySlug }: CityLandingPageProps) {
   const city =
     CITY_LANDING_PAGES.find((c) => c.slug === citySlug) ?? CITY_LANDING_PAGES[0];
   const { language, t } = useLanguage();
+  const { settings } = useSiteContent();
   const isHi = language === 'hi';
 
   useDocumentTitle(t(city.seoTitle), t(city.seoDescription), {
@@ -42,7 +44,7 @@ export function CityLandingPage({ citySlug }: CityLandingPageProps) {
       '@type': 'Person',
       '@id': SCHEMA_IDS.person,
       name: BRAND_NAME,
-      telephone: WHATSAPP_DISPLAY_PHONE,
+      telephone: settings.whatsappDisplayPhone,
     },
     areaServed: {
       '@type': 'City',

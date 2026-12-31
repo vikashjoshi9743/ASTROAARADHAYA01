@@ -261,3 +261,130 @@ export function mapFestivalRowToApi(row: FestivalOfferRow): ApiFestivalOffer {
 
 export type CreateFestivalOfferInput = z.infer<typeof createFestivalOfferSchema>;
 export type UpdateFestivalOfferInput = z.infer<typeof updateFestivalOfferSchema>;
+
+// ── Shared Content Validation Schemas (FAQs, Guides, Site Settings) ──
+
+const bilingualTextSchema = (maxLen: number) =>
+  z.object({
+    en: z.string().trim().max(maxLen),
+    hi: z.string().trim().max(maxLen),
+  });
+
+export const faqUpsertSchema = z.object({
+  faqType: z.enum(['service', 'categorized']).optional(),
+  category: z.string().trim().max(80).optional(),
+  question: bilingualTextSchema(600).refine(
+    (q) => q.en.length > 0 || q.hi.length > 0,
+    { message: 'Question is required in at least one language.' }
+  ),
+  answer: bilingualTextSchema(4000).refine(
+    (a) => a.en.length > 0 || a.hi.length > 0,
+    { message: 'Answer is required in at least one language.' }
+  ),
+  sort_order: z.coerce.number().int().min(-1000).max(10000).optional(),
+  sortOrder: z.coerce.number().int().min(-1000).max(10000).optional(),
+  is_active: z.boolean().optional(),
+  isPublished: z.boolean().optional(),
+});
+
+export const faqPatchSchema = z.object({
+  is_active: z.boolean().optional(),
+  isPublished: z.boolean().optional(),
+});
+
+export const guideUpsertSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .min(1, 'Slug is required.')
+    .max(120)
+    .regex(/^[a-z0-9][a-z0-9-]*$/i, 'Slug may only contain letters, numbers, and hyphens.')
+    .optional(),
+  title: bilingualTextSchema(300).refine(
+    (t) => t.en.length > 0 || t.hi.length > 0,
+    { message: 'Title is required in at least one language.' }
+  ),
+  summary: bilingualTextSchema(1000).optional().default({ en: '', hi: '' }),
+  content: bilingualTextSchema(30000).optional().default({ en: '', hi: '' }),
+  imageUrl: z.string().trim().max(2048).optional().default(''),
+  image_url: z.string().trim().max(2048).optional(),
+  is_published: z.boolean().optional(),
+  isPublished: z.boolean().optional(),
+});
+
+export const guidePatchSchema = z.object({
+  is_published: z.boolean().optional(),
+  isPublished: z.boolean().optional(),
+});
+
+export const siteSettingsSchema = z
+  .object({
+    whatsappDisplayPhone: z.string().trim().min(5).max(32).optional(),
+    whatsappRawNumber: z
+      .string()
+      .trim()
+      .regex(/^\d{8,15}$/, 'WhatsApp raw number must be 8 to 15 digits.')
+      .optional(),
+    contactEmail: z.string().trim().email('Please provide a valid contact email.').max(255).optional(),
+    cutoffHourIst: z.coerce.number().int().min(0).max(23).optional(),
+    cutoffMinuteIst: z.coerce.number().int().min(0).max(59).optional(),
+  })
+  .passthrough();
+
+// ── Services Catalog Validation Schemas ──
+
+const optionalBilingualSchema = (maxLen: number) =>
+  z
+    .object({
+      en: z.string().trim().max(maxLen).optional().default(''),
+      hi: z.string().trim().max(maxLen).optional().default(''),
+    })
+    .optional();
+
+export const serviceCategoryUpsertSchema = z.object({
+  id: z.string().trim().max(80).optional(),
+  title: bilingualTextSchema(200).refine(
+    (t) => t.en.length > 0,
+    { message: 'Category English title is required.' }
+  ),
+  shortTab: optionalBilingualSchema(120),
+  short_tab: optionalBilingualSchema(120),
+  tagline: optionalBilingualSchema(400),
+  description: optionalBilingualSchema(2000),
+  photo: z.string().trim().max(2048).optional().default(''),
+  photoAlt: optionalBilingualSchema(300),
+  photo_alt: optionalBilingualSchema(300),
+  idealFor: optionalBilingualSchema(500),
+  ideal_for: optionalBilingualSchema(500),
+  bookingServiceId: z.string().trim().max(80).optional(),
+  booking_service_id: z.string().trim().max(80).optional(),
+  sort_order: z.coerce.number().int().min(-1000).max(10000).optional().default(0),
+  is_active: z.boolean().optional().default(true),
+});
+
+export const serviceItemUpsertSchema = z
+  .object({
+    id: z.string().trim().max(80).optional(),
+    category_id: z.string().trim().max(80).optional(),
+    categoryId: z.string().trim().max(80).optional(),
+    title: bilingualTextSchema(200).refine(
+      (t) => t.en.length > 0,
+      { message: 'Service English title is required.' }
+    ),
+    summary: optionalBilingualSchema(1200),
+    chartFocus: optionalBilingualSchema(400),
+    chart_focus: optionalBilingualSchema(400),
+    photo: z.string().trim().max(2048).optional().default(''),
+    bookingServiceId: z.string().trim().max(80).optional(),
+    booking_service_id: z.string().trim().max(80).optional(),
+    sort_order: z.coerce.number().int().min(-1000).max(10000).optional().default(0),
+    is_active: z.boolean().optional().default(true),
+  })
+  .refine(
+    (d) => Boolean((d.category_id && d.category_id.length > 0) || (d.categoryId && d.categoryId.length > 0)),
+    { message: 'Category is required.', path: ['category_id'] }
+  );
+
+export const serviceActivePatchSchema = z.object({
+  is_active: z.boolean(),
+});

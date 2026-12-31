@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdminAsync } from '../_lib/auth.js';
 import {
   executeStatement,
   queryRows,
@@ -10,6 +10,7 @@ import {
   getIstDateString,
   handleApiError,
   parseJsonBody,
+  requireSameOrigin,
   sendJson,
 } from '../_lib/http.js';
 import {
@@ -35,7 +36,7 @@ export default async function handler(
           : 'public';
 
       if (scope === 'admin') {
-        const session = requireAdmin(req, res);
+        const session = await requireAdminAsync(req, res);
         if (!session) return;
 
         const rows = await queryRows<FestivalOfferRow[]>(
@@ -88,13 +89,14 @@ export default async function handler(
         res,
         200,
         { festivals, todayIst },
-        'public, s-maxage=60, stale-while-revalidate=300'
+        'no-store, max-age=0'
       );
       return;
     }
 
     // POST /api/festivals — Admin only
-    const session = requireAdmin(req, res);
+    if (!requireSameOrigin(req, res)) return;
+    const session = await requireAdminAsync(req, res);
     if (!session) return;
 
     const input = createFestivalOfferSchema.parse(parseJsonBody(req));

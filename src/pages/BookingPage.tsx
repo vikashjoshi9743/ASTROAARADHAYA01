@@ -156,22 +156,20 @@ export function BookingPage() {
     }
     setError(null);
     const refId = `AA-${String(Date.now()).slice(-5)}`;
-    if (import.meta.env.DEV) {
-      void submitPublicLead({
-        refId,
-        source: 'booking',
-        name: fullName.trim(),
-        contact: cleanedPhone,
-        city: city.trim(),
-        serviceLabel: `${selectedEntry.category.title.en} — ${selectedEntry.service.title.en}`,
-        modeLabel: selectedMode.en,
-        preferredDate: date.trim(),
-        birthDetails: birthDetails.trim(),
-        message: notes.trim(),
-      }).catch(() => {
-        // Keep WhatsApp booking handoff non-blocking
-      });
-    }
+    void submitPublicLead({
+      refId,
+      source: 'booking',
+      name: fullName.trim(),
+      contact: cleanedPhone,
+      city: city.trim(),
+      serviceLabel: `${selectedEntry.category.title.en} — ${selectedEntry.service.title.en}`,
+      modeLabel: selectedMode.en,
+      preferredDate: date.trim(),
+      birthDetails: birthDetails.trim(),
+      message: notes.trim(),
+    }).catch(() => {
+      // Keep WhatsApp booking handoff non-blocking
+    });
     setBookedRef(refId);
   };
 

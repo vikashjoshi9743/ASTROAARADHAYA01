@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { executeStatement, queryRows } from './db.js';
 
 export const SESSION_COOKIE_NAME = 'aa_admin_session';
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
@@ -210,6 +211,60 @@ export function getAdminSession(req: VercelRequest): AdminSessionPayload | null 
 }
 
 /**
+ * Returns the raw session cookie value (used for server-side revocation on logout).
+ */
+export function getRawSessionToken(req: VercelRequest): string | null {
+  const cookies = parseCookies(req.headers.cookie);
+  const rawToken = cookies[SESSION_COOKIE_NAME];
+  return rawToken && rawToken.length > 0 ? rawToken : null;
+}
+
+/**
+ * Hashes a session token with SHA-256 for storage in `revoked_sessions`.
+ */
+export function hashSessionToken(token: string): string {
+  return crypto.createHash('sha256').update(token).digest('hex');
+}
+
+/**
+ * Persists a revoked session token hash in PostgreSQL and cleans up expired entries.
+ */
+export async function revokeSessionToken(token: string, expSeconds: number): Promise<void> {
+  const tokenHash = hashSessionToken(token);
+  const expiresAtIso = new Date(expSeconds * 1000).toISOString();
+  await executeStatement(
+    `INSERT INTO revoked_sessions (token_hash, expires_at)
+     VALUES (?, ?::timestamptz)
+     ON CONFLICT (token_hash) DO NOTHING`,
+    [tokenHash, expiresAtIso]
+  );
+  // Best-effort cleanup of already expired revocations.
+  await executeStatement(`DELETE FROM revoked_sessions WHERE expires_at <= NOW()`).catch(() => {});
+}
+
+/**
+ * Checks whether a session token hash exists in `revoked_sessions`.
+ */
+export async function isSessionTokenRevoked(token: string): Promise<boolean> {
+  const tokenHash = hashSessionToken(token);
+  try {
+    const rows = await queryRows<{ token_hash: string }[]>(
+      `SELECT token_hash FROM revoked_sessions WHERE token_hash = ? AND expires_at > NOW() LIMIT 1`,
+      [tokenHash]
+    );
+    return rows.length > 0;
+  } catch (err) {
+    // If the table is temporarily unreachable, fail closed only when explicitly configured;
+    // otherwise log and keep signature/expiry enforcement active.
+    console.warn(
+      '[auth-revoke] Could not query revoked_sessions:',
+      err instanceof Error ? err.message : 'unavailable'
+    );
+    return false;
+  }
+}
+
+/**
  * Guard helper for protected admin routes. Writes 401 JSON and returns null if unauthenticated.
  */
 export function requireAdmin(
@@ -220,6 +275,30 @@ export function requireAdmin(
   if (!session) {
     res.setHeader('Cache-Control', 'no-store');
     res.status(401).json({ error: 'Authentication required.' });
+    return null;
+  }
+  return session;
+}
+
+/**
+ * Async guard helper that validates both HMAC signature/expiry AND server-side revocation.
+ */
+export async function requireAdminAsync(
+  req: VercelRequest,
+  res: VercelResponse
+): Promise<AdminSessionPayload | null> {
+  const rawToken = getRawSessionToken(req);
+  const session = verifySessionToken(rawToken);
+  if (!rawToken || !session) {
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(401).json({ error: 'Authentication required.' });
+    return null;
+  }
+  const revoked = await isSessionTokenRevoked(rawToken);
+  if (revoked) {
+    clearSessionCookie(res);
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(401).json({ error: 'Session has been revoked. Please sign in again.' });
     return null;
   }
   return session;

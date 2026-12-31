@@ -25,7 +25,11 @@ import {
   fetchPublicReviews,
   fetchPublicSiteSettings,
 } from '@/src/lib/siteContentApi';
-import { setDynamicWhatsAppRawNumber } from '@/src/lib/whatsapp';
+import {
+  setDynamicContactEmail,
+  setDynamicWhatsAppDisplayPhone,
+  setDynamicWhatsAppRawNumber,
+} from '@/src/lib/whatsapp';
 
 interface SiteContentContextValue {
   settings: SiteSettingsConfig;
@@ -57,6 +61,8 @@ const SiteContentContext = createContext<SiteContentContextValue>({
 
 function applyRuntimeSettings(next: SiteSettingsConfig): void {
   setDynamicWhatsAppRawNumber(next.whatsappRawNumber);
+  setDynamicWhatsAppDisplayPhone(next.whatsappDisplayPhone);
+  setDynamicContactEmail(next.contactEmail);
   setDynamicDailyCutoffIst(next.cutoffHourIst, next.cutoffMinuteIst);
 }
 
@@ -70,10 +76,9 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     DEFAULT_SITE_FAQS.categorizedFaqs
   );
   const [guides, setGuides] = useState<ManagedGuideRecord[]>(DEFAULT_GUIDES);
-  const [loading, setLoading] = useState(import.meta.env.DEV);
+  const [loading, setLoading] = useState(true);
 
   const refreshSettings = useCallback(async () => {
-    if (!import.meta.env.DEV) return;
     try {
       const next = await fetchPublicSiteSettings();
       if (next && typeof next === 'object') {
@@ -86,7 +91,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refreshReviews = useCallback(async () => {
-    if (!import.meta.env.DEV) return;
     try {
       const next = await fetchPublicReviews();
       if (Array.isArray(next)) {
@@ -98,7 +102,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refreshFaqs = useCallback(async () => {
-    if (!import.meta.env.DEV) return;
     try {
       const next = await fetchPublicFaqs();
       if (next && Array.isArray(next.serviceFaqs) && Array.isArray(next.categorizedFaqs)) {
@@ -111,7 +114,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refreshGuides = useCallback(async () => {
-    if (!import.meta.env.DEV) return;
     try {
       const next = await fetchPublicGuides();
       if (Array.isArray(next)) {
@@ -123,12 +125,10 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refreshAll = useCallback(async () => {
-    if (!import.meta.env.DEV) return;
     await Promise.all([refreshSettings(), refreshReviews(), refreshFaqs(), refreshGuides()]);
   }, [refreshSettings, refreshReviews, refreshFaqs, refreshGuides]);
 
   useEffect(() => {
-    if (!import.meta.env.DEV) return;
     let active = true;
     (async () => {
       try {
