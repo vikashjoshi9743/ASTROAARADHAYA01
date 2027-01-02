@@ -165,7 +165,7 @@ export function ServiceProblemBannerCarousel() {
           ? 'मुख्य समस्याओं और सेवाओं के बदलते बैनर'
           : 'Featured Life Concerns & Service Banners'
       }
-      className="py-5 sm:py-6 bg-[#FCF7ED] border-b border-[#C89535]/20"
+      className="hidden md:block py-5 sm:py-6 bg-[#FCF7ED] border-b border-[#C89535]/20"
     >
       <Container className="space-y-4">
         {/* Main Rotating Emotional Banner Card */}
