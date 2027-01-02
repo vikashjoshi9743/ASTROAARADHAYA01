@@ -40,7 +40,10 @@
     line-height: 1.65;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     line-height: 1.2;
     text-wrap: balance;
@@ -71,12 +74,10 @@
 }
 
 .title-royal-gradient {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-royal-violet, #4B2E8A) 0%,
-    var(--color-royal-mauve, #7C5C78) 52%,
-    var(--color-royal-gold, #B58B34) 100%
-  );
+  background-image: linear-gradient(90deg,
+      var(--color-royal-violet, #4B2E8A) 0%,
+      var(--color-royal-mauve, #7C5C78) 52%,
+      var(--color-royal-gold, #B58B34) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -122,6 +123,7 @@
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -156,16 +158,20 @@
     transform: translateY(-28px) translateX(0px) rotate(0deg) scale(0.85);
     opacity: 0;
   }
+
   15% {
     opacity: 0.92;
   }
+
   50% {
     transform: translateY(120px) translateX(10px) rotate(180deg) scale(1);
     opacity: 0.85;
   }
+
   85% {
     opacity: 0.72;
   }
+
   100% {
     transform: translateY(290px) translateX(-8px) rotate(360deg) scale(0.9);
     opacity: 0;
@@ -173,18 +179,23 @@
 }
 
 @keyframes aaFwCore {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(-50%, -50%) scale(0.25);
     opacity: 0;
   }
+
   15% {
     transform: translate(-50%, -50%) scale(1.7);
     opacity: 1;
   }
+
   45% {
     transform: translate(-50%, -50%) scale(0.9);
     opacity: 0.55;
   }
+
   75% {
     transform: translate(-50%, -50%) scale(0.3);
     opacity: 0;
@@ -192,13 +203,17 @@
 }
 
 @keyframes aaFwRing {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(-50%, -50%) scale(0.15);
     opacity: 0;
   }
+
   15% {
     opacity: 0.95;
   }
+
   65% {
     transform: translate(-50%, -50%) scale(1);
     opacity: 0;
@@ -206,17 +221,22 @@
 }
 
 @keyframes aaFwRay {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: rotate(var(--fw-angle)) translateY(0px) scaleY(0.3);
     opacity: 0;
   }
+
   18% {
     opacity: 1;
   }
+
   58% {
     transform: rotate(var(--fw-angle)) translateY(var(--fw-dist)) scaleY(1.2);
     opacity: 0.9;
   }
+
   80% {
     transform: rotate(var(--fw-angle)) translateY(calc(var(--fw-dist) * 1.25)) scaleY(0.35);
     opacity: 0;
@@ -224,10 +244,13 @@
 }
 
 @keyframes aaAuraShift {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.75;
     transform: scale(1) translate3d(0, 0, 0);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.08) translate3d(8px, -6px, 0);
@@ -235,9 +258,12 @@
 }
 
 @keyframes aaCardFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(-0.25deg);
   }
+
   50% {
     transform: translateY(-3.5px) rotate(0.25deg);
   }
@@ -253,6 +279,7 @@
   from {
     transform: translateY(-50%) rotate(0deg);
   }
+
   to {
     transform: translateY(-50%) rotate(360deg);
   }
@@ -262,6 +289,7 @@
   from {
     transform: translateY(-50%) rotate(0deg);
   }
+
   to {
     transform: translateY(-50%) rotate(-360deg);
   }
@@ -297,5 +325,29 @@
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+
+  /* Smooth floating animation - Festival Side Card only */
+  @keyframes aaSideFestivalFloat {
+
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+      transform: translate3d(0, -2px, 0);
+    }
+  }
+
+  .aa-side-festival-float {
+    animation: aaSideFestivalFloat 8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aa-side-festival-float {
+      animation: none;
+    }
   }
 }

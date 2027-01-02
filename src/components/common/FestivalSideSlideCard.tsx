@@ -174,7 +174,7 @@ export function FestivalSideSlideCard() {
               duration: prefersReducedMotion ? 0.15 : 0.48,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className={`fixed z-40 w-[min(328px,calc(100vw-1.5rem))] max-h-[calc(100dvh-10rem)] overflow-y-auto ${positionClass}`}
+            className={`fixed z-40 w-[min(290px,calc(100vw-1.5rem))] max-h-[calc(100dvh-10rem)] overflow-y-auto ${positionClass}`}
           >
             {/* Outer drop-shadow wrapper preserves shadow along the angled clip-path */}
             <div className="aa-festive-float relative drop-shadow-[0_18px_36px_rgba(30,20,48,0.28)]">
@@ -183,9 +183,8 @@ export function FestivalSideSlideCard() {
                 type="button"
                 onClick={handleClose}
                 aria-label={isHi ? 'ऑफ़र कार्ड बंद करें' : 'Close festival offer card'}
-                className={`absolute top-2.5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F3D28B]/70 bg-[#1E1430]/90 text-[#FCF7ED] hover:bg-[#241937] hover:scale-105 transition-transform shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C89535] ${
-                  isLeft ? 'left-2.5' : 'right-2.5'
-                }`}
+                className={`absolute top-2.5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F3D28B]/70 bg-[#1E1430]/90 text-[#FCF7ED] hover:bg-[#241937] hover:scale-105 transition-transform shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C89535] ${isLeft ? 'left-2.5' : 'right-2.5'
+                  }`}
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -203,20 +202,18 @@ export function FestivalSideSlideCard() {
                   {/* Gold Triangle Corner Accent Mark */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute top-0 z-10 h-14 w-14 ${
-                      isLeft ? 'right-0' : 'left-0'
-                    }`}
+                    className={`pointer-events-none absolute top-0 z-10 h-14 w-14 ${isLeft ? 'right-0' : 'left-0'
+                      }`}
                   >
                     <div
-                      className={`absolute inset-0 bg-gradient-to-br from-[#C89535]/28 to-transparent ${
-                        isLeft ? 'rotate-0' : '-scale-x-100'
-                      }`}
+                      className={`absolute inset-0 bg-gradient-to-br from-[#C89535]/28 to-transparent ${isLeft ? 'rotate-0' : '-scale-x-100'
+                        }`}
                     />
                   </div>
 
                   {/* Top Festival Photo or Editorial Plum Header */}
                   {offer.imageSrc && !imgError ? (
-                    <div className="relative h-[138px] w-full overflow-hidden bg-[#241937]">
+                    <div className="relative h-[115px] w-full overflow-hidden bg-[#241937]">
                       <img
                         src={offer.imageSrc}
                         alt={offer.imageAlt ? t(offer.imageAlt) : t(offer.title)}
@@ -230,15 +227,13 @@ export function FestivalSideSlideCard() {
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1430]/85 via-[#1E1430]/25 to-transparent" />
                       <FestiveEffectsOverlay />
                       <div
-                        className={`absolute bottom-2.5 flex items-center gap-1.5 text-[#F3D28B] ${
-                          isLeft ? 'left-3.5 right-10' : 'left-10 right-3.5 justify-end'
-                        }`}
+                        className={`absolute bottom-2.5 flex items-center gap-1.5 text-[#F3D28B] ${isLeft ? 'left-3.5 right-10' : 'left-10 right-3.5 justify-end'
+                          }`}
                       >
                         <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span
-                          className={`truncate text-[11px] font-semibold tracking-[0.06em] ${
-                            isHi ? 'font-hindi' : 'uppercase'
-                          }`}
+                          className={`truncate text-[11px] font-semibold tracking-[0.06em] ${isHi ? 'font-hindi' : 'uppercase'
+                            }`}
                         >
                           {t(offer.badge)}
                         </span>
@@ -250,9 +245,8 @@ export function FestivalSideSlideCard() {
                       <div className="relative z-10 flex items-center gap-1.5 text-[#F3D28B]">
                         <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span
-                          className={`text-[11px] font-semibold tracking-[0.06em] ${
-                            isHi ? 'font-hindi' : 'uppercase'
-                          }`}
+                          className={`text-[11px] font-semibold tracking-[0.06em] ${isHi ? 'font-hindi' : 'uppercase'
+                            }`}
                         >
                           {t(offer.badge)}
                         </span>
@@ -264,16 +258,14 @@ export function FestivalSideSlideCard() {
                   <div className="px-4 pt-3.5 pb-4 space-y-2.5 bg-[#FFFDF9]">
                     <div className="space-y-1">
                       <h3
-                        className={`text-[1.06rem] font-semibold text-[#241937] leading-[1.28] ${
-                          isHi ? 'font-hindi' : 'font-editorial'
-                        }`}
+                        className={`text-[1.06rem] font-semibold text-[#241937] leading-[1.28] ${isHi ? 'font-hindi' : 'font-editorial'
+                          }`}
                       >
                         {t(offer.title)}
                       </h3>
                       <p
-                        className={`text-xs text-[#433A4B] leading-[1.55] line-clamp-3 ${
-                          isHi ? 'font-hindi' : ''
-                        }`}
+                        className={`text-xs text-[#433A4B] leading-[1.55] line-clamp-3 ${isHi ? 'font-hindi' : ''
+                          }`}
                       >
                         {t(offer.subtitle)}
                       </p>
