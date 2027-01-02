@@ -25,7 +25,7 @@ export function Footer() {
       id="site-footer"
       className="relative z-10 overflow-hidden border-t border-[#8F7448] bg-[#1E1430]"
     >
-      <Container className="relative z-10 py-8 sm:py-10 text-[#FCF7ED]">
+      <Container className="relative z-10 pt-8 pb-24 sm:pt-10 sm:pb-24 text-[#FCF7ED]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Brand, Contact & Haridwar Address Column */}
           <div className="md:col-span-6 space-y-3">
@@ -110,14 +110,6 @@ export function Footer() {
                 ))}
                 <li>
                   <Link
-                    to={localizePath(ROUTES.guides, language)}
-                    className="inline-flex items-center min-h-[44px] text-[#FCF7ED]/90 hover:text-[#E6C272] transition-colors whitespace-nowrap"
-                  >
-                    {language === 'hi' ? 'ज्योतिष गाइड्स' : 'Guides'}
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     to={localizePath(ROUTES.locations, language)}
                     className="inline-flex items-center min-h-[44px] text-[#FCF7ED]/90 hover:text-[#E6C272] transition-colors whitespace-nowrap"
                   >
@@ -128,8 +120,8 @@ export function Footer() {
             </div>
 
             <div className="pt-3 border-t border-[#E6C272]/20 space-y-2.5 text-xs">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className="font-semibold text-[#E6C272] tracking-[0.04em]">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-semibold text-[#E6C272] tracking-[0.04em] mr-1">
                   {language === 'hi' ? 'देश:' : 'Countries:'}
                 </span>
                 {[
@@ -143,14 +135,14 @@ export function Footer() {
                   <Link
                     key={c.path}
                     to={localizePath(c.path, language)}
-                    className="text-[#FCF7ED]/80 hover:text-[#E6C272] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-full border border-[#E6C272]/25 bg-[#2A1D42]/60 text-[#FCF7ED]/90 hover:text-[#E6C272] hover:border-[#E6C272]/60 transition-colors whitespace-nowrap"
                   >
                     {language === 'hi' ? c.hi : c.en}
                   </Link>
                 ))}
               </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className="font-semibold text-[#E6C272] tracking-[0.04em]">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-semibold text-[#E6C272] tracking-[0.04em] mr-1">
                   {language === 'hi' ? 'प्रमुख शहर:' : 'Cities:'}
                 </span>
                 {[
@@ -166,7 +158,7 @@ export function Footer() {
                   <Link
                     key={city.path}
                     to={localizePath(city.path, language)}
-                    className="text-[#FCF7ED]/80 hover:text-[#E6C272] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-full border border-[#E6C272]/25 bg-[#2A1D42]/60 text-[#FCF7ED]/90 hover:text-[#E6C272] hover:border-[#E6C272]/60 transition-colors whitespace-nowrap"
                   >
                     {language === 'hi' ? city.hi : city.en}
                   </Link>

@@ -26,5 +26,6 @@ export const INTERNATIONAL_HREFLANGS: HreflangAlternate[] = [
   { hreflang: 'en-AU', path: ROUTES.australia },
   { hreflang: 'en-US', path: ROUTES.usa },
   { hreflang: 'en-AE', path: ROUTES.uae },
+  { hreflang: 'hi', path: '/hi' },
   { hreflang: 'x-default', path: ROUTES.home },
 ];

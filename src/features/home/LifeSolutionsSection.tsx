@@ -72,8 +72,8 @@ export function LifeSolutionsSection() {
           </div>
         </MotionReveal>
 
-        {/* Balanced 3x2 Grid — 6 Main Categories (remaining readings, Vastu & Muhurta linked via CTA below) */}
-        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+        {/* Balanced 3x2 Grid — 6 Main Categories (compact title + photo + CTA on mobile) */}
+        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 items-stretch">
           {categories.slice(0, 6).map((category) => ({
             id: category.id,
             title: t(category.title),
@@ -118,6 +118,7 @@ export function LifeSolutionsSection() {
                   bullets={card.bulletItems.map((b) => b.label)}
                   bulletItems={card.bulletItems}
                   hideList
+                  compactMobile
                   footerNote={card.footerNote}
                   isHindi={isHi}
                   className="h-full"

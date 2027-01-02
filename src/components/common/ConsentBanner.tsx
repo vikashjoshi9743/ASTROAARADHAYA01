@@ -72,7 +72,7 @@ export function ConsentBanner({ onDecision }: ConsentBannerProps) {
       role="dialog"
       aria-modal="false"
       aria-labelledby="consent-banner-title"
-      className="relative z-20 w-full border-b border-[#8F7448] bg-[#FFFDF9] px-3 py-2.5 text-[#241937] md:fixed md:bottom-[calc(1rem+env(safe-area-inset-bottom))] md:left-1/2 md:-translate-x-1/2 md:w-[calc(100%-2rem)] md:max-w-4xl md:z-50 md:rounded-2xl md:border md:p-4 md:elevation-e3"
+      className="relative z-20 w-full border-b border-[#8F7448] bg-[#FFFDF9] px-3 py-2.5 text-[#241937] md:fixed md:bottom-[calc(1rem+env(safe-area-inset-bottom))] md:left-4 md:right-[13.5rem] md:w-auto md:max-w-none md:z-50 md:rounded-2xl md:border md:p-4 md:elevation-e3 xl:left-1/2 xl:right-auto xl:-translate-x-1/2 xl:w-[calc(100%-2rem)] xl:max-w-3xl"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
         <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">

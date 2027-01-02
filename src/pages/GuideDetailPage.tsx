@@ -58,6 +58,8 @@ export function GuideDetailPage() {
     description: t(guide.seoDescription),
     image: [articleImageUrl],
     articleSection: t(guide.clusterLabel),
+    datePublished: '2026-12-23',
+    dateModified: '2027-01-02',
     author: {
       '@type': 'Person',
       '@id': SCHEMA_IDS.person,
@@ -119,6 +121,24 @@ export function GuideDetailPage() {
 
       <article className="py-5 sm:py-6 bg-[#FCF7ED] border-b border-[#C89535]/25">
         <Container className="max-w-3xl space-y-8">
+          {/* Quick Answer / TL;DR box for Answer Engines & readers */}
+          <aside
+            aria-label={isHi ? 'त्वरित उत्तर' : 'Quick Answer'}
+            className="editorial-card rounded-2xl p-5 sm:p-6 bg-[#F7EFE1] space-y-1.5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7B5613]">
+              <span className="font-semibold uppercase tracking-[0.08em]">
+                {isHi ? 'त्वरित उत्तर' : 'QUICK ANSWER'}
+              </span>
+              <span>
+                {isHi ? 'अंतिम अद्यतन: जनवरी 2027' : 'Last updated: Jan 2027'}
+              </span>
+            </div>
+            <p className="text-sm sm:text-[15px] text-[#241937] leading-[1.72]">
+              {t(guide.faq.a)}
+            </p>
+          </aside>
+
           {guide.sections.map((section) => (
             <section key={section.heading.en} className="space-y-3">
               <h2

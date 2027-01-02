@@ -113,7 +113,7 @@ export function RelationshipHeroSection() {
       )}
 
       {/* Main Content Foreground — Balanced Editorial Height so next section peeks above fold */}
-      <Container className="relative z-10 py-6 sm:py-8 lg:py-6 px-6 sm:px-10 lg:min-h-[370px] xl:min-h-[395px] flex items-center">
+      <Container className="relative z-10 py-6 sm:py-8 lg:py-6 px-4 sm:px-8 lg:px-10 lg:min-h-[370px] xl:min-h-[395px] flex items-center">
         <div className="w-full lg:w-[49%] xl:w-[47%]">
           <div className="flex flex-col items-start">
             <div className="flex items-center gap-2 w-full max-w-md">
@@ -197,7 +197,7 @@ export function RelationshipHeroSection() {
             <div className="mt-6 flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <Link
                 to={localizePath(ROUTES.booking, language)}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2 rounded-full bg-[#241937] text-[#FCF7ED] hover:bg-[#352650] text-sm font-medium elevation-e2 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-5 sm:px-6 py-2.5 rounded-full bg-[#241937] text-[#FCF7ED] hover:bg-[#352650] text-sm font-medium elevation-e2 transition-colors text-center"
               >
                 <span>{t(homeHero.primaryCtaLabel)}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -206,7 +206,7 @@ export function RelationshipHeroSection() {
               <button
                 type="button"
                 onClick={scrollToProfile}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full border border-[#8F7448] bg-[#FCF7ED] text-[#241937] hover:bg-[#F5EAD5] text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-full border border-[#8F7448] bg-[#FCF7ED] text-[#241937] hover:bg-[#F5EAD5] text-sm font-medium transition-colors cursor-pointer text-center"
               >
                 <span>{t(homeHero.secondaryCtaLabel)}</span>
                 <GoldenLotusIcon className="w-4 h-4 shrink-0" />

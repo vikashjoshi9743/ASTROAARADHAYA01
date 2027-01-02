@@ -38,9 +38,11 @@ export function MainLayout({ children }: MainLayoutProps) {
   }, []);
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FCF7ED] text-[#241937] overflow-x-hidden">
+    <div className="relative min-h-screen flex flex-col bg-[#FCF7ED] text-[#241937] overflow-x-clip">
       <Navbar />
-      <main className="relative z-10 flex-1 pt-[68px] sm:pt-[76px] xl:pt-[84px]">{children}</main>
+      <main className="relative z-10 flex-1 pt-[calc(68px+env(safe-area-inset-top))] sm:pt-[calc(76px+env(safe-area-inset-top))] xl:pt-[calc(84px+env(safe-area-inset-top))]">
+        {children}
+      </main>
       <Footer />
       <FestivalSideSlideCard />
       <ScrollQuickButtons />

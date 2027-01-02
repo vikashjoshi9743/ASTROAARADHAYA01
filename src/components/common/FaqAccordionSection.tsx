@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Container } from '@/src/components/common/Container';
 import { SectionHeading } from '@/src/components/common/SectionHeading';
+import { StructuredData } from '@/src/components/common/StructuredData';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { useSiteContent } from '@/src/contexts/SiteContentContext';
 
@@ -16,6 +17,20 @@ export function FaqAccordionSection({ background = 'cream' }: FaqAccordionSectio
 
   if (serviceFaqs.length === 0) return null;
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: language === 'hi' ? 'hi' : 'en',
+    mainEntity: serviceFaqs.map((faq) => ({
+      '@type': 'Question',
+      name: t(faq.question),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: t(faq.answer),
+      },
+    })),
+  };
+
   return (
     <section
       aria-labelledby="faq-heading"
@@ -23,6 +38,7 @@ export function FaqAccordionSection({ background = 'cream' }: FaqAccordionSectio
         background === 'cream' ? 'bg-[#FCF7ED]' : 'bg-[#F7EFE1]'
       }`}
     >
+      <StructuredData id="section-faq" data={faqSchema} />
       <Container className="max-w-4xl">
         <div id="faq-heading">
           <SectionHeading

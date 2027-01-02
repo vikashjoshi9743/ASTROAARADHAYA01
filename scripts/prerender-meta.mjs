@@ -123,12 +123,12 @@ const ROUTES_META = [
   },
   {
     route: '/astrologer-in-toronto',
-    title: 'Indian Lady Astrologer in Toronto & Brampton | Astro Aaradhya',
+    title: 'Lady Astrologer in Toronto & Brampton | Astro Aaradhya',
     description: 'Private woman-to-woman Vedic astrology for women in Toronto, Brampton, Mississauga & Surrey. Love marriage, PR/career timing & Kundli match online.',
   },
   {
     route: '/astrologer-in-sydney',
-    title: 'Indian Lady Astrologer in Sydney & Melbourne | Astro Aaradhya',
+    title: 'Lady Astrologer in Sydney & Melbourne | Astro Aaradhya',
     description: 'Confidential Vedic astrology for Indian & NRI women in Sydney, Melbourne, Brisbane & Perth. Love clarity, Kundli match & career timing in AEST/AEDT.',
   },
   {
@@ -183,7 +183,7 @@ const ROUTES_META = [
   },
   {
     route: '/privacy-faq',
-    title: 'Privacy Promise & Frequently Asked Questions | Astro Aaradhya',
+    title: 'Privacy Promise & FAQ for Women | Astro Aaradhya',
     description: 'Read our strict woman-to-woman confidentiality promise, data deletion policy, and answers to common questions before booking a reading.',
   },
   {
@@ -236,6 +236,7 @@ const INTERNATIONAL_HREFLANGS = [
   { hreflang: 'en-AU', path: '/australia' },
   { hreflang: 'en-US', path: '/usa' },
   { hreflang: 'en-AE', path: '/uae' },
+  { hreflang: 'hi', path: '/hi' },
 ];
 
 const HREFLANG_CLUSTER_ROUTES = new Set([

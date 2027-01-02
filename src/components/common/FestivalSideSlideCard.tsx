@@ -150,12 +150,12 @@ export function FestivalSideSlideCard() {
     : 'polygon(0 24px, 100% 0, 100% 100%, 0 100%)';
 
   const positionClass = isLeft
-    ? 'left-[calc(0.75rem+env(safe-area-inset-left))] sm:left-[calc(1.25rem+env(safe-area-inset-left))] bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]'
-    : 'right-[calc(0.75rem+env(safe-area-inset-right))] sm:right-[calc(1.25rem+env(safe-area-inset-right))] bottom-[calc(5.25rem+env(safe-area-inset-bottom))] sm:bottom-[calc(6rem+env(safe-area-inset-bottom))]';
+    ? 'left-[calc(0.75rem+env(safe-area-inset-left))] sm:left-[calc(1.25rem+env(safe-area-inset-left))] bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]'
+    : 'right-[calc(0.75rem+env(safe-area-inset-right))] sm:right-[calc(1.5rem+env(safe-area-inset-right))] bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-[calc(12.25rem+env(safe-area-inset-bottom))]';
 
   const peekPositionClass = isLeft
-    ? 'left-0 bottom-[calc(1.25rem+env(safe-area-inset-bottom))]'
-    : 'right-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] sm:bottom-[calc(6.25rem+env(safe-area-inset-bottom))]';
+    ? 'left-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.25rem+env(safe-area-inset-bottom))]'
+    : 'right-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-[calc(12.25rem+env(safe-area-inset-bottom))]';
 
   return (
     <>
@@ -174,7 +174,7 @@ export function FestivalSideSlideCard() {
               duration: prefersReducedMotion ? 0.15 : 0.48,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className={`fixed z-40 w-[min(328px,calc(100vw-1.5rem))] ${positionClass}`}
+            className={`fixed z-40 w-[min(328px,calc(100vw-1.5rem))] max-h-[calc(100dvh-10rem)] overflow-y-auto ${positionClass}`}
           >
             {/* Outer drop-shadow wrapper preserves shadow along the angled clip-path */}
             <div className="aa-festive-float relative drop-shadow-[0_18px_36px_rgba(30,20,48,0.28)]">

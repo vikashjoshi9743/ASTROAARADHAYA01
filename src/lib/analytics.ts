@@ -27,12 +27,49 @@ export function trackEvent(eventName: string, params: AnalyticsParams = {}) {
   }
 }
 
+const AI_REFERRER_SOURCES: ReadonlyArray<{ host: string; label: string }> = [
+  { host: 'chatgpt.com', label: 'chatgpt' },
+  { host: 'chat.openai.com', label: 'chatgpt' },
+  { host: 'perplexity.ai', label: 'perplexity' },
+  { host: 'claude.ai', label: 'claude' },
+  { host: 'gemini.google.com', label: 'gemini' },
+  { host: 'copilot.microsoft.com', label: 'copilot' },
+  { host: 'you.com', label: 'you' },
+];
+
+let aiReferralTracked = false;
+
+/** Detects and reports visits referred from AI answer engines once per page load. */
+function trackAiReferralOnce(): void {
+  if (aiReferralTracked || typeof document === 'undefined' || !document.referrer) return;
+  if (isAdminPath(window.location.pathname)) return;
+  try {
+    const referrerHost = new URL(document.referrer).hostname.toLowerCase();
+    const matched = AI_REFERRER_SOURCES.find(
+      (entry) => referrerHost === entry.host || referrerHost.endsWith(`.${entry.host}`)
+    );
+    if (matched) {
+      aiReferralTracked = true;
+      trackEvent('ai_referral', {
+        ai_source: matched.label,
+        referrer_host: referrerHost,
+        landing_path: window.location.pathname,
+      });
+    }
+  } catch {
+    // Ignore malformed document.referrer
+  }
+}
+
 /**
  * Attaches a single delegated click listener to track key business conversions
- * across all pages: WhatsApp clicks, service category clicks, and booking starts.
+ * across all pages: WhatsApp clicks, service category clicks, booking starts,
+ * and one-time AI search referral attribution.
  */
 export function initGlobalTracking(): () => void {
   if (typeof document === 'undefined') return () => {};
+
+  trackAiReferralOnce();
 
   const handleClick = (e: MouseEvent) => {
     if (isAdminPath(window.location.pathname)) return;

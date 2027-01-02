@@ -3,5 +3,31 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+# Explicit allow rules for AI search & generative discovery crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 # Replace with your final custom domain after connecting a custom domain
 Sitemap: https://astroaaradhaya-01.vercel.app/sitemap.xml

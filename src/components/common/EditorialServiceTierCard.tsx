@@ -25,6 +25,8 @@ interface EditorialServiceTierCardProps {
   footerNote?: string;
   /** When true, hides the entire readings list panel (keeps cards compact) */
   hideList?: boolean;
+  /** When true, keeps mobile view super compact (title + photo + actions only) */
+  compactMobile?: boolean;
   /** When true, keeps the readings list collapsed by default inside a clickable toggle */
   collapsibleList?: boolean;
   /** Label shown on the collapse/expand toggle button */
@@ -58,6 +60,7 @@ export function EditorialServiceTierCard({
   isHindi = false,
   footerNote,
   hideList = false,
+  compactMobile = false,
   collapsibleList = false,
   collapseToggleLabel,
   actions,
@@ -417,9 +420,11 @@ export function EditorialServiceTierCard({
 
         {/* Rich Editorial Body */}
         <div
-          className={`px-5 pt-4 pb-3 sm:px-6 flex-1 flex flex-col gap-3.5 ${
-            hasRichContent ? 'items-stretch' : 'items-center'
-          }`}
+          className={`${
+            compactMobile
+              ? 'hidden sm:flex px-5 pt-4 pb-3 sm:px-6 flex-1 flex-col gap-3.5'
+              : 'px-5 pt-4 pb-3 sm:px-6 flex-1 flex flex-col gap-3.5'
+          } ${hasRichContent ? 'items-stretch' : 'items-center'}`}
         >
           <div className={hasRichContent ? 'text-left' : 'text-center'}>
             <p
@@ -475,7 +480,11 @@ export function EditorialServiceTierCard({
       </div>
 
       {/* Bottom Action Footer (mirrors the top royal-plum/purple band) */}
-      <div className="relative mt-2 px-5 py-4 sm:px-6 sm:py-5 border-t border-[#C89535]/20 transition-colors duration-300 group-hover:border-[#E6C272]/35 group-focus-within:border-[#E6C272]/35">
+      <div
+        className={`relative mt-2 border-t border-[#C89535]/20 transition-colors duration-300 group-hover:border-[#E6C272]/35 group-focus-within:border-[#E6C272]/35 ${
+          compactMobile ? 'px-4 py-3 sm:px-6 sm:py-5' : 'px-5 py-4 sm:px-6 sm:py-5'
+        }`}
+      >
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#241937] via-[#31214F] to-[#4B2E8A] transition-opacity duration-300 ${

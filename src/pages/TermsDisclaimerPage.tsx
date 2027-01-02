@@ -46,12 +46,12 @@ const TERMS_SECTIONS = [
   {
     id: 'reschedule',
     title: {
-      en: '4. Rescheduling & Cancellation Policy',
-      hi: '4. समय परिवर्तन (Reschedule) व रद्द करने की नीति',
+      en: '4. Rescheduling, Cancellation & Refund Policy',
+      hi: '4. समय परिवर्तन (Reschedule), रद्द व रिफंड नीति',
     },
     body: {
-      en: 'Life schedules change unexpectedly—especially across time zones. You may reschedule your confirmed appointment slot by notifying us on WhatsApp at least 4 hours prior to your scheduled call at no inconvenience. If Astro Aaradhya needs to adjust a slot due to unforeseen circumstances, you will be informed promptly with priority alternatives.',
-      hi: 'यदि किसी कारणवश आप तय समय पर कॉल न ले सकें, तो कम से कम 4 घंटे पहले WhatsApp पर सूचित करके नया समय ले सकती हैं। किसी अपरिहार्य स्थिति में यदि हमारी ओर से समय बदलना पड़े तो आपको तुरंत सूचना व प्राथमिकता वाला नया स्लॉट दिया जाएगा।',
+      en: 'Life schedules change unexpectedly—especially across time zones. You may reschedule your confirmed appointment slot by notifying us on WhatsApp at least 4 hours prior to your scheduled call at no inconvenience. If Astro Aaradhya needs to adjust a slot due to unforeseen circumstances, you will be informed promptly with priority alternatives. Because no automated online payments are collected on this website, any refund or fee adjustment terms for offline/WhatsApp-confirmed consultations are clearly communicated before payment is made. Completed consultation sessions are non-refundable.',
+      hi: 'यदि किसी कारणवश आप तय समय पर कॉल न ले सकें, तो कम से कम 4 घंटे पहले WhatsApp पर सूचित करके नया समय ले सकती हैं। किसी अपरिहार्य स्थिति में यदि हमारी ओर से समय बदलना पड़े तो आपको तुरंत सूचना व प्राथमिकता वाला नया स्लॉट दिया जाएगा। क्योंकि इस वेबसाइट पर कोई स्वचालित ऑनलाइन पेमेंट नहीं लिया जाता, WhatsApp/कॉल पर तय परामर्श के रिफंड या शुल्क समायोजन की जानकारी भुगतान से पहले स्पष्ट रूप से साझा की जाती है। पूर्ण हो चुके परामर्श सत्र गैर-वापसी योग्य (non-refundable) होते हैं।',
     },
   },
   {
