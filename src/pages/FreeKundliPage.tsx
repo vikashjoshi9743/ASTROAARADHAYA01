@@ -20,6 +20,7 @@ import {
 import { Container } from '@/src/components/common/Container';
 import { DynamicTopBrandBanner } from '@/src/components/common/DynamicTopBrandBanner';
 import { FestivalOfferBanner } from '@/src/components/common/FestivalOfferBanner';
+import { SacredRangoliSvg } from '@/src/components/common/SacredRangoliSvg';
 import { NorthIndianChart, SouthIndianChart } from '@/src/components/kundli/KundliCharts';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import {
@@ -395,21 +396,19 @@ export function FreeKundliPage() {
           <div className="overflow-hidden rounded-[28px] border border-[#C89535]/45 bg-[#FFFDF9] shadow-[0_20px_60px_-24px_rgba(36,25,55,0.22)] grid grid-cols-1 lg:grid-cols-12">
             {/* LEFT: Royal Plum Sacred Kundli Showcase Panel */}
             <aside className="relative lg:col-span-5 bg-gradient-to-br from-[#241937] via-[#2E1F47] to-[#1D132D] p-7 sm:p-9 text-[#FCF7ED] flex flex-col justify-between overflow-hidden">
-              {/* Subtle North-Indian Diamond Mandala Watermark */}
-              <svg
+              {/* Symmetrical Sacred Gold Rangoli on Both Sides */}
+              <div
                 aria-hidden="true"
-                viewBox="0 0 320 320"
-                className="pointer-events-none absolute -right-14 -bottom-14 h-72 w-72 text-[#E6C272] opacity-[0.10]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
+                className="aa-rangoli-spin pointer-events-none absolute -left-20 -top-20 w-56 h-56 text-[#E6C272] opacity-20"
               >
-                <rect x="20" y="20" width="280" height="280" />
-                <line x1="20" y1="20" x2="300" y2="300" />
-                <line x1="300" y1="20" x2="20" y2="300" />
-                <polygon points="160,20 300,160 160,300 20,160" />
-                <circle cx="160" cy="160" r="95" strokeDasharray="4 6" />
-              </svg>
+                <SacredRangoliSvg className="w-full h-full" />
+              </div>
+              <div
+                aria-hidden="true"
+                className="aa-rangoli-spin-reverse pointer-events-none absolute -right-20 -bottom-20 w-64 h-64 text-[#E6C272] opacity-25"
+              >
+                <SacredRangoliSvg className="w-full h-full" />
+              </div>
 
               {/* Soft ambient warm glow */}
               <div

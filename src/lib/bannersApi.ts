@@ -1,3 +1,4 @@
+import type { EmotionalQuotesMap } from '@/src/data/emotionalQuotesDefault';
 import type {
   AnnouncementStripConfig,
   HomeCarouselSlideRecord,
@@ -6,6 +7,19 @@ import type {
   SiteBannersConfig,
   TopBannerPageKey,
 } from '@/src/data/siteBannersDefault';
+
+export async function saveEmotionalQuotes(payload: EmotionalQuotesMap): Promise<void> {
+  const res = await fetch('/api/banners', {
+    method: 'PUT',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ emotionalQuotes: payload }),
+  });
+  if (res.status === 401) throw new Error('UNAUTHORIZED');
+  if (!res.ok) {
+    throw new Error(await parseErrorMessage(res, 'Could not save emotional banner quotes.'));
+  }
+}
 
 async function parseErrorMessage(res: Response, fallback: string): Promise<string> {
   try {

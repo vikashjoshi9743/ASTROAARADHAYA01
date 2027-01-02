@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, FileDown, ShieldCheck, Sparkles } from 'lucide-react';
 import { Container } from '@/src/components/common/Container';
+import { SacredRangoliSvg } from '@/src/components/common/SacredRangoliSvg';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { localizePath, ROUTES } from '@/src/lib/routes';
 
@@ -15,18 +16,28 @@ export function FreeKundliCardSection() {
     >
       <Container>
         <div className="relative overflow-hidden rounded-3xl border border-[#C89535]/45 bg-gradient-to-br from-[#241937] via-[#2F2047] to-[#241937] p-6 sm:p-10 lg:p-12 shadow-lg">
-          {/* Decorative sacred geometric glow */}
+          {/* Symmetrical Rotating Peacock-Feather Sacred Rangoli on Both Sides */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-[#C89535]/25 bg-[#C89535]/10"
-          />
+            className="aa-rangoli-spin pointer-events-none absolute -left-20 sm:-left-16 lg:-left-14 top-1/2 w-56 h-56 sm:w-72 sm:h-72 lg:w-[340px] lg:h-[340px] opacity-40 sm:opacity-50"
+          >
+            <SacredRangoliSvg className="w-full h-full" />
+          </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-6 -top-6 h-44 w-44 rounded-full border border-[#C89535]/20 rotate-45"
-          />
+            className="aa-rangoli-spin-reverse pointer-events-none absolute -right-20 sm:-right-16 lg:-right-14 top-1/2 w-56 h-56 sm:w-72 sm:h-72 lg:w-[340px] lg:h-[340px] opacity-40 sm:opacity-50 lg:opacity-55"
+          >
+            <SacredRangoliSvg className="w-full h-full" />
+          </div>
+
+          {/* Soft ambient royal glow */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 rounded-full bg-[#4B2E8A]/35 blur-2xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-10 h-56 w-56 rounded-full bg-[#C89535]/15 blur-3xl"
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

@@ -4,6 +4,7 @@ import { Button } from '@/src/components/common/Button';
 import { Container } from '@/src/components/common/Container';
 import { EditorialServiceTierCard } from '@/src/components/common/EditorialServiceTierCard';
 import { MotionReveal, StaggerGrid, StaggerItem } from '@/src/components/common/MotionPrimitives';
+import { SacredRangoliSvg } from '@/src/components/common/SacredRangoliSvg';
 import { SectionHeading } from '@/src/components/common/SectionHeading';
 import { useLanguage } from '@/src/contexts/LanguageContext';
 import { useServiceCatalog } from '@/src/contexts/ServiceCatalogContext';
@@ -22,20 +23,19 @@ export function LifeSolutionsSection() {
       aria-labelledby="life-solutions-heading"
       className="relative overflow-hidden py-5 sm:py-7 lg:py-8 bg-[#F7EFE1] border-b border-[#C89535]/25"
     >
-      {/* Subtle delicate corner botanical accent in soft antique gold */}
-      <svg
+      {/* Symmetrical Sacred Gold Rangoli Accents on Both Sides */}
+      <div
         aria-hidden="true"
-        viewBox="0 0 180 180"
-        fill="none"
-        className="pointer-events-none absolute -top-8 -right-8 w-44 h-44 text-[#C89535]/25 opacity-70"
+        className="aa-rangoli-spin pointer-events-none absolute -left-24 top-16 w-56 h-56 sm:w-64 sm:h-64 text-[#C89535] opacity-25"
       >
-        <circle cx="110" cy="70" r="14" stroke="currentColor" strokeWidth="1.2" />
-        <path
-          d="M110 56C106 32 122 18 128 32C134 44 122 58 110 56ZM124 70C148 64 162 78 148 86C136 92 122 82 124 70ZM110 84C116 108 100 124 92 110C86 98 98 82 110 84ZM96 70C72 76 58 62 72 54C84 48 98 58 96 70ZM100 60C82 40 94 22 106 36C114 44 108 58 100 60ZM120 80C138 100 126 118 114 104C106 96 112 82 120 80Z"
-          stroke="currentColor"
-          strokeWidth="1.1"
-        />
-      </svg>
+        <SacredRangoliSvg className="w-full h-full" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="aa-rangoli-spin-reverse pointer-events-none absolute -right-24 top-16 w-56 h-56 sm:w-64 sm:h-64 text-[#C89535] opacity-25"
+      >
+        <SacredRangoliSvg className="w-full h-full" />
+      </div>
 
       <Container className="relative z-10 space-y-10">
         <MotionReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

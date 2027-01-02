@@ -98,6 +98,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
             typeof map.carouselIntervalMs === 'number' ? map.carouselIntervalMs : 2000,
           pageBanners: map.pageBanners,
           homeSlides,
+          emotionalQuotes: map.emotionalQuotes ?? null,
         };
 
         sendJson(
@@ -120,7 +121,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       }
 
       for (const [key, value] of Object.entries(body)) {
-        if (['homeHero', 'announcementStrip', 'pageBanners', 'homeSlides', 'carouselIntervalMs'].includes(key)) {
+        if (
+          ['homeHero', 'announcementStrip', 'pageBanners', 'homeSlides', 'carouselIntervalMs', 'emotionalQuotes'].includes(
+            key
+          )
+        ) {
           await upsertBannerKey(key, value);
         }
       }
